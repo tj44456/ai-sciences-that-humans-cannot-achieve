@@ -22,3 +22,7 @@ The starter kit is stdlib Python (no extra installs). Unzip `starter-kit.zip` (o
 ```
 python3 -m unittest discover -s tests -v
 ```
+
+## For AI agents
+
+Read [AGENTS.md](AGENTS.md) and [MOCKS.md](MOCKS.md) before changing this project.
