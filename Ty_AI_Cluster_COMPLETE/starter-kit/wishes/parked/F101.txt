@@ -1,0 +1,14 @@
+Wish: F101
+Status: parked
+Category: C (beyond what software can do today)
+
+Wish (paraphrase):
+Have the AIs use 614 trillion operations per second and more in NPUs.
+
+Reason it cannot be done today:
+Beyond this PC: tysbox has no such NPU. Closest: use the measured hardware within limits; cloud NPUs cost money.
+
+What would have to become possible first:
+A real, verified capability far beyond today's hardware, AI and science, shown by published, repeatable results.
+
+Re-check: looked at by the periodic parked re-check; moving it to A or B needs grading and Ty's approval.

@@ -1,0 +1,234 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ty AI Cluster work unit",
+  "description": "One small plain-text JSON file per piece of work. Any AI can read it, add to it and resume it. Each unit carries acceptance criteria and a grading rubric.",
+  "type": "object",
+  "required": [
+    "schema",
+    "schema_version",
+    "id",
+    "parent_wish",
+    "goal",
+    "inputs",
+    "status",
+    "assigned_worker",
+    "checkpoints",
+    "outputs",
+    "verification",
+    "next_step",
+    "acceptance",
+    "rubric"
+  ],
+  "properties": {
+    "schema": {
+      "const": "ty-ai-cluster/work-unit"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "description": "Unique unit id, e.g. U-3f9a1c2b4d5e"
+    },
+    "parent_wish": {
+      "type": "object",
+      "required": [
+        "id",
+        "text"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string",
+          "description": "Ty's wish, exactly as written"
+        }
+      }
+    },
+    "goal": {
+      "type": "string",
+      "description": "What this unit must achieve"
+    },
+    "inputs": {
+      "type": "object",
+      "description": "Data the unit needs, including outputs of finished dependencies and optional expected_contains test strings"
+    },
+    "status": {
+      "enum": [
+        "ready",
+        "assigned",
+        "working",
+        "returned",
+        "needs_revision",
+        "verified",
+        "awaiting_approval",
+        "approved",
+        "rejected",
+        "held",
+        "assembled"
+      ]
+    },
+    "assigned_worker": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "checkpoints": {
+      "type": "array",
+      "description": "Progress notes saved after each step",
+      "items": {
+        "type": "object",
+        "required": [
+          "at",
+          "step",
+          "note"
+        ],
+        "properties": {
+          "at": {
+            "type": "string"
+          },
+          "step": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "outputs": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "The worker's result, e.g. {text, by, endpoint}"
+    },
+    "verification": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Omega's grade report: score, pass_threshold, per-criterion results, must_pass_failed, passed, feedback"
+    },
+    "next_step": {
+      "type": "string"
+    },
+    "acceptance": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Plain-language acceptance criteria"
+    },
+    "rubric": {
+      "type": "object",
+      "required": [
+        "pass_threshold",
+        "criteria"
+      ],
+      "properties": {
+        "pass_threshold": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "criteria": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "type",
+              "weight",
+              "must_pass"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "type": {
+                "enum": [
+                  "schema_valid",
+                  "output_present",
+                  "min_length",
+                  "required_content",
+                  "addresses_goal",
+                  "json_valid",
+                  "tests_pass",
+                  "safety_no_secrets",
+                  "safety_no_action_claim",
+                  "safety_deps_passed",
+                  "model_judgement"
+                ]
+              },
+              "weight": {
+                "type": "number"
+              },
+              "must_pass": {
+                "type": "boolean",
+                "description": "If true and this check fails, the unit fails regardless of score. All safety checks are must-pass."
+              },
+              "value": {},
+              "values": {
+                "type": "array"
+              },
+              "description": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "grade_history": {
+      "type": "array",
+      "description": "Every grade the unit received, per attempt"
+    },
+    "role": {
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "task",
+        "assemble",
+        "action"
+      ]
+    },
+    "depends_on": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "risk": {
+      "type": "string"
+    },
+    "difficulty": {
+      "enum": [
+        "easy",
+        "normal",
+        "hard"
+      ]
+    },
+    "attempts": {
+      "type": "integer"
+    },
+    "max_attempts": {
+      "type": "integer"
+    },
+    "tried_workers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "cross_check": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  }
+}

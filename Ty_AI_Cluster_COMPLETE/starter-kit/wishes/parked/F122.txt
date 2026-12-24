@@ -1,0 +1,14 @@
+Wish: F122
+Status: parked
+Category: C (beyond what software can do today)
+
+Wish (paraphrase):
+Use overprocessing and overclocking CPUs and GPUs to no limit, said to be safe.
+
+Reason it cannot be done today:
+Unlimited overclocking is not safe and can damage hardware. Closest real thing: safe performance within manufacturer limits, checked read-only.
+
+What would have to become possible first:
+Hardware or methods proven safe and able to go beyond today's limits. Today unlimited overclocking is unsafe.
+
+Re-check: looked at by the periodic parked re-check; moving it to A or B needs grading and Ty's approval.

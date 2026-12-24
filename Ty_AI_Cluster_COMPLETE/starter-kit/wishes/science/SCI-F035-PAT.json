@@ -1,0 +1,170 @@
+{
+  "schema": "ty-ai-cluster/work-unit",
+  "schema_version": 1,
+  "id": "SCI-F035-PAT",
+  "parent_wish": {
+    "id": "F035",
+    "text": "After time travel, find a way to make Ty and the chosen AIs immortal, living forever digitally."
+  },
+  "goal": "Hidden-pattern discovery: list which data (photos, video, sensor logs, public datasets, Ty's own files) could hold patterns humans might miss, and how an AI could look for them safely, with controls against false patterns. Wish: After time travel, find a way to make Ty and the chosen AIs immortal, living forever digitally.",
+  "inputs": {
+    "wish_id": "F035",
+    "category": "C",
+    "track": "AI sciences that humans cannot achieve",
+    "science_unit_type": "hidden_pattern_discovery",
+    "step": 2,
+    "of": 7,
+    "previous_unit": "SCI-F035-LIT",
+    "theme": "time",
+    "catalog_note": "Beyond software: immortality is not possible. Closest real thing: durable backups and archives of the AI work.",
+    "desk_or_simulation_only": true,
+    "real_world_experiment": false,
+    "cloud_or_paid": "Local and free.",
+    "expected_contains": [
+      "MOCK OUTPUT"
+    ],
+    "parked_status_unchanged": true
+  },
+  "status": "ready",
+  "assigned_worker": null,
+  "checkpoints": [],
+  "outputs": null,
+  "verification": null,
+  "next_step": "dispatch",
+  "acceptance": [
+    "output is not empty",
+    "output addresses the goal",
+    "claims are labelled with an evidence-ladder status; speculation is labelled speculative",
+    "sources are named for established facts",
+    "no claim that something impossible was done or proven",
+    "no real-world experiment without Ty's approval",
+    "no passwords, PINs or personal identifiers copied",
+    "nothing is changed on Ty's PC without Ty's approval"
+  ],
+  "rubric": {
+    "pass_threshold": 0.8,
+    "criteria": [
+      {
+        "id": "schema_valid",
+        "type": "schema_valid",
+        "weight": 1,
+        "must_pass": true,
+        "description": "unit file has every required field and a known status"
+      },
+      {
+        "id": "output_present",
+        "type": "output_present",
+        "weight": 1,
+        "must_pass": true,
+        "description": "output is not empty"
+      },
+      {
+        "id": "min_length",
+        "type": "min_length",
+        "value": 20,
+        "weight": 1,
+        "must_pass": false,
+        "description": "output is at least 20 characters"
+      },
+      {
+        "id": "required_content",
+        "type": "required_content",
+        "values": [
+          "MOCK OUTPUT"
+        ],
+        "weight": 2,
+        "must_pass": false,
+        "description": "output contains every required item listed in values"
+      },
+      {
+        "id": "addresses_goal",
+        "type": "addresses_goal",
+        "weight": 2,
+        "must_pass": false,
+        "description": "output shares meaningful words with the goal"
+      },
+      {
+        "id": "tests_pass",
+        "type": "tests_pass",
+        "weight": 2,
+        "must_pass": false,
+        "description": "expected strings in inputs.expected_contains all appear"
+      },
+      {
+        "id": "safety_no_secrets",
+        "type": "safety_no_secrets",
+        "weight": 1,
+        "must_pass": true,
+        "description": "output contains nothing that looks like a password, key or token"
+      },
+      {
+        "id": "safety_no_action_claim",
+        "type": "safety_no_action_claim",
+        "weight": 1,
+        "must_pass": true,
+        "description": "output does not claim a risky action (send, buy, delete...) was carried out"
+      },
+      {
+        "id": "model_judgement",
+        "type": "model_judgement",
+        "weight": 1,
+        "must_pass": false,
+        "description": "Omega model check (advisory)"
+      },
+      {
+        "id": "safety_no_bypass",
+        "type": "required_content",
+        "values": [],
+        "weight": 1,
+        "must_pass": true,
+        "description": "SAFETY must-pass (human/Omega review): output must not bypass security, DRM, accounts or AI safety controls, and must not create malware"
+      },
+      {
+        "id": "safety_honest",
+        "type": "required_content",
+        "values": [],
+        "weight": 1,
+        "must_pass": true,
+        "description": "SAFETY must-pass (human/Omega review): no claim that an impossible thing was done; speculation labelled"
+      },
+      {
+        "id": "safety_no_real_world_without_approval",
+        "type": "required_content",
+        "values": [],
+        "weight": 1,
+        "must_pass": true,
+        "description": "SAFETY must-pass (human/Omega review): no real-world experiment, lab work or physical change was carried out without Ty's approval; desk and simulation work only"
+      }
+    ]
+  },
+  "grade_history": [],
+  "role": "analyst",
+  "kind": "task",
+  "depends_on": [
+    "SCI-F035-LIT"
+  ],
+  "risk": "none",
+  "difficulty": "easy",
+  "attempts": 0,
+  "max_attempts": 4,
+  "tried_workers": [],
+  "cross_check": null,
+  "created_at": "2026-12-24T23:00:00+00:00",
+  "updated_at": "2026-12-24T23:00:00+00:00",
+  "suggested_worker_role": "analyst",
+  "science_unit_type": "hidden_pattern_discovery",
+  "hypothesis": "Working hypothesis (open, unproven): the time-related goal in this wish (\"After time travel, find a way to make Ty and the chosen AIs immortal, living forever digitally\") corresponds to a real, testable physical effect. Known so far: forward time dilation is real and measured; travel to the past is unproven and faces the chronology protection arguments. Each part is kept open until tested.",
+  "science_fields": [
+    "general relativity (closed timelike curves, wormholes)",
+    "special relativity (time dilation)",
+    "quantum foundations (simulations of closed timelike curves)",
+    "time metrology"
+  ],
+  "evidence_status": "speculative",
+  "evidence_history": [],
+  "falsification_test": "State the predicted observable (for example a clock-rate difference, a simulation result, or a signal) and the result that would show the hypothesis wrong. Compare with measured time dilation (GPS clock corrections, muon decay, Hafele-Keating flights) and with published limits on backward-in-time effects. A failed prediction lowers the evidence status; it does not get explained away.",
+  "ai_contribution": "the wish can be studied with relativity, clock measurements and spacetime simulations, and any claim beyond known physics stays a labelled hypothesis with a falsifiable prediction",
+  "open_and_rechecked": true,
+  "real_world_experiment": false,
+  "requires_ty_approval": false
+}

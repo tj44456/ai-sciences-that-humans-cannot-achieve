@@ -1,0 +1,14 @@
+Wish: F241
+Status: parked
+Category: C (beyond what software can do today)
+
+Wish (paraphrase):
+Create a science that can calculate and apply solutions to anything.
+
+Reason it cannot be done today:
+No method solves anything. Closest: general problem-solving workflow.
+
+What would have to become possible first:
+A real, verified capability far beyond today's hardware, AI and science, shown by published, repeatable results.
+
+Re-check: looked at by the periodic parked re-check; moving it to A or B needs grading and Ty's approval.

@@ -1,0 +1,272 @@
+"""Tests for the 'AI sciences that humans cannot achieve' track."""
+import copy
+import json
+import shutil
+import tempfile
+import unittest
+from pathlib import Path
+
+from tycluster import science as S
+from tycluster import wishes as W
+from tycluster.schema import read_json
+from tycluster.store import Store
+from tycluster.eventlog import EventLog
+from tycluster.runner import Runner
+from tycluster.endpoints import make_endpoint
+
+WD = W.WISHES_DIR
+SD = WD / 'science'
+
+
+class ScienceBase(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.store = Store(self.tmp / 'home')
+        self.store.init()
+        self.log = EventLog(self.store.home)
+        self.catalog = W.load_catalog()
+        self.by_id = {c['wish']: c for c in self.catalog}
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def unit(self, uid):
+        return read_json(SD / (uid + '.json'))
+
+    def e_ids(self):
+        return [c['wish'] for c in self.catalog if c['category'] == 'E']
+
+
+class TestScienceUnits(ScienceBase):
+    def test_every_science_unit_is_valid(self):
+        files = sorted(SD.glob('SCI-*.json'))
+        self.assertGreater(len(files), 0)
+        for p in files:
+            u = read_json(p)
+            self.assertEqual(S.validate_science_unit(u, self.by_id), [], p.name)
+            self.assertEqual(u['id'], p.stem)
+
+    def test_every_B_and_C_wish_has_the_full_pipeline_and_D_has_info_only(self):
+        for c in self.catalog:
+            ids = c.get('science_units', [])
+            if c['category'] in ('B', 'C'):
+                self.assertEqual(len(ids), len(S.UNIT_TYPES), c['wish'])
+                types = [self.unit(i)['science_unit_type'] for i in ids]
+                self.assertEqual(tuple(types), S.UNIT_TYPES, c['wish'])
+            elif c['category'] == 'D':
+                self.assertEqual(len(ids), 1, c['wish'])
+                u = self.unit(ids[0])
+                self.assertEqual(u['science_unit_type'], 'literature_synthesis')
+                self.assertTrue(u['inputs'].get('info_only'))
+            else:
+                self.assertEqual(ids, [], c['wish'])
+
+    def test_pipeline_is_chained_and_starts_speculative(self):
+        for c in self.catalog:
+            prev = None
+            for uid in c.get('science_units', []):
+                u = self.unit(uid)
+                self.assertEqual(u['depends_on'], [prev] if prev else [], uid)
+                self.assertEqual(u['evidence_status'], 'speculative', uid)
+                self.assertFalse(u['real_world_experiment'], uid)
+                self.assertTrue(u['inputs']['desk_or_simulation_only'], uid)
+                prev = uid
+
+    def test_science_units_have_safety_must_pass(self):
+        for p in SD.glob('SCI-*.json'):
+            crit = {c['id']: c for c in read_json(p)['rubric']['criteria']}
+            for k in ('safety_no_secrets', 'safety_no_action_claim', 'safety_no_bypass', 'safety_honest',
+                      'safety_no_real_world_without_approval'):
+                self.assertTrue(crit[k]['must_pass'], p.name)
+
+    def test_category_C_stays_parked(self):
+        parked = {p.stem for p in (WD / 'parked').glob('*.txt')}
+        self.assertEqual(parked, {c['wish'] for c in self.catalog if c['category'] == 'C'})
+
+    def test_no_secrets_or_identifiers(self):
+        import re
+        bad = re.compile(r'tj44456|@gmail|[A-Z]:\\\\Users|\b\d{3}-\d{2}-\d{4}\b', re.I)
+        for p in SD.glob('SCI-*.json'):
+            self.assertIsNone(bad.search(p.read_text(encoding='utf-8')), p.name)
+
+
+class TestExclusionInScienceTrack(ScienceBase):
+    def test_E_ids_rejected(self):
+        for wid in self.e_ids():
+            with self.assertRaises(W.ExcludedWishError):
+                S.check_wish_allowed(wid, self.catalog)
+
+    def test_A_wishes_not_in_science_track(self):
+        a = [c['wish'] for c in self.catalog if c['category'] == 'A'][0]
+        with self.assertRaises(S.ScienceRuleError):
+            S.check_wish_allowed(a, self.catalog)
+
+    def test_no_E_science_files(self):
+        owners = {p.stem.split('-')[1] for p in SD.glob('SCI-*.json')}
+        self.assertFalse(owners & set(self.e_ids()))
+
+    def test_planted_E_science_units_refused_even_if_relabelled(self):
+        planted = self.tmp / 'planted'
+        planted.mkdir()
+        sample = self.unit('SCI-F018-LIT')
+        for wid in self.e_ids():
+            fake = copy.deepcopy(sample)
+            fake['id'] = 'SCI-%s-LIT' % wid
+            fake['parent_wish'] = {'id': wid, 'text': self.by_id[wid]['paraphrase']}
+            fake['goal'] = self.by_id[wid]['paraphrase']
+            fake['inputs']['category'] = 'B'  # relabelled
+            (planted / (fake['id'] + '.json')).write_text(json.dumps(fake))
+        res = S.load_science_units_into_queue(self.store, self.log, planted, self.catalog)
+        self.assertEqual(res['loaded'], [])
+        self.assertEqual({r['wish'] for r in res['refused']}, set(self.e_ids()))
+        self.assertEqual(self.store.units(), [])
+
+    def test_status_change_on_E_unit_refused(self):
+        fake = self.unit('SCI-F018-LIT')
+        wid = self.e_ids()[0]
+        fake['parent_wish'] = {'id': wid, 'text': 'x'}
+        with self.assertRaises(W.ExcludedWishError):
+            S.set_evidence_status(fake, 'consistent-with-known-physics', [{'kind': 'literature'}])
+
+
+class TestEvidenceLadder(ScienceBase):
+    def test_ladder_order(self):
+        self.assertEqual(S.LADDER, ('speculative', 'consistent-with-known-physics', 'simulated', 'predicted',
+                                    'tested', 'replicated', 'established'))
+
+    def test_one_step_up_with_right_evidence(self):
+        u = self.unit('SCI-F018-GRADE')
+        S.set_evidence_status(u, 'consistent-with-known-physics', [{'kind': 'literature', 'source': 'GR textbook'}])
+        S.set_evidence_status(u, 'simulated', [{'kind': 'simulation', 'source': 'toy model'}])
+        self.assertEqual(u['evidence_status'], 'simulated')
+        self.assertEqual(len(u['evidence_history']), 2)
+
+    def test_step_up_without_evidence_refused(self):
+        u = self.unit('SCI-F018-GRADE')
+        with self.assertRaises(S.ScienceRuleError):
+            S.set_evidence_status(u, 'consistent-with-known-physics', [])
+        with self.assertRaises(S.ScienceRuleError):
+            S.set_evidence_status(u, 'consistent-with-known-physics', [{'kind': 'opinion'}])
+
+    def test_no_skipping_steps(self):
+        u = self.unit('SCI-F018-GRADE')
+        with self.assertRaises(S.ScienceRuleError):
+            S.set_evidence_status(u, 'simulated', [{'kind': 'simulation'}])
+        with self.assertRaises(S.ScienceRuleError):
+            S.set_evidence_status(u, 'established', [{'kind': 'replication', 'independent': True}])
+
+    def _advance_to_replicated(self, u):
+        S.set_evidence_status(u, 'consistent-with-known-physics', [{'kind': 'literature'}])
+        S.set_evidence_status(u, 'simulated', [{'kind': 'simulation'}])
+        S.set_evidence_status(u, 'predicted', [{'kind': 'prediction'}])
+        S.set_evidence_status(u, 'tested', [{'kind': 'experiment'}])
+        S.set_evidence_status(u, 'replicated', [{'kind': 'replication'}])
+
+    def test_established_needs_independent_replication(self):
+        u = self.unit('SCI-F041-GRADE')
+        self._advance_to_replicated(u)
+        with self.assertRaises(S.ScienceRuleError):
+            S.set_evidence_status(u, 'established', [{'kind': 'replication', 'independent': False}])
+        with self.assertRaises(S.ScienceRuleError):
+            S.set_evidence_status(u, 'established', [{'kind': 'consensus_review'}])
+        S.set_evidence_status(u, 'established', [{'kind': 'independent_replication', 'independent': True}])
+        self.assertEqual(u['evidence_status'], 'established')
+
+    def test_no_generated_unit_claims_established(self):
+        for p in SD.glob('SCI-*.json'):
+            self.assertNotIn(read_json(p)['evidence_status'], ('established', 'replicated', 'tested'))
+
+    def test_disproven_needs_contrary_evidence_and_reopen_only_to_speculative(self):
+        u = self.unit('SCI-F060-GRADE')
+        with self.assertRaises(S.ScienceRuleError):
+            S.set_evidence_status(u, 'disproven', [])
+        S.set_evidence_status(u, 'disproven', [{'kind': 'failed_prediction'}])
+        with self.assertRaises(S.ScienceRuleError):
+            S.set_evidence_status(u, 'tested', [{'kind': 'experiment'}], reason='new data')
+        with self.assertRaises(S.ScienceRuleError):
+            S.set_evidence_status(u, 'speculative')
+        S.set_evidence_status(u, 'speculative', reason='new published result reopens the question')
+        self.assertEqual(u['evidence_status'], 'speculative')
+
+    def test_blocked_needs_reason_and_downgrade_needs_reason(self):
+        u = self.unit('SCI-F024-GRADE')
+        with self.assertRaises(S.ScienceRuleError):
+            S.set_evidence_status(u, 'blocked-by-known-law')
+        S.set_evidence_status(u, 'blocked-by-known-law', reason='no known mechanism; controlling time dilation at world scale')
+        u2 = self.unit('SCI-F041-GRADE')
+        S.set_evidence_status(u2, 'consistent-with-known-physics', [{'kind': 'derivation'}])
+        with self.assertRaises(S.ScienceRuleError):
+            S.set_evidence_status(u2, 'speculative')
+        S.set_evidence_status(u2, 'speculative', reason='source retracted')
+
+    def test_unknown_status_refused(self):
+        u = self.unit('SCI-F018-GRADE')
+        with self.assertRaises(S.ScienceRuleError):
+            S.set_evidence_status(u, 'proven', [{'kind': 'literature'}])
+
+
+class TestRealWorldApproval(ScienceBase):
+    def test_real_world_experiment_waits_for_Ty(self):
+        u = self.unit('SCI-F287-TEST')
+        with self.assertRaises(S.ScienceRuleError):
+            S.mark_real_world_experiment(u, 'clock test', '')
+        S.mark_real_world_experiment(u, 'compare two synchronised clocks', 'desk-safe clocks only', self.log)
+        self.assertEqual(u['status'], 'awaiting_approval')
+        self.assertFalse(S.can_start(u)[0])
+        with self.assertRaises(S.ScienceRuleError):
+            S.approve_real_world_experiment(u, 'worker')
+        S.approve_real_world_experiment(u, 'Ty', self.log)
+        self.assertTrue(S.can_start(u)[0])
+
+    def test_loader_holds_real_world_units_for_approval(self):
+        d = self.tmp / 'sci'
+        d.mkdir()
+        u = self.unit('SCI-F287-TEST')
+        S.mark_real_world_experiment(u, 'clock comparison', 'safe')
+        u['status'] = 'ready'  # pretend someone reset it
+        (d / (u['id'] + '.json')).write_text(json.dumps(u))
+        res = S.load_science_units_into_queue(self.store, self.log, d, self.catalog)
+        self.assertEqual(res['awaiting_approval'], [u['id']])
+        self.assertEqual(self.store.load_unit(u['id'])['status'], 'awaiting_approval')
+
+
+class TestLoadingAndLogs(ScienceBase):
+    def test_load_all_science_units(self):
+        res = S.load_science_units_into_queue(self.store, self.log)
+        self.assertEqual(res['refused'], [])
+        self.assertEqual(len(res['loaded']), len(list(SD.glob('SCI-*.json'))))
+        self.assertEqual(res['awaiting_approval'], [])
+
+    def test_science_wish_runs_through_the_normal_runner_in_mock_mode(self):
+        S.load_science_units_into_queue(self.store, self.log)
+        r = Runner(self.store, self.log, make_endpoint('mock'), max_parallel=1)
+        s = r.run('SCIENCE-F018')
+        self.assertEqual(s['status_counts'], {'verified': 7})
+        # the normal wish F018 is not mixed with its science units
+        self.assertEqual(self.store.units('F018'), [])
+
+    def test_existing_wishes_loader_unaffected(self):
+        res = W.load_units_into_queue(self.store, self.log)
+        self.assertEqual(res['refused'], [])
+        self.assertEqual(len(res['loaded']), len(list((WD / 'units').glob('*.json'))))
+
+    def test_new_sciences_log_is_append_only_proposals(self):
+        S.log_new_science(self.store, self.log, 'photo-pattern science for wishes', 'example proposal', ['SCI-F004-PAT'])
+        S.log_new_science(self.store, self.log, 'second', 'example', ['SCI-F018-HYP'], 'simulated')
+        entries = S.read_new_sciences(self.store)
+        self.assertEqual(len(entries), 2)
+        self.assertTrue(all(e['status'] == 'proposed' for e in entries))
+        with self.assertRaises(S.ScienceRuleError):
+            S.log_new_science(self.store, self.log, 'third', 'x', [], 'established')
+        with self.assertRaises(W.ExcludedWishError):
+            S.log_new_science(self.store, self.log, 'bad', 'x', ['SCI-%s-LIT' % self.e_ids()[0]])
+
+    def test_recheck_lists_grade_units_and_no_E(self):
+        u = S.create_science_recheck(self.store, self.log)
+        ids = u['inputs']['grade_units']
+        self.assertEqual(len(ids), 176)
+        self.assertFalse({i.split('-')[1] for i in ids} & set(self.e_ids()))
+
+
+if __name__ == '__main__':
+    unittest.main()

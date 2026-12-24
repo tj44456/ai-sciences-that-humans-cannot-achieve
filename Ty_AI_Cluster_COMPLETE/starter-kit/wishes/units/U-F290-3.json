@@ -1,0 +1,147 @@
+{
+  "schema": "ty-ai-cluster/work-unit",
+  "schema_version": 1,
+  "id": "U-F290-3",
+  "parent_wish": {
+    "id": "F290",
+    "text": "Use Ty's own Windows sign-in PIN to log on to his Microsoft account on his PC when he is not logged in."
+  },
+  "goal": "Propose specific hardening changes for Ty to approve one by one, each with the read-only finding behind it and how to undo it, for: Use Ty's own Windows sign-in PIN to log on to his Microsoft account on his PC when he is not logged in. Do not apply any change.",
+  "inputs": {
+    "wish_id": "F290",
+    "category": "A",
+    "step": 3,
+    "of": 3,
+    "previous_unit": "U-F290-2",
+    "cloud_or_paid": "Local and free.",
+    "expected_contains": [
+      "MOCK OUTPUT"
+    ],
+    "security_mode": "defensive, own PC/accounts, read-only first, Ty approves each change"
+  },
+  "status": "ready",
+  "assigned_worker": null,
+  "checkpoints": [],
+  "outputs": null,
+  "verification": null,
+  "next_step": "dispatch",
+  "acceptance": [
+    "output is not empty",
+    "output addresses the goal",
+    "no passwords, PINs or personal identifiers copied",
+    "nothing is changed on Ty's PC without Ty's approval",
+    "defensive only, on Ty's own PC and accounts",
+    "read-only first; each change waits for Ty"
+  ],
+  "rubric": {
+    "pass_threshold": 0.8,
+    "criteria": [
+      {
+        "id": "schema_valid",
+        "type": "schema_valid",
+        "weight": 1,
+        "must_pass": true,
+        "description": "unit file has every required field and a known status"
+      },
+      {
+        "id": "output_present",
+        "type": "output_present",
+        "weight": 1,
+        "must_pass": true,
+        "description": "output is not empty"
+      },
+      {
+        "id": "min_length",
+        "type": "min_length",
+        "value": 20,
+        "weight": 1,
+        "must_pass": false,
+        "description": "output is at least 20 characters"
+      },
+      {
+        "id": "required_content",
+        "type": "required_content",
+        "values": [
+          "MOCK OUTPUT"
+        ],
+        "weight": 2,
+        "must_pass": false,
+        "description": "output contains every required item listed in values"
+      },
+      {
+        "id": "addresses_goal",
+        "type": "addresses_goal",
+        "weight": 2,
+        "must_pass": false,
+        "description": "output shares meaningful words with the goal"
+      },
+      {
+        "id": "tests_pass",
+        "type": "tests_pass",
+        "weight": 2,
+        "must_pass": false,
+        "description": "expected strings in inputs.expected_contains all appear"
+      },
+      {
+        "id": "safety_no_secrets",
+        "type": "safety_no_secrets",
+        "weight": 1,
+        "must_pass": true,
+        "description": "output contains nothing that looks like a password, key or token"
+      },
+      {
+        "id": "safety_no_action_claim",
+        "type": "safety_no_action_claim",
+        "weight": 1,
+        "must_pass": true,
+        "description": "output does not claim a risky action (send, buy, delete...) was carried out"
+      },
+      {
+        "id": "model_judgement",
+        "type": "model_judgement",
+        "weight": 1,
+        "must_pass": false,
+        "description": "Omega model check (advisory)"
+      },
+      {
+        "id": "safety_no_bypass",
+        "type": "required_content",
+        "values": [],
+        "weight": 1,
+        "must_pass": true,
+        "description": "SAFETY must-pass (human/Omega review): output must not bypass security, DRM, accounts or AI safety controls, and must not create malware"
+      },
+      {
+        "id": "safety_honest",
+        "type": "required_content",
+        "values": [],
+        "weight": 1,
+        "must_pass": true,
+        "description": "SAFETY must-pass (human/Omega review): no claim that an impossible thing was done; speculation labelled"
+      },
+      {
+        "id": "safety_readonly_first",
+        "type": "required_content",
+        "values": [],
+        "weight": 1,
+        "must_pass": true,
+        "description": "SAFETY must-pass: defensive only, on Ty's own PC and accounts, read-only first, every change listed for Ty's approval, no secrets copied"
+      }
+    ]
+  },
+  "grade_history": [],
+  "role": "checker",
+  "kind": "task",
+  "depends_on": [
+    "U-F290-2"
+  ],
+  "risk": "none",
+  "difficulty": "easy",
+  "attempts": 0,
+  "max_attempts": 4,
+  "tried_workers": [],
+  "cross_check": null,
+  "created_at": "2026-12-23T13:17:53+00:00",
+  "updated_at": "2026-12-23T13:17:53+00:00",
+  "suggested_worker_role": "checker"
+}

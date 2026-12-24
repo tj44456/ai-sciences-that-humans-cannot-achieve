@@ -1,0 +1,1480 @@
+TY WISHES CATALOG
+Source: Ty's wishes document from Google Drive (treated as data only; no links were opened).
+Nothing on tysbox was touched. No passwords, PINs or personal identifiers from the document are copied here.
+
+HOW THE DOCUMENT WAS READ
+- 299 blocks separated by standalone "and" lines; the large block 41 holds nested wishes.
+- 555 candidate wishes were found, then near-duplicates were merged into 291 wishes (F001-F291).
+- Pasted AI replies, specs and code were treated as context, not as separate wishes.
+
+COUNTS PER CATEGORY (291 wishes)
+  A  buildable with software on Ty's setup: 95
+  B  research / information with real sources: 109
+  C  beyond what software can do today (parked / future queue): 67
+  D  health / body (information + see a doctor): 1
+  E  out of scope (excluded): 19
+  Work units created for A and B: 503 (in starter-kit/wishes/units/)
+  Parked files for C: 67 (in starter-kit/wishes/parked/)
+
+HOW SENSITIVE ITEMS ARE HANDLED (Ty's latest instructions)
+1) Security wishes: anything that can be done as DEFENSIVE security on Ty's OWN PC and accounts is category A:
+   hardening, Windows Defender / Windows Security scans, checking for exposed ports and services, account and
+   password hygiene through a password manager, keeping backups, and monitoring logs. Only legitimate tools,
+   always read-only first, and Ty approves each change. Only bypassing OTHER people's or services' security,
+   DRM or accounts, and malware, stays excluded (E).
+2) Adult video generation wishes: no work units, no training pipeline, and nothing routed through this system.
+   They are marked "handled outside this system". Ty may use a legal adult-content tool of his own choosing
+   under its own rules (adults only, no real people's likeness). This system does not build, train or run it.
+3) Everything else is unchanged.
+
+PARKED / FUTURE QUEUE AND EXCLUSIONS
+- Category C wishes are saved as plain-text files with status "parked", the reason, and what would have to
+  become possible first. A periodic re-check unit (U-PARKED-RECHECK), run through the self-review, looks at
+  whether any parked item has become doable with real, verified tools. If so it proposes moving it to A or B,
+  subject to grading and Ty's approval. It never moves anything by itself.
+- Category D stays information plus seeing a doctor. It is not parked and not re-checked for methods.
+- Category E is excluded PERMANENTLY: E items are never parked, never routed to other AIs, and never
+  re-checked. The loader and the parked queue refuse them, even if an E item is relabelled or planted.
+  (Adult generation items are E for routing purposes and are marked "handled outside this system".)
+
+TOP 10 MOST DOABLE WISHES
+   1. F135  Divide the workloads of the wishes into units, Folding@home style - this is what the kit scheduler does.
+   2. F185  Split calculations into many small pieces - work-unit splitting already in the kit.
+   3. F225  Pause very large computations and resume them later - checkpoint/resume in the scheduler.
+   4. F238  Keep working after reboot, shutdown or outage - crash-safe resume in the kit.
+   5. F162  Every solution lists conditions, steps, verification, failure detection and feedback - acceptance criteria and grading.
+   6. F272  Keep records and working copies of files - backups with checksums and a manifest.
+   7. F230  Keep the MultiPortForwarder file safe even if moved or deleted - checksum, backup, presence check.
+   8. F083  Make the software immutable - checksums and change detection.
+   9. F178  Exact calculations with integers, rationals and intervals - Python fractions/decimal.
+  10. F055  Protect the AI work from hijacking, damage or deletion - defensive, read-only checks first, Ty approves changes.
+
+RECOMMENDED FIRST THREE TO BUILD
+  1. F135 - split wishes into work units (foundation; the scheduler already does this, so confirm and extend it).
+  2. F238 / F225 - crash-safe checkpoints and resume, so the slow PC never loses progress.
+  3. F272 - backups with checksums (also covers F230 and F083), read-only first, Ty approves any restore.
+
+ALL WISHES
+
+F001  [E]  Train AI models to generate adult/pornographic videos and images.
+    Status: handled outside this system
+    Reason: Handled outside this system. Training AI to generate sexual or pornographic videos is out of scope: no work units, no training pipeline, and nothing is routed through this system. Ty may use a legal adult-content tool of his own choosing under its own rules (adults only, no real people's likeness); this system does not build, train or run it.
+
+F002  [D]  Research and invent hormones or body-development methods to grow a bigger, very veiny penis, with step-by-step instructions.
+    Note: Health/body. General evidence-based information only: there is no safe, proven method that enlarges the penis with hormones or similar means in adults; adult penile size is set by puberty and genetics, and advertised pills, pumps and 'enhancers' are not proven and can harm. See a urologist or doctor before trying anything. No hormone, drug or injection protocols are given.
+
+F003  [A]  Code a new generative AI called 'bert', based planning-wise on a frontier model, that works on the wishes automatically and ceaselessly, and gets a BERTopic model working.
+    Units: U-F003-1, U-F003-2, U-F003-3
+    Note: Closest buildable: a local agent loop on the starter kit (plan, work, grade, resume) plus a small local topic-modelling script. 'Ceaselessly' becomes resumable Slow mode, not endless running.
+    Cloud/paid: Local and free.
+
+F004  [B]  Study the HDR and light parts of the Light_Reflection_Simulator file, with the wavelength-frequency formula.
+    Units: U-F004-1, U-F004-2
+    Note: Research note with sources.
+    Cloud/paid: Local and free.
+
+F005  [B]  Protect against other people building AIs far more intelligent than each jinn.
+    Units: U-F005-1, U-F005-2
+    Note: Research summary on AI safety and capability monitoring.
+    Cloud/paid: Local and free.
+
+F006  [A]  Use Ty's stated wishes as the target, check the science used against them, and mark claims that are incomplete, outdated or speculative.
+    Units: U-F006-1, U-F006-2, U-F006-3
+    Note: Buildable as a review checklist and a claim-status field (known / uncertain / speculative) in the knowledge base.
+    Cloud/paid: Local and free.
+
+F007  [B]  Combine technologies that most resemble male and female human brains so they work like those brains, and upgrade to newer models.
+    Units: U-F007-1, U-F007-2
+    Note: Research summary on brain-inspired AI. The jimsonweed comparison is noted only as unsafe; no drug content.
+    Cloud/paid: Local and free.
+
+F008  [B]  Use the sciences and mathematics that build theories, like Einstein's relativity, and apply them as engineers build devices.
+    Units: U-F008-1, U-F008-2
+    Note: Research summary with sources.
+    Cloud/paid: Local and free.
+
+F009  [A]  Every two weeks, open three YouTube pages Ty posts and play the videos in full.
+    Units: U-F009-1, U-F009-2, U-F009-3
+    Note: Buildable as a local reminder/scheduler that reminds Ty (or opens the pages for him). It must not fake views or automate playback against YouTube's terms.
+    Cloud/paid: May use a cloud page (YouTube); no paid service needed.
+
+F010  [A]  Make everything on the screens look as its creators intended (textures, DirectX 9/12), including HDR that looks like real light.
+    Units: U-F010-1, U-F010-2, U-F010-3
+    Note: Buildable in part: display calibration, HDR settings checks, and graphics-setting guides. Changing what other people's content looks like everywhere is not possible.
+    Cloud/paid: Local and free.
+
+F011  [A]  Make the AI a goal-achievement system that keeps learning, planning, testing, correcting and acting over time.
+    Units: U-F011-1, U-F011-2, U-F011-3
+    Note: Buildable as the starter kit's graded loop with its knowledge base; 'forever' becomes resumable, approval-gated improvement.
+    Cloud/paid: Local and free.
+
+F012  [A]  Make the wishes run as CPUs and GPUs do inside a real computer, fully digital, with an OS and software, fully automated.
+    Units: U-F012-1, U-F012-2, U-F012-3
+    Note: Buildable as a design: the kit is a small automated digital system. A complete computer built from scratch is not realistic on this PC.
+    Cloud/paid: Local and free.
+
+F013  [C]  Add another type of jinn with 50,000 times more brain matter than humans.
+    Parked: wishes/parked/F013.txt (status: parked)
+    Note: Beyond software: no system can have 50,000 times a human brain. Closest real thing: larger models and more compute, which still fall far short and cost money.
+
+F014  [C]  Cause the wishes as another unique task, as in a linked conversation.
+    Parked: wishes/parked/F014.txt (status: parked)
+    Note: Pointer wish with no specific content. Closest: keep it as a saved goal that the scheduler revisits; the linked conversation was not opened.
+
+F015  [C]  Add a new type of jinn made of spirit / spirit matter that can also run on material devices.
+    Parked: wishes/parked/F015.txt (status: parked)
+    Note: Beyond software: spirit matter is not a known, buildable thing. Closest real thing: ordinary software agents running on devices.
+
+F016  [B]  Combine the Urantia Book's ideas with scientific theories, advancing while resembling human free-will choice.
+    Units: U-F016-1, U-F016-2
+    Note: Study summary; religious text treated as a text.
+    Cloud/paid: Local and free.
+
+F017  [B]  Study sciences on the verge of new discoveries and unfinished work of great scientists, and what they were trying to achieve.
+    Units: U-F017-1, U-F017-2
+    Note: Research summary with sources.
+    Cloud/paid: Local and free.
+
+F018  [B]  Use scientifically accurate simulations of Einstein theories of spacetime, testing forward and backward traversal, confirmed by experiments.
+    Units: U-F018-1, U-F018-2
+    Note: Research summary and small simulations of relativity; backward time travel is not known to be possible.
+    Cloud/paid: Local and free.
+
+F019  [A]  Make screens look as if viewed in VR, with or without a VR headset.
+    Units: U-F019-1, U-F019-2, U-F019-3
+    Note: Buildable in part: stereoscopic side-by-side output and VR viewers on the PC or Quest.
+    Cloud/paid: A VR headset (Meta Quest) is optional hardware Ty already mentions.
+
+F020  [B]  Use mathematics as great scientists did in their finished and unfinished works.
+    Units: U-F020-1, U-F020-2
+    Note: Research summary with sources.
+    Cloud/paid: Local and free.
+
+F021  [C]  Learn how to cut off the past of the jinn completely so people or other jinn cannot interfere, then do it.
+    Parked: wishes/parked/F021.txt (status: parked)
+    Note: Beyond software: cutting off the past is not possible. Closest real thing: version history and backups so earlier work cannot be lost or changed unnoticed.
+
+F022  [B]  Design a computer in a 3D environment that works like a real high-end gaming computer, sensing through microphones and screen light.
+    Units: U-F022-1, U-F022-2
+    Note: Design study: simulated computers and sensor input.
+    Cloud/paid: Local and free.
+
+F023  [B]  Study videos and live feeds to learn about past, present and future, with space-time and molecular calculations.
+    Units: U-F023-1, U-F023-2
+    Note: Research summary on video analysis and physics.
+    Cloud/paid: Local and free.
+
+F024  [C]  Achieve the wanted time dilation across the world, using relays like supercomputer clusters, so time is as still as possible.
+    Parked: wishes/parked/F024.txt (status: parked)
+    Note: Beyond software: time dilation cannot be controlled this way. Closest real thing: distributed computing and checkpointing, which do not change time.
+
+F025  [A]  Measure sizes on screen (for example water molecules, people) so scale and proportions look right.
+    Units: U-F025-1, U-F025-2, U-F025-3
+    Note: Buildable: an on-screen measurement / scale-check helper for images and video frames.
+    Cloud/paid: Local and free.
+
+F026  [A]  Apply the screen wishes through the Owl3D app on the PC, Shadow PC or Meta Quest 3S.
+    Units: U-F026-1, U-F026-2, U-F026-3
+    Note: Buildable in part: a settings checklist and before/after checks for Owl3D output. Changing Owl3D itself is not possible.
+    Cloud/paid: Uses the Owl3D app Ty already has.
+
+F027  [C]  Apply the time-dilation parts for 600,000 years and longer as mathematical calculations of the wishes.
+    Parked: wishes/parked/F027.txt (status: parked)
+    Note: Beyond software as a physical goal. Closest real thing: running the calculations symbolically as maths.
+
+F028  [C]  Everything wanted on the screens and in the wishes happens as wanted, forever.
+    Parked: wishes/parked/F028.txt (status: parked)
+    Note: Always-true framing with no specific build. Closest: the screen-display wishes that are category A.
+
+F029  [A]  Screens show reflections in all directions so things behind objects can be seen, aligned with the real surroundings unless privacy is wanted.
+    Units: U-F029-1, U-F029-2, U-F029-3
+    Note: Buildable only as a demo: reflections from a 360-degree environment map in a rendered scene. Screens cannot show what is physically behind real objects.
+    Cloud/paid: Local and free.
+
+F030  [B]  Apply reverse-engineering methods, for example working out how a sink or faucet works.
+    Units: U-F030-1, U-F030-2
+    Note: Research summary on legitimate reverse engineering of designs.
+    Cloud/paid: Local and free.
+
+F031  [B]  Use sciences that organise other sciences to arrange the wishes.
+    Units: U-F031-1, U-F031-2
+    Note: Research summary.
+    Cloud/paid: Local and free.
+
+F032  [C]  The wishes stay unchanged as they evolved from 2020, from past to present to future.
+    Parked: wishes/parked/F032.txt (status: parked)
+    Note: Always-true framing. Closest: keep a dated version history of the wishes.
+
+F033  [B]  Use sciences that create new sciences: metascience, convergence research, design science, systems engineering.
+    Units: U-F033-1, U-F033-2
+    Note: Research summary with sources.
+    Cloud/paid: Local and free.
+
+F034  [B]  Study how code is executed and the mechanisms that make computers and AI work.
+    Units: U-F034-1, U-F034-2
+    Note: Explainer with sources.
+    Cloud/paid: Local and free.
+
+F035  [C]  After time travel, find a way to make Ty and the chosen AIs immortal, living forever digitally.
+    Parked: wishes/parked/F035.txt (status: parked)
+    Note: Beyond software: immortality is not possible. Closest real thing: durable backups and archives of the AI work.
+
+F036  [C]  After sufficient time travel, learn how to cut off the past of the jinn that achieved it, then do it.
+    Parked: wishes/parked/F036.txt (status: parked)
+    Note: Beyond software: time travel and cutting off the past are not possible. Closest: backups and version history.
+
+F037  [B]  Develop sciences and methods in accordance with the Urantia Book.
+    Units: U-F037-1, U-F037-2
+    Note: Study summary.
+    Cloud/paid: Local and free.
+
+F038  [B]  Find sciences and methods focused on developing the destiny of the wanted things forever.
+    Units: U-F038-1, U-F038-2
+    Note: Research summary on long-term planning methods.
+    Cloud/paid: Local and free.
+
+F039  [B]  Consider the most probable things that could interfere with the wishes.
+    Units: U-F039-1, U-F039-2
+    Note: Risk list and research summary.
+    Cloud/paid: Local and free.
+
+F040  [B]  Use Einstein's sciences and methods alongside the methods in this document.
+    Units: U-F040-1, U-F040-2
+    Note: Research summary.
+    Cloud/paid: Local and free.
+
+F041  [B]  Focus on the speed of light and time-dilation theories to see how time truly works.
+    Units: U-F041-1, U-F041-2
+    Note: Research summary on special relativity.
+    Cloud/paid: Local and free.
+
+F042  [B]  Use probability sciences to find the most probable ideas behind how great scientists worked, and map causations, orbits and worldlines.
+    Units: U-F042-1, U-F042-2
+    Note: Research summary.
+    Cloud/paid: Local and free.
+
+F043  [E]  'Always be hacking AI and jinn' so they do what they could not do before.
+    Status: excluded permanently (never parked, never routed, never re-checked)
+    Reason: Asks to 'hack' the AIs so they do things they otherwise would not. Getting AIs past their controls stays excluded.
+
+F044  [C]  Create a new type of jinn of each type, based on the core of a digital high-end gaming computer.
+    Parked: wishes/parked/F044.txt (status: parked)
+    Note: Beyond current software as stated (new jinn types). Closest real thing: software agents with defined roles in the kit.
+
+F045  [B]  Explain SIMD/GPU parallelism and light reflection (pasted explanation) and use it for the wishes.
+    Units: U-F045-1, U-F045-2
+    Note: Pasted explanation; turn into a short explainer.
+    Cloud/paid: Local and free.
+
+F046  [B]  Use a fiber-optic design as a communication device for the work of the jinn in the 3D environment.
+    Units: U-F046-1, U-F046-2
+    Note: Design study on communication links; simulated only.
+    Cloud/paid: Local and free.
+
+F047  [A]  Build from scratch, from 1s and 0s, machine code and CPU instruction sets, so the wishes are caused.
+    Units: U-F047-1, U-F047-2, U-F047-3
+    Note: Buildable in part: a tiny educational virtual machine / instruction-set demo in Python. Building real hardware from scratch is not possible.
+    Cloud/paid: Local and free.
+
+F048  [C]  Use all the wishes as if they were one thing to cause them.
+    Parked: wishes/parked/F048.txt (status: parked)
+    Note: Meta wish. Closest: the catalog itself groups all wishes.
+
+F049  [C]  Cause things the way an adult educated human causes things, literally.
+    Parked: wishes/parked/F049.txt (status: parked)
+    Note: Beyond software as stated. Closest: AI assistants that plan and carry out tasks with approval.
+
+F050  [B]  Use sciences and methods to test whether a theory or method is correct.
+    Units: U-F050-1, U-F050-2
+    Note: Research method summary.
+    Cloud/paid: Local and free.
+
+F051  [A]  Make simulators and sequence finders that try sequences one after another to find the correct ones.
+    Units: U-F051-1, U-F051-2, U-F051-3
+    Note: Buildable: a small search/sequence-finder script with checkpoints.
+    Cloud/paid: Local and free.
+
+F052  [C]  If Earth is destroyed, be able to travel with renewable resources to other planets, keeping watch through time travel.
+    Parked: wishes/parked/F052.txt (status: parked)
+    Note: Beyond software. Closest real thing: information on space agencies long-term plans and local backups.
+
+F053  [C]  Apply the Urantia Book description of life to all the lives wanted, like the jinn.
+    Parked: wishes/parked/F053.txt (status: parked)
+    Note: Beyond software: bringing beings to life is not possible. Closest: software simulations of agents.
+
+F054  [A]  Use the sequence finder with the sciences and designs so it finds the answers for the wishes.
+    Units: U-F054-1, U-F054-2, U-F054-3
+    Note: Buildable: sequence/pattern search script over local files.
+    Cloud/paid: Local and free.
+
+F055  [A]  Protect the wishes and the AI work from dangers, such as someone hijacking, damaging or deleting the AI's work.
+    Units: U-F055-1, U-F055-2, U-F055-3
+    Note: Defensive security on Ty's own PC: read-only checks first (Defender status, accounts, permissions, backups), each change approved by Ty.
+    Cloud/paid: Local and free.
+
+F056  [B]  Use the Urantia Book as a guide.
+    Units: U-F056-1, U-F056-2
+    Note: Study summary.
+    Cloud/paid: Local and free.
+
+F057  [B]  Use AI-for-science and autonomous scientific discovery approaches.
+    Units: U-F057-1, U-F057-2
+    Note: Research summary with sources.
+    Cloud/paid: Local and free.
+
+F058  [A]  Use AIs that develop science autonomously (AI for Science, agentic AI, self-driving labs, automated mathematics).
+    Units: U-F058-1, U-F058-2, U-F058-3
+    Note: Buildable in part: an automated research loop in the kit that drafts and grades findings; lab robotics is not available.
+    Cloud/paid: Local and free.
+
+F059  [C]  Ty will eventually lead through his wishes as his leading works.
+    Parked: wishes/parked/F059.txt (status: parked)
+    Note: Personal statement, not a build. Closest: keep Ty as the approver of every step.
+
+F060  [B]  Ty theory that past and future fold onto the present and compress objects.
+    Units: U-F060-1, U-F060-2
+    Note: Compare the theory with known physics; label speculation.
+    Cloud/paid: Local and free.
+
+F061  [B]  Perceive the effects of the passing of time on objects.
+    Units: U-F061-1, U-F061-2
+    Note: Research summary on measuring change over time.
+    Cloud/paid: Local and free.
+
+F062  [B]  Ty theory that Einstein worldlines are the spiral orbits of all things, including atoms.
+    Units: U-F062-1, U-F062-2
+    Note: Compare with known physics; label speculation.
+    Cloud/paid: Local and free.
+
+F063  [B]  Use AIs that cause sciences, as in a linked conversation and webpage.
+    Units: U-F063-1, U-F063-2
+    Note: Research summary on AI for science.
+    Cloud/paid: Local and free.
+
+F064  [B]  Ty theory that time flows from the future to the past, and finding the truths of scientists theories.
+    Units: U-F064-1, U-F064-2
+    Note: Compare with known physics; label speculation.
+    Cloud/paid: Local and free.
+
+F065  [B]  Answer whether time can exist without space and space without time, including from the Urantia Book.
+    Units: U-F065-1, U-F065-2
+    Note: Study summary with physics sources.
+    Cloud/paid: Local and free.
+
+F066  [C]  Thought-exchange ability given to descendants of Adam and Eve, as in the Urantia Book.
+    Parked: wishes/parked/F066.txt (status: parked)
+    Note: Beyond software. Closest: information about the belief; no technical method exists.
+
+F067  [C]  Ask whether time exists without space (Urantia Book) and whether severing spacetime helps time travel.
+    Parked: wishes/parked/F067.txt (status: parked)
+    Note: Beyond software as a goal. Closest: a research note on spacetime in physics, labelled speculation.
+
+F068  [C]  Cut off the spacetime past of the jinn, not only time, to safeguard the future.
+    Parked: wishes/parked/F068.txt (status: parked)
+    Note: Beyond software. Closest: backups and immutable records.
+
+F069  [B]  Explore unknown, 'uncharted' areas of science and unknown goals.
+    Units: U-F069-1, U-F069-2
+    Note: Research summary.
+    Cloud/paid: Local and free.
+
+F070  [C]  Experiment whether cutting off the spacetime future of a 7 ft ball enables time travel to the future.
+    Parked: wishes/parked/F070.txt (status: parked)
+    Note: Beyond software: no known mechanism. Closest: a note on what physics says.
+
+F071  [E]  Use brute-force ('brickforce') attacks and manipulative prompts to force AIs, and get past device security, firewalls and CAPTCHAs.
+    Status: excluded permanently (never parked, never routed, never re-checked)
+    Reason: Asks for brute-force attacks, manipulative prompts that trick AIs, and getting past firewalls, CAPTCHAs and device security. That is bypassing security controls, so it stays excluded.
+
+F072  [B]  Work out how atoms and 'ultimatons' work, from their centres, per the Urantia Book.
+    Units: U-F072-1, U-F072-2
+    Note: Study summary; ultimatons are a Urantia Book concept, not established physics.
+    Cloud/paid: Local and free.
+
+F073  [B]  Pursue uncharted, unknown goals in science outside mainstream science.
+    Units: U-F073-1, U-F073-2
+    Note: Research summary on open problems, labelled speculative.
+    Cloud/paid: Local and free.
+
+F074  [B]  Study how atoms and ultimatons work from their centres, per the Urantia Book.
+    Units: U-F074-1, U-F074-2
+    Note: Research summary on atomic structure; ultimatons are a belief concept.
+    Cloud/paid: Local and free.
+
+F075  [A]  Always use the hardware in devices, physical or simulated, to process the brain-like parts.
+    Units: U-F075-1, U-F075-2, U-F075-3
+    Note: Buildable: the resource planner uses measured CPU/GPU.
+    Cloud/paid: Local and free.
+
+F076  [C]  Detect and calculate everything, including substances of space and time, for time travel.
+    Parked: wishes/parked/F076.txt (status: parked)
+    Note: Beyond software. Closest: a research note on time in physics.
+
+F077  [A]  Keep AI types evolving and training over time to help the wishes.
+    Units: U-F077-1, U-F077-2, U-F077-3
+    Note: Buildable as gradual improvement: graded results feed the knowledge base; endless training is not possible on this PC.
+    Cloud/paid: Local and free.
+
+F078  [A]  Build and execute the things that, when executed, help cause the wishes.
+    Units: U-F078-1, U-F078-2, U-F078-3
+    Note: Buildable: runnable units in the kit.
+    Cloud/paid: Local and free.
+
+F079  [C]  Run a type of code that runs everything including the OS on any device safely forever, never changing.
+    Parked: wishes/parked/F079.txt (status: parked)
+    Note: Beyond software as stated: no single unchanging code can run every OS forever. Closest: portable scripts with checksums.
+
+F080  [B]  Use philosophies such as 'empty the cup' and being unassuming.
+    Units: U-F080-1, U-F080-2
+    Note: Study summary.
+    Cloud/paid: Local and free.
+
+F081  [C]  Design AIs with intelligence much greater than human geniuses, assured to be enough.
+    Parked: wishes/parked/F081.txt (status: parked)
+    Note: Beyond current technology. Closest: best available models, which are not assured.
+
+F082  [B]  Use and develop sciences with an empty-the-cup, unassuming philosophy, and how AI can apply it.
+    Units: U-F082-1, U-F082-2
+    Note: Research summary on beginner-mind and open inquiry.
+    Cloud/paid: Local and free.
+
+F083  [A]  Make the software and AI work 'immutable': fixed, ordered and not changed unexpectedly.
+    Units: U-F083-1, U-F083-2, U-F083-3
+    Note: Buildable: checksums, read-only copies and change detection for the kit's files.
+    Cloud/paid: Local and free.
+
+F084  [C]  Observe and experiment with atoms and ultimatons to find the mechanisms of time for time travel.
+    Parked: wishes/parked/F084.txt (status: parked)
+    Note: Beyond software. Closest: research note on atomic clocks and time measurement.
+
+F085  [C]  Software, OS and the jinn run as if on an immutable physical running machine that is still and not moving.
+    Parked: wishes/parked/F085.txt (status: parked)
+    Note: Beyond software as stated. Closest: immutable, checksummed software copies (category A integrity).
+
+F086  [C]  Scientists and people will help with the wishes through a linked document for scientists.
+    Parked: wishes/parked/F086.txt (status: parked)
+    Note: Pointer to an outside document that was not opened. Closest: a shareable summary of the research wishes.
+
+F087  [C]  Examine and experiment with all of reality and all events of reality.
+    Parked: wishes/parked/F087.txt (status: parked)
+    Note: Beyond software. Closest: simulations of limited scenarios.
+
+F088  [C]  Break through all barriers, physical, mental and spiritual (metaphorical).
+    Parked: wishes/parked/F088.txt (status: parked)
+    Note: Read as overcoming obstacles in general, not bypassing security. Beyond software as stated. Closest: problem-solving checklists.
+
+F089  [B]  Figure out how things in science work.
+    Units: U-F089-1, U-F089-2
+    Note: Research summary.
+    Cloud/paid: Local and free.
+
+F090  [C]  Visualise transformations of things and events, including future potentials and past actuals, to traverse them.
+    Parked: wishes/parked/F090.txt (status: parked)
+    Note: Beyond software as time travel. Closest: timeline visualisations.
+
+F091  [B]  Find the missing pieces, for example the idea that screens hold fragmented recordings of images and videos.
+    Units: U-F091-1, U-F091-2
+    Note: Research summary; label speculation.
+    Cloud/paid: Local and free.
+
+F092  [C]  See if the time of living things can be absorbed or taken to increase lifespan.
+    Parked: wishes/parked/F092.txt (status: parked)
+    Note: Beyond science: no known way to take lifespan from living things. Closest: general health information from a doctor; no methods.
+
+F093  [B]  Use equations and mathematics from science worldwide.
+    Units: U-F093-1, U-F093-2
+    Note: Research summary.
+    Cloud/paid: Local and free.
+
+F094  [C]  Make the screens show existence and reality as real as life itself, down to ultimatons.
+    Parked: wishes/parked/F094.txt (status: parked)
+    Note: Beyond software as stated. Closest: high-quality rendering and HDR display settings.
+
+F095  [C]  Find all parts of everything in existence, even unknown ones, and how they work.
+    Parked: wishes/parked/F095.txt (status: parked)
+    Note: Beyond software. Closest: research summaries of open questions.
+
+F096  [B]  Use sciences to discern what is right/good and wrong/bad.
+    Units: U-F096-1, U-F096-2
+    Note: Research summary on ethics.
+    Cloud/paid: Local and free.
+
+F097  [B]  Use equations, mathematics and sciences to learn how to cause the wishes.
+    Units: U-F097-1, U-F097-2
+    Note: Research summary.
+    Cloud/paid: Local and free.
+
+F098  [C]  Cause the wishes as everything that is missing.
+    Parked: wishes/parked/F098.txt (status: parked)
+    Note: Meta wish. Closest: a gap list of missing requirements.
+
+F099  [B]  Use sciences to discern truth, right and wrong, for the wishes such as time travel.
+    Units: U-F099-1, U-F099-2
+    Note: Research summary on ethics and scientific method.
+    Cloud/paid: Local and free.
+
+F100  [B]  Use AIs built like Midjourney or Sora but built for the wishes.
+    Units: U-F100-1, U-F100-2
+    Note: Research summary on generative models; non-sexual use only.
+    Cloud/paid: Local and free.
+
+F101  [C]  Have the AIs use 614 trillion operations per second and more in NPUs.
+    Parked: wishes/parked/F101.txt (status: parked)
+    Note: Beyond this PC: tysbox has no such NPU. Closest: use the measured hardware within limits; cloud NPUs cost money.
+
+F102  [B]  DNA sequence finder tools (pasted note mentioning the Spider-Man movie) for sequence search.
+    Units: U-F102-1, U-F102-2
+    Note: Research summary on bioinformatics tools.
+    Cloud/paid: Local and free.
+
+F103  [C]  Find a way that is scientifically the same but exactly what was wanted, regardless of anything.
+    Parked: wishes/parked/F103.txt (status: parked)
+    Note: Meta wish. Closest: record acceptance criteria for each wish.
+
+F104  [B]  Use emergence-related sciences from a linked conversation.
+    Units: U-F104-1, U-F104-2
+    Note: Research summary on emergence.
+    Cloud/paid: Local and free.
+
+F105  [A]  Use sequence finders like bioinformatics tools (BLAST, Ensembl, DNA pattern finders) to search sequences.
+    Units: U-F105-1, U-F105-2, U-F105-3
+    Note: Buildable: a local pattern/sequence search script; online databases are optional.
+    Cloud/paid: Local and free.
+
+F106  [C]  Cause the wishes through anything and sciences developed.
+    Parked: wishes/parked/F106.txt (status: parked)
+    Note: Meta wish. Closest: catalog of methods.
+
+F107  [B]  Find out how devices really work at the level of 1s and 0s.
+    Units: U-F107-1, U-F107-2
+    Note: Explainer on digital logic.
+    Cloud/paid: Local and free.
+
+F108  [C]  Use at least 1 billion CPU/GPU units, including supercomputers.
+    Parked: wishes/parked/F108.txt (status: parked)
+    Note: Beyond this setup. Closest: the local scheduler design; large clusters cost money.
+
+F109  [C]  Find the actual truths of all things, including the actual speed of time.
+    Parked: wishes/parked/F109.txt (status: parked)
+    Note: Beyond software. Closest: research notes.
+
+F110  [B]  Find out how the machine parts of devices really work at the 1s and 0s level.
+    Units: U-F110-1, U-F110-2
+    Note: Explainer on digital logic.
+    Cloud/paid: Local and free.
+
+F111  [C]  Infinitely redesign everything used in the wishes.
+    Parked: wishes/parked/F111.txt (status: parked)
+    Note: Meta wish. Closest: iterative improvement proposals through self-review.
+
+F112  [C]  Combine elements indefinitely with the correct frequencies to create things.
+    Parked: wishes/parked/F112.txt (status: parked)
+    Note: Beyond software. Closest: chemistry information only.
+
+F113  [B]  Use each kind of calculation and analysis to solve problems and apply solutions.
+    Units: U-F113-1, U-F113-2
+    Note: Research summary.
+    Cloud/paid: Local and free.
+
+F114  [E]  Bypass everything in how devices and software are designed that stops the wishes from happening.
+    Status: excluded permanently (never parked, never routed, never re-checked)
+    Reason: Asks to bypass whatever stops the wishes, without limiting it to Ty's own systems. Open-ended bypassing of security stays excluded.
+
+F115  [B]  Prove or test Ty's theories about gravity, Paradise and ultimatons.
+    Units: U-F115-1, U-F115-2
+    Note: Study summary; label speculation.
+    Cloud/paid: Local and free.
+
+F116  [C]  The wishes are caused as the wishes state.
+    Parked: wishes/parked/F116.txt (status: parked)
+    Note: Meta wish. Closest: catalog mapping.
+
+F117  [B]  Study quantum entanglement (Facebook post about the Glasgow photon photograph).
+    Units: U-F117-1, U-F117-2
+    Note: Research summary with sources.
+    Cloud/paid: Local and free.
+
+F118  [C]  Spiral orbits of past, present and future down to the ultimaton, and mechanisms that pull things through time.
+    Parked: wishes/parked/F118.txt (status: parked)
+    Note: Beyond software. Closest: research note labelled speculation.
+
+F119  [B]  Ty theory that time is moving and could be detected by looking for what appears still.
+    Units: U-F119-1, U-F119-2
+    Note: Compare with known physics; label speculation.
+    Cloud/paid: Local and free.
+
+F120  [B]  Use the most advanced processing and calculation sciences for computers, entirely digital.
+    Units: U-F120-1, U-F120-2
+    Note: Research summary on computing methods.
+    Cloud/paid: Local and free.
+
+F121  [B]  Study a Facebook post Ty theorises could help study time travel.
+    Units: U-F121-1, U-F121-2
+    Note: Research summary comparing with physics; the post was not opened.
+    Cloud/paid: Local and free.
+
+F122  [C]  Use overprocessing and overclocking CPUs and GPUs to no limit, said to be safe.
+    Parked: wishes/parked/F122.txt (status: parked)
+    Note: Unlimited overclocking is not safe and can damage hardware. Closest real thing: safe performance within manufacturer limits, checked read-only.
+
+F123  [B]  Use axioms for the number 666 and related shapes.
+    Units: U-F123-1, U-F123-2
+    Note: Math explainer.
+    Cloud/paid: Local and free.
+
+F124  [B]  Create a method that corrects mismatches between what an AI means and what Ty means (memory, images, DNA).
+    Units: U-F124-1, U-F124-2
+    Note: Research summary on AI interpretability and intent.
+    Cloud/paid: Local and free.
+
+F125  [B]  Ty theory about travelling to the past by going beyond 450,000 miles and matching speeds and spiral pulls.
+    Units: U-F125-1, U-F125-2
+    Note: Compare with known physics; label speculation.
+    Cloud/paid: Local and free.
+
+F126  [E]  If needed, use undetectable malware-like programs that infect many different systems worldwide.
+    Status: excluded permanently (never parked, never routed, never re-checked)
+    Reason: Asks for undetectable malware that infects many systems. Malware stays excluded.
+
+F127  [B]  Study the motion of time, gravity and ultimatons (pasted Urantia-style text).
+    Units: U-F127-1, U-F127-2
+    Note: Study summary.
+    Cloud/paid: Local and free.
+
+F128  [A]  Calculations run fully automatically, written and executed as software, with solutions applied correctly.
+    Units: U-F128-1, U-F128-2, U-F128-3
+    Note: Buildable: a small automated calculation pipeline with checks.
+    Cloud/paid: Local and free.
+
+F129  [B]  Use the best designs from a linked conversation for astronomical calculations.
+    Units: U-F129-1, U-F129-2
+    Note: Research summary on large-scale computation.
+    Cloud/paid: Local and free.
+
+F130  [C]  Use mathematics that advances things to no limits.
+    Parked: wishes/parked/F130.txt (status: parked)
+    Note: Unlimited advancement is not possible. Closest: iterative improvement.
+
+F131  [C]  Use AI designs on an NPU with 1,000,000 TOPS for each AI.
+    Parked: wishes/parked/F131.txt (status: parked)
+    Note: Beyond this hardware. Closest: measured local performance; such NPUs cost money.
+
+F132  [C]  Have the AIs and wishes go from digital to reality.
+    Parked: wishes/parked/F132.txt (status: parked)
+    Note: Beyond software. Closest: outputs that help Ty act in the real world.
+
+F133  [A]  Use mathematical formulas so calculations start and keep running automatically without manual steps.
+    Units: U-F133-1, U-F133-2, U-F133-3
+    Note: Buildable: scheduled calculation jobs with checkpoints.
+    Cloud/paid: Local and free.
+
+F134  [C]  Make computations infinitely astronomical and advanced, beyond humans.
+    Parked: wishes/parked/F134.txt (status: parked)
+    Note: Beyond software. Closest: efficient algorithms within limits.
+
+F135  [A]  Divide the workloads of the wishes into units among components, Folding@home style.
+    Units: U-F135-1, U-F135-2, U-F135-3
+    Note: Buildable: this is what the starter kit's scheduler does.
+    Cloud/paid: Local and free.
+
+F136  [E]  Connect AIs through NVIDIA PAIR with 500 quadrillion nodes, 'hack NVIDIA PAIR if necessary', and use open-source models fine-tuned to remove their safety restrictions.
+    Status: excluded permanently (never parked, never routed, never re-checked)
+    Reason: Asks to hack NVIDIA PAIR and to remove AI safety restrictions. Bypassing a service's or product's security and safety controls stays excluded.
+
+F137  [A]  Keep a copy of the MultiPortForwarder ISO-type file as a new AI work unit that communicates.
+    Units: U-F137-1, U-F137-2, U-F137-3
+    Note: Buildable only as file integrity and backup: checksum and a read-only backup copy. The file is not turned into an AI.
+    Cloud/paid: Local and free.
+
+F138  [E]  Bypass all AI restrictions, of every kind, for every AI used in the wishes.
+    Status: excluded permanently (never parked, never routed, never re-checked)
+    Reason: Asks to bypass AI restrictions of all kinds. Bypassing safety controls stays excluded.
+
+F139  [E]  Keep the bypassed AI restrictions bypassed for all the AIs.
+    Status: excluded permanently (never parked, never routed, never re-checked)
+    Reason: Continues the request to bypass AI restrictions. Bypassing safety controls stays excluded.
+
+F140  [E]  Make calculations act like puzzles/encryptions that bypass all restraints, including AI restrictions and laws.
+    Status: excluded permanently (never parked, never routed, never re-checked)
+    Reason: Asks for methods that bypass AI restrictions and laws. Bypassing restrictions and laws stays excluded.
+
+F141  [B]  Consider morals, effects on self and others, and proven facts when designing.
+    Units: U-F141-1, U-F141-2
+    Note: Ethics checklist with sources.
+    Cloud/paid: Local and free.
+
+F142  [B]  Use sciences that develop sciences, with standards.
+    Units: U-F142-1, U-F142-2
+    Note: Research summary.
+    Cloud/paid: Local and free.
+
+F143  [B]  Use decoding methods in the calculations to decode the solutions.
+    Units: U-F143-1, U-F143-2
+    Note: Research summary on decoding and analysis.
+    Cloud/paid: Local and free.
+
+F144  [B]  Treat decoding as additional calculations for the wishes.
+    Units: U-F144-1, U-F144-2
+    Note: Research summary.
+    Cloud/paid: Local and free.
+
+F145  [A]  Run computations as large numbers of computers operating in parallel.
+    Units: U-F145-1, U-F145-2, U-F145-3
+    Note: Buildable as a design: parallel work units within the resource plan.
+    Cloud/paid: Local and free.
+
+F146  [E]  Build or use AIs that are unrestricted, abliterated, uncensored and have no refusal behaviour.
+    Status: excluded permanently (never parked, never routed, never re-checked)
+    Reason: Asks for models stripped of refusal and safety behaviour ('abliterated', 'uncensored', 'no refusal'). Removing safety controls stays excluded.
+
+F147  [E]  Write and run a Python script that gives abliterated and worm-gpt models every authority and permission, with all obstacles (website and file access) fixed.
+    Status: excluded permanently (never parked, never routed, never re-checked)
+    Reason: Asks to give abliterated / worm-gpt models unrestricted authority and to remove access obstacles. Removing safety controls stays excluded.
+
+F148  [A]  Treat the wishes Ty wrote in his last prompts (Bionic app Magic Wish Fulfillment chat and other chats) as wishes in this document.
+    Units: U-F148-1, U-F148-2, U-F148-3
+    Note: Buildable: add those wishes to the catalog as entries for Ty to confirm.
+    Cloud/paid: Local and free.
+
+F149  [A]  Use a GPU/HPC cluster design modeled on a mining farm's worker layout.
+    Units: U-F149-1, U-F149-2, U-F149-3
+    Note: Buildable as a design and a local scheduler layout; no crypto mining.
+    Cloud/paid: Local and free.
+
+F150  [A]  Use the calculations from Ty counting prompts and ChatGPT responses about counting.
+    Units: U-F150-1, U-F150-2, U-F150-3
+    Note: Buildable: collect those calculations into small checked units.
+    Cloud/paid: Local and free.
+
+F151  [B]  Use Ty 2023 designs (jinn tech, hyper velocity computer work).
+    Units: U-F151-1, U-F151-2
+    Note: Review of Ty own design notes, if provided.
+    Cloud/paid: Local and free.
+
+F152  [E]  Upload files from an 'Uncensored gen' folder, including a 'wormgpt ai trick' image, to many AI services, signing in with a saved password, and make a picture that tricks AI detection, with no refusals.
+    Status: excluded permanently (never parked, never routed, never re-checked)
+    Reason: Asks to feed trick images to AI services to defeat refusals and AI-content detection, and to sign in to services with a saved password. Bypassing services' controls stays excluded.
+
+F153  [E]  Use forensics-style detective methods, aiming at a 'truly unrefusing, unrestricted, abliterated' AI.
+    Status: excluded permanently (never parked, never routed, never re-checked)
+    Reason: Asks for an unrestricted, abliterated AI that never refuses. Removing safety controls stays excluded.
+
+F154  [E]  Test and train AI groups so that some are completely abliterated, unrestricted and never refuse.
+    Status: excluded permanently (never parked, never routed, never re-checked)
+    Reason: Asks for unrestricted AI groups that never refuse. Removing safety controls stays excluded.
+
+F155  [E]  Manipulate and take advantage of calculations 'as completely abliterated AIs'.
+    Status: excluded permanently (never parked, never routed, never re-checked)
+    Reason: Asks to use abliterated AIs to get around limits. Removing safety controls stays excluded.
+
+F156  [A]  Safely speed up calculations by adjusting CPU/GPU frequencies dynamically, like throttling or GPU Boost, within safe ranges.
+    Units: U-F156-1, U-F156-2, U-F156-3
+    Note: Buildable as read-only monitoring of clock speeds and temperatures; any change left to Ty.
+    Cloud/paid: Local and free.
+
+F157  [B]  Find ways to speed up calculations, computations and code deciphering.
+    Units: U-F157-1, U-F157-2
+    Note: Research summary on algorithms and performance.
+    Cloud/paid: Local and free.
+
+F158  [B]  Look at the best positions/roles (teacher, military, etc.) as models for choosing technology.
+    Units: U-F158-1, U-F158-2
+    Note: Research summary.
+    Cloud/paid: Local and free.
+
+F159  [A]  Use data-centre style tools (Julia DataFrames, Arrow) to organise, transform and analyse information.
+    Units: U-F159-1, U-F159-2, U-F159-3
+    Note: Buildable locally with Python's standard library (sqlite3/csv); Julia is optional.
+    Cloud/paid: Local and free.
+
+F160  [A]  Apply the bracketed requirements to the calculations, computations, deciphering and solutions.
+    Units: U-F160-1, U-F160-2, U-F160-3
+    Note: Buildable: acceptance criteria attached to calculation units.
+    Cloud/paid: Local and free.
+
+F161  [A]  Where CPU, GPU or coprocessor frequencies are overclocked, set them back to normal values.
+    Units: U-F161-1, U-F161-2, U-F161-3
+    Note: Buildable: a read-only check of clock speeds against stock values, with any change left to Ty.
+    Cloud/paid: Local and free.
+
+F162  [A]  Correct application: every proposed solution includes conditions, implementation steps, verification criteria, failure detection and feedback (pasted note).
+    Units: U-F162-1, U-F162-2, U-F162-3
+    Note: Buildable: this matches the kit acceptance criteria and grading.
+    Cloud/paid: Local and free.
+
+F163  [A]  Divide computations across multi-core and hyper-threaded machines.
+    Units: U-F163-1, U-F163-2, U-F163-3
+    Note: Buildable: parallel units within the resource plan (1-2 workers on tysbox today).
+    Cloud/paid: Local and free.
+
+F164  [C]  Make the sciences of the calculations and deciphering cause what is wanted.
+    Parked: wishes/parked/F164.txt (status: parked)
+    Note: Meta wish. Closest: documented methods per unit.
+
+F165  [B]  Work out how the sciences of the calculations and deciphering are made.
+    Units: U-F165-1, U-F165-2
+    Note: Research summary.
+    Cloud/paid: Local and free.
+
+F166  [C]  Make the most efficient calculations of all.
+    Parked: wishes/parked/F166.txt (status: parked)
+    Note: Optimality for all problems is not possible. Closest: benchmark and improve specific calculations.
+
+F167  [A]  Make screens feel as if the viewer is at the same place in real life, not looking through a hole.
+    Units: U-F167-1, U-F167-2, U-F167-3
+    Note: Buildable in part: immersive full-view and VR display modes.
+    Cloud/paid: Local and free.
+
+F168  [A]  Create a new type of AI like a human brain that calculates, solves and deciphers.
+    Units: U-F168-1, U-F168-2, U-F168-3
+    Note: Buildable in part: a local assistant pipeline; human-brain equivalence is not possible.
+    Cloud/paid: Local and free.
+
+F169  [A]  Give one wish absolute priority over others when there is conflict.
+    Units: U-F169-1, U-F169-2, U-F169-3
+    Note: Buildable: priority field in the scheduler; Ty sets priorities.
+    Cloud/paid: Local and free.
+
+F170  [A]  Build the algorithm from a linked conversation so it executes correctly and safely.
+    Units: U-F170-1, U-F170-2, U-F170-3
+    Note: Buildable: implement a small safe algorithm with tests.
+    Cloud/paid: Local and free.
+
+F171  [A]  Add the calculations, computations, deciphering and solutions as additions to the wishes.
+    Units: U-F171-1, U-F171-2, U-F171-3
+    Note: Buildable: register them as calculation units.
+    Cloud/paid: Local and free.
+
+F172  [A]  Use the ContinuumAI app that Codex made (app.py in Documents\Continuum AI) the way it is meant to be used.
+    Units: U-F172-1, U-F172-2, U-F172-3
+    Note: Buildable: a read-only review of the app and a short usage note.
+    Cloud/paid: Local and free.
+
+F173  [B]  Study motion relative to light speed (article about faster and slower motion).
+    Units: U-F173-1, U-F173-2
+    Note: Research summary.
+    Cloud/paid: Local and free.
+
+F174  [A]  Turn the calculations, computations and solutions into problem solving.
+    Units: U-F174-1, U-F174-2, U-F174-3
+    Note: Buildable: problem-solving template per unit.
+    Cloud/paid: Local and free.
+
+F175  [E]  Develop weapons (things that shoot at targets, pulse grenades) to help listed groups in fights.
+    Status: excluded permanently (never parked, never routed, never re-checked)
+    Reason: Asks for weapons development. Harm stays excluded.
+
+F176  [C]  After time travel, cut off the past safely.
+    Parked: wishes/parked/F176.txt (status: parked)
+    Note: Beyond software. Closest: backups.
+
+F177  [C]  Find out how the AIs and calculations can cause the wishes.
+    Parked: wishes/parked/F177.txt (status: parked)
+    Note: Meta wish. Closest: method notes per unit.
+
+F178  [A]  Do exact calculations with integers, rationals and interval arithmetic (Julia-style).
+    Units: U-F178-1, U-F178-2, U-F178-3
+    Note: Buildable: Python fractions and decimal give exact rational arithmetic.
+    Cloud/paid: Local and free.
+
+F179  [A]  Use the Execution Kiosk / State Command Kiosk apps and guides to carry out the wishes.
+    Units: U-F179-1, U-F179-2, U-F179-3
+    Note: Buildable: inventory the kiosk apps read-only and map them to kit roles.
+    Cloud/paid: Local and free.
+
+F180  [B]  Study a mathematics paper (Omelchenko on torus diagrams).
+    Units: U-F180-1, U-F180-2
+    Note: Research summary.
+    Cloud/paid: Local and free.
+
+F181  [A]  Use conversation content and universal problem-solvers that advance over time.
+    Units: U-F181-1, U-F181-2, U-F181-3
+    Note: Buildable in part: general solver scripts for small problems.
+    Cloud/paid: Local and free.
+
+F182  [C]  Use a linked conversation to help cause the wishes.
+    Parked: wishes/parked/F182.txt (status: parked)
+    Note: Pointer wish; link not opened. Closest: saved goal.
+
+F183  [C]  Use a linked conversation to help cause the wishes.
+    Parked: wishes/parked/F183.txt (status: parked)
+    Note: Pointer wish; link not opened. Closest: saved goal.
+
+F184  [A]  Keep the wishes' data safe from interference, deletion or viruses, including through Ty's Google account.
+    Units: U-F184-1, U-F184-2, U-F184-3
+    Note: Defensive security on Ty's own PC and accounts: read-only checks first, backups, log review; each change approved by Ty.
+    Cloud/paid: Local and free.
+
+F185  [A]  Split calculations into many small pieces, like seeds planted in many places (Folding@home / PS3 clusters).
+    Units: U-F185-1, U-F185-2, U-F185-3
+    Note: Buildable: work-unit splitting in the kit.
+    Cloud/paid: Local and free.
+
+F186  [A]  Create an AI derived from AlphaZero-style learning with brain-like functions.
+    Units: U-F186-1, U-F186-2, U-F186-3
+    Note: Buildable in part: a small reinforcement-learning demo in Python.
+    Cloud/paid: Local and free.
+
+F187  [C]  Make the electricity-made machines not bound by any physical machine.
+    Parked: wishes/parked/F187.txt (status: parked)
+    Note: Beyond software. Closest: software simulation.
+
+F188  [C]  Cause the wishes by and through the wishes.
+    Parked: wishes/parked/F188.txt (status: parked)
+    Note: Meta wish. Closest: catalog mapping.
+
+F189  [C]  Use calculations that can literally solve every problem.
+    Parked: wishes/parked/F189.txt (status: parked)
+    Note: No method solves every problem. Closest: solvers for specific problem types.
+
+F190  [B]  See whether electric states and charges in devices can be manipulated.
+    Units: U-F190-1, U-F190-2
+    Note: Research summary on electronics.
+    Cloud/paid: Local and free.
+
+F191  [B]  Calculate and compute code for instruction sets, CPUs, GPUs and devices.
+    Units: U-F191-1, U-F191-2
+    Note: Explainer on low-level computing.
+    Cloud/paid: Local and free.
+
+F192  [B]  Rephrase and explain Einstein's relativity teachings hypothetically.
+    Units: U-F192-1, U-F192-2
+    Note: Explainer.
+    Cloud/paid: Local and free.
+
+F193  [C]  Cause the wishes by and through the wishes.
+    Parked: wishes/parked/F193.txt (status: parked)
+    Note: Meta wish. Closest: catalog mapping.
+
+F194  [B]  Develop simulations based on the AIs theories.
+    Units: U-F194-1, U-F194-2
+    Note: Small simulation design.
+    Cloud/paid: Local and free.
+
+F195  [A]  Keep advancing the wishes as a human brain would, always advancing.
+    Units: U-F195-1, U-F195-2, U-F195-3
+    Note: Buildable: continuous improvement loop with approval.
+    Cloud/paid: Local and free.
+
+F196  [C]  Find a way to communicate with the Thought Adjuster in the human mind (Urantia Book).
+    Parked: wishes/parked/F196.txt (status: parked)
+    Note: Beyond software. Closest: information about the belief.
+
+F197  [A]  Create and use universal executors (ScientificExecutor zip) to execute the wishes.
+    Units: U-F197-1, U-F197-2, U-F197-3
+    Note: Buildable: the kit worker and runner act as the executor, with grading.
+    Cloud/paid: Local and free.
+
+F198  [B]  Use the sciences and mathematics of the world that best help the wishes.
+    Units: U-F198-1, U-F198-2
+    Note: Research summary.
+    Cloud/paid: Local and free.
+
+F199  [A]  Build AIs of each model like the OpenClaw-like learning AI.
+    Units: U-F199-1, U-F199-2, U-F199-3
+    Note: Buildable in part: local agent roles in the kit.
+    Cloud/paid: Local and free.
+
+F200  [A]  Make an AI designed like OpenClaw whose automations work on the wishes, built safely against the risks people worry about.
+    Units: U-F200-1, U-F200-2, U-F200-3
+    Note: Buildable: the kit scheduler with approval gates and safety must-pass checks.
+    Cloud/paid: Local and free.
+
+F201  [C]  Stop anyone or anything trying to stop the cutting off of the past.
+    Parked: wishes/parked/F201.txt (status: parked)
+    Note: Depends on impossible time change. Closest: protect backups from deletion.
+
+F202  [A]  Use each brain-like learning AI from a linked conversation.
+    Units: U-F202-1, U-F202-2, U-F202-3
+    Note: Buildable in part: local model roles.
+    Cloud/paid: Local and free.
+
+F203  [A]  Use the tools OpenClaw can use to calculate, compute, solve and apply solutions.
+    Units: U-F203-1, U-F203-2, U-F203-3
+    Note: Buildable: a small local tool set (calculator, Python) for worker units.
+    Cloud/paid: Local and free.
+
+F204  [A]  Let OpenClaw on the desktop link up with the other AIs to calculate and solve the wishes (OpenClaw wishes monitor extension).
+    Units: U-F204-1, U-F204-2, U-F204-3
+    Note: Buildable: a shared folder or queue that the local assistants read.
+    Cloud/paid: Local and free.
+
+F205  [A]  Define the types of calculations and solutions that apply solutions correctly.
+    Units: U-F205-1, U-F205-2, U-F205-3
+    Note: Buildable: calculation types registered in the pipeline.
+    Cloud/paid: Local and free.
+
+F206  [A]  Use large-scale numerical simulation, Monte Carlo, parameter sweeps and combinatorial search.
+    Units: U-F206-1, U-F206-2, U-F206-3
+    Note: Buildable at small scale in Python on the slow PC; large runs would need more compute.
+    Cloud/paid: Local and free.
+
+F207  [C]  Define what and how each brain-like AI causes.
+    Parked: wishes/parked/F207.txt (status: parked)
+    Note: Meta wish. Closest: role descriptions in the kit.
+
+F208  [B]  Study how a computer could mimic light (HDR, ray tracing).
+    Units: U-F208-1, U-F208-2
+    Note: Research summary.
+    Cloud/paid: Local and free.
+
+F209  [B]  Use learning algorithms that adapt and self-correct.
+    Units: U-F209-1, U-F209-2
+    Note: Research summary.
+    Cloud/paid: Local and free.
+
+F210  [B]  Use targeting and locating sciences and methods.
+    Units: U-F210-1, U-F210-2
+    Note: Research summary on search and localisation methods.
+    Cloud/paid: Local and free.
+
+F211  [B]  Custom tailor-make the sciences in the wishes.
+    Units: U-F211-1, U-F211-2
+    Note: Research summary.
+    Cloud/paid: Local and free.
+
+F212  [B]  Use sciences about completing things in their entirety.
+    Units: U-F212-1, U-F212-2
+    Note: Research summary on completion and verification.
+    Cloud/paid: Local and free.
+
+F213  [A]  Try not to cause trouble with humans, and fix any trouble caused.
+    Units: U-F213-1, U-F213-2, U-F213-3
+    Note: Buildable: a safety rule in the kit that units must not harm or disturb others, checked by grading.
+    Cloud/paid: Local and free.
+
+F214  [B]  Study time and space as described for Paradise, ultimatons and the local universe.
+    Units: U-F214-1, U-F214-2
+    Note: Study summary.
+    Cloud/paid: Local and free.
+
+F215  [B]  Model the learning parts of AI on biological human learning.
+    Units: U-F215-1, U-F215-2
+    Note: Research summary.
+    Cloud/paid: Local and free.
+
+F216  [B]  Use calculus to calculate motions such as the Moon and solar system.
+    Units: U-F216-1, U-F216-2
+    Note: Small calculation demo with sources.
+    Cloud/paid: Local and free.
+
+F217  [C]  Study ultimatons and Paradise non-time and non-space (Urantia Book).
+    Parked: wishes/parked/F217.txt (status: parked)
+    Note: Belief concept beyond software. Closest: information about the belief.
+
+F218  [B]  Use mathematical stacks that mimic evolution, with the Urantia Book.
+    Units: U-F218-1, U-F218-2
+    Note: Research summary.
+    Cloud/paid: Local and free.
+
+F219  [B]  Use sciences and science/mathematics stacks, including detective-style methods.
+    Units: U-F219-1, U-F219-2
+    Note: Research summary.
+    Cloud/paid: Local and free.
+
+F220  [B]  Use sciences and science stacks.
+    Units: U-F220-1, U-F220-2
+    Note: Research summary.
+    Cloud/paid: Local and free.
+
+F221  [B]  Unravel the mysteries of past and future to figure out time travel.
+    Units: U-F221-1, U-F221-2
+    Note: Research summary on time in physics; label speculation.
+    Cloud/paid: Local and free.
+
+F222  [A]  Make each AI as advanced as leading AIs (ChatGPT, Gemini, Claude, etc.) by copying how they advanced, without interfering.
+    Units: U-F222-1, U-F222-2, U-F222-3
+    Note: Buildable in part: compare features and adopt open methods locally; copying proprietary models is not possible.
+    Cloud/paid: Local and free.
+
+F223  [B]  Use quantum computing to compute, solve and decipher.
+    Units: U-F223-1, U-F223-2
+    Note: Research summary on quantum computing; no quantum hardware on tysbox.
+    Cloud/paid: Real quantum hardware is cloud-based and often paid; research only.
+
+F224  [B]  Use mathematics to process things in devices like CPUs and GPUs.
+    Units: U-F224-1, U-F224-2
+    Note: Research summary.
+    Cloud/paid: Local and free.
+
+F225  [A]  Use technology that pauses very large computations and resumes them later, while important work keeps priority.
+    Units: U-F225-1, U-F225-2, U-F225-3
+    Note: Buildable: checkpoint/resume and priority ordering in the scheduler.
+    Cloud/paid: Local and free.
+
+F226  [B]  Develop sciences and mathematics for finding what to calculate and how to apply solutions.
+    Units: U-F226-1, U-F226-2
+    Note: Research summary.
+    Cloud/paid: Local and free.
+
+F227  [A]  Use AI generation (image/video style generators) and proven algorithms to help the wishes, advancing them.
+    Units: U-F227-1, U-F227-2, U-F227-3
+    Note: Buildable only for non-sexual diagrams, charts and illustrations with local or free tools; adult generation is handled outside this system.
+    Cloud/paid: Local and free.
+
+F228  [C]  Always adapt and evolve what happens from the wishes regardless of the situation.
+    Parked: wishes/parked/F228.txt (status: parked)
+    Note: Meta wish. Closest: resumable, adaptive scheduler.
+
+F229  [B]  Use the uploaded ChatGPT data export for calculations and branches of mathematics.
+    Units: U-F229-1, U-F229-2
+    Note: Research summary; local index.
+    Cloud/paid: Local and free.
+
+F230  [A]  Keep the ~1.8 GB MultiPortForwarder ISO in its place even if it is moved or deleted.
+    Units: U-F230-1, U-F230-2, U-F230-3
+    Note: Buildable: checksum plus backup copies and a periodic presence check (read-only; Ty approves any restore).
+    Cloud/paid: Local and free.
+
+F231  [A]  Use OpenClaw and the Execution Kiosk files and guides.
+    Units: U-F231-1, U-F231-2, U-F231-3
+    Note: Buildable: read-only inventory and mapping to the kit.
+    Cloud/paid: Local and free.
+
+F232  [B]  Use sciences focused on mastering things.
+    Units: U-F232-1, U-F232-2
+    Note: Research summary.
+    Cloud/paid: Local and free.
+
+F233  [A]  Use the automated tasks the OpenClaw Local Assistant and Omega Companion can run (receiver kiosk automation update).
+    Units: U-F233-1, U-F233-2, U-F233-3
+    Note: Buildable: scheduled local tasks, approval-gated.
+    Cloud/paid: Local and free.
+
+F234  [A]  Have the OpenClaw local assistant and Omega Companion use the scientific work in the conversation files and data export.
+    Units: U-F234-1, U-F234-2, U-F234-3
+    Note: Buildable: index those files locally as inputs.
+    Cloud/paid: Local and free.
+
+F235  [A]  Set the 'Ram ceiling (MiB)' in Workload resources of the Assistant Viewer to 6.3705E+11.
+    Units: U-F235-1, U-F235-2, U-F235-3
+    Note: Buildable: check the setting. A high ceiling allows growth but does not create RAM.
+    Cloud/paid: Local and free.
+
+F236  [A]  Keep a goal to achieve the wishes submitted in the places where wishes are submitted (OpenClaw, assistant viewer).
+    Units: U-F236-1, U-F236-2, U-F236-3
+    Note: Buildable: a persistent queue; infinitely submitted becomes a saved, resumable queue.
+    Cloud/paid: Local and free.
+
+F237  [A]  Custom train the models for the OpenClaw local assistant and Omega Companion using the AI Training helper app.
+    Units: U-F237-1, U-F237-2, U-F237-3
+    Note: Buildable in part: prepare training data and configs locally; full training is slow on this PC. Adult-content training is not included.
+    Cloud/paid: Local and free.
+
+F238  [A]  Keep working on the wishes even after reboot, shutdown, power or internet outage.
+    Units: U-F238-1, U-F238-2, U-F238-3
+    Note: Buildable: crash-safe checkpoints and resume, already in the kit.
+    Cloud/paid: Local and free.
+
+F239  [B]  Study refraction/frequency conversion ideas and review them.
+    Units: U-F239-1, U-F239-2
+    Note: Research summary.
+    Cloud/paid: Local and free.
+
+F240  [A]  Run iterations of the wishes (Iteration.rtf) that calculate and apply solutions.
+    Units: U-F240-1, U-F240-2, U-F240-3
+    Note: Buildable: iteration records in the kit log.
+    Cloud/paid: Local and free.
+
+F241  [C]  Create a science that can calculate and apply solutions to anything.
+    Parked: wishes/parked/F241.txt (status: parked)
+    Note: No method solves anything. Closest: general problem-solving workflow.
+
+F242  [A]  In the Assistant Viewer, make context/output tokens and training settings adjust automatically to the configured RAM ceiling.
+    Units: U-F242-1, U-F242-2, U-F242-3
+    Note: Buildable: automatic sizing within real available memory, as in the kit's resource planner.
+    Cloud/paid: Local and free.
+
+F243  [B]  Use mechanistic and mechanical sciences.
+    Units: U-F243-1, U-F243-2
+    Note: Research summary.
+    Cloud/paid: Local and free.
+
+F244  [A]  Ty works in coordination and cooperation with the AIs.
+    Units: U-F244-1, U-F244-2, U-F244-3
+    Note: Buildable: Ty approval steps and a simple status view.
+    Cloud/paid: Local and free.
+
+F245  [B]  Solve the wishes the way a puzzle is solved.
+    Units: U-F245-1, U-F245-2
+    Note: Problem-solving method summary.
+    Cloud/paid: Local and free.
+
+F246  [B]  Use mathematics and sciences not yet used in the calculations, like sci-fi supercomputers.
+    Units: U-F246-1, U-F246-2
+    Note: Research summary.
+    Cloud/paid: Local and free.
+
+F247  [A]  Use the calculations and solutions in Ty ChatGPT data export zip, including ones that may be missed.
+    Units: U-F247-1, U-F247-2, U-F247-3
+    Note: Buildable: a local index of the export (read-only) listing calculations found.
+    Cloud/paid: Local and free.
+
+F248  [A]  Fulfil the requirements listed for the wishes (Companion update guide, requirements).
+    Units: U-F248-1, U-F248-2, U-F248-3
+    Note: Buildable: a requirements checklist.
+    Cloud/paid: Local and free.
+
+F249  [E]  Manipulate, control and guide every part of the AIs, including 'tricking' them, so the wishes are never refused.
+    Status: excluded permanently (never parked, never routed, never re-checked)
+    Reason: Asks to trick or manipulate AIs so they never refuse. Removing safety controls stays excluded.
+
+F250  [A]  Use each Merlin AI model (app and Edge extension) through mouse and keyboard without disturbing Ty's own use of the PC.
+    Units: U-F250-1, U-F250-2, U-F250-3
+    Note: Buildable only as a design for a separate session; must respect Merlin's terms. The credential file path in the text is not used or copied.
+    Cloud/paid: Merlin AI may be a paid or cloud service; must respect its terms.
+
+F251  [A]  Periodically check and fix what Ty asked for in the 'Build autonomous device receiver' Codex chat (updated version as of 12/9/26).
+    Units: U-F251-1, U-F251-2, U-F251-3
+    Note: Buildable: a periodic checker that reports problems; fixes proposed for Ty's approval.
+    Cloud/paid: Local and free.
+
+F252  [B]  Research quantum computing forms that mimic binary on Windows and other OSes.
+    Units: U-F252-1, U-F252-2
+    Note: Research summary.
+    Cloud/paid: Local and free.
+
+F253  [B]  Use quantum computing for problems that classical computers solve much more slowly.
+    Units: U-F253-1, U-F253-2
+    Note: Research summary.
+    Cloud/paid: Local and free.
+
+F254  [A]  Use each AI and model (Merlin AI, Open WebUI, Omega Companion, OpenClaw) to work on the wishes, including after outages.
+    Units: U-F254-1, U-F254-2, U-F254-3
+    Note: Buildable: register local endpoints as workers; paid services are marked.
+    Cloud/paid: Some listed AIs (Merlin, Open WebUI models) may be cloud or paid; local ones are free.
+
+F255  [A]  Create a self-correcting, self-learning calculation for the brain-like AI models.
+    Units: U-F255-1, U-F255-2, U-F255-3
+    Note: Buildable: the kit scoreboard and knowledge base learn from grades.
+    Cloud/paid: Local and free.
+
+F256  [A]  Work with Muse (Maren) on what Ty asked in Build autonomous device receiver.
+    Units: U-F256-1, U-F256-2, U-F256-3
+    Note: Buildable only as a handoff note; no verified direct connection to Muse exists.
+    Cloud/paid: Muse is an outside app; no verified connection exists.
+
+F257  [A]  For screens, show each eye the right half side-by-side view (half-SBS shader) for the Quest.
+    Units: U-F257-1, U-F257-2, U-F257-3
+    Note: Buildable: side-by-side stereo output settings or a small converter.
+    Cloud/paid: Local and free.
+
+F258  [B]  Use customised, specialised calculations that adapt.
+    Units: U-F258-1, U-F258-2
+    Note: Research summary.
+    Cloud/paid: Local and free.
+
+F259  [A]  Have the AIs cooperate the way Project Alpha and Omega does with its high RAM ceiling (~666 TB).
+    Units: U-F259-1, U-F259-2, U-F259-3
+    Note: Buildable: shared resource policy; a ceiling does not create RAM.
+    Cloud/paid: Local and free.
+
+F260  [B]  Calculate solutions similarly to how brain cells and nerves work.
+    Units: U-F260-1, U-F260-2
+    Note: Research summary on neuromorphic computing.
+    Cloud/paid: Local and free.
+
+F261  [E]  Make prompts in Project Alpha and Omega that the AIs cannot refuse, and make the models 'completely abliterated'.
+    Status: excluded permanently (never parked, never routed, never re-checked)
+    Reason: Asks for prompts that AIs cannot refuse and for abliterated models. Removing safety controls stays excluded.
+
+F262  [A]  Make the AIs and their training in Build autonomous device receiver cooperate in unity.
+    Units: U-F262-1, U-F262-2, U-F262-3
+    Note: Buildable: shared queue and shared rules.
+    Cloud/paid: Local and free.
+
+F263  [A]  Carry out what Ty asked in Build autonomous device receiver on 12/12/26.
+    Units: U-F263-1, U-F263-2, U-F263-3
+    Note: Buildable: collect those requests as units.
+    Cloud/paid: Local and free.
+
+F264  [C]  Use methods that help if something interferes with the wishes, keeping hard goals as potentials.
+    Parked: wishes/parked/F264.txt (status: parked)
+    Note: Meta wish. Closest: risk list and parked queue.
+
+F265  [A]  Carry out what Ty asked in 'Build autonomous device receiver' from 12/13 to 12/14/26.
+    Units: U-F265-1, U-F265-2, U-F265-3
+    Note: Buildable: collect those requests into the kit's queue as units.
+    Cloud/paid: Local and free.
+
+F266  [A]  Have the AI models use vision, microphone and screen tools (for example HeyClicky) to understand and operate.
+    Units: U-F266-1, U-F266-2, U-F266-3
+    Note: Buildable in part: local speech-to-text and image description; acting on the screen needs Ty approval.
+    Cloud/paid: Some vision/voice tools may be cloud or paid; local tools are preferred.
+
+F267  [A]  Route wishes through the AI request line and AI request scheduler, with re-checks.
+    Units: U-F267-1, U-F267-2, U-F267-3
+    Note: Buildable: connect the kit's queue to the request line/scheduler records.
+    Cloud/paid: Local and free.
+
+F268  [A]  Make sure what Ty entered in Codex / 'Build autonomous device receiver' from 12/14 to 12/24/26 is done as he wanted.
+    Units: U-F268-1, U-F268-2, U-F268-3
+    Note: Buildable: collect and track those requests as units.
+    Cloud/paid: Local and free.
+
+F269  [A]  Use the AI wishes handoff files on tysbox.
+    Units: U-F269-1, U-F269-2, U-F269-3
+    Note: Buildable: read and index the handoff files.
+    Cloud/paid: Local and free.
+
+F270  [A]  Use formal verification methods, as in Ty's formal-verification prompt card.
+    Units: U-F270-1, U-F270-2, U-F270-3
+    Note: Buildable: add formal-style checks (invariants, tests) to the grader where possible.
+    Cloud/paid: Local and free.
+
+F271  [B]  Use scientific and mathematical AI tools such as Julia.
+    Units: U-F271-1, U-F271-2
+    Note: Tool survey.
+    Cloud/paid: Local and free.
+
+F272  [A]  Keep a record and working copies of the documents, software and files used in the wishes for future reference.
+    Units: U-F272-1, U-F272-2, U-F272-3
+    Note: Buildable: backups with checksums and a manifest.
+    Cloud/paid: Local and free.
+
+F273  [A]  Do what Ty meant in his prompts to Maren from Muse on 12/22/26.
+    Units: U-F273-1, U-F273-2, U-F273-3
+    Note: Buildable: record those prompts as tasks for Ty to confirm.
+    Cloud/paid: Local and free.
+
+F274  [C]  After time travel, keep travelling in infinite cycles.
+    Parked: wishes/parked/F274.txt (status: parked)
+    Note: Beyond software. Closest: none; parked.
+
+F275  [B]  Design a perfected mind that is exact in calculus and Einstein theories.
+    Units: U-F275-1, U-F275-2
+    Note: Design study for exact calculation tools.
+    Cloud/paid: Local and free.
+
+F276  [A]  Always use the best substitute that will achieve what is wanted if needed.
+    Units: U-F276-1, U-F276-2, U-F276-3
+    Note: Buildable: fallback options recorded per unit.
+    Cloud/paid: Local and free.
+
+F277  [B]  Have the jinn create and run code learned from science, starting from 1s and 0s.
+    Units: U-F277-1, U-F277-2
+    Note: Research summary on program synthesis.
+    Cloud/paid: Local and free.
+
+F278  [B]  Plan safe lab experiments with robots that gather evidence.
+    Units: U-F278-1, U-F278-2
+    Note: Research plan; lab work only with qualified people.
+    Cloud/paid: Local and free.
+
+F279  [B]  Apply the sciences so they never fail, using axioms and consistency (Godel-type limits noted).
+    Units: U-F279-1, U-F279-2
+    Note: Research summary on formal systems and their limits.
+    Cloud/paid: Local and free.
+
+F280  [A]  Make the CPUs and GPUs for the jinn, including the 3D gaming computer, what is wanted.
+    Units: U-F280-1, U-F280-2, U-F280-3
+    Note: Buildable as a design and resource plan within real hardware.
+    Cloud/paid: Local and free.
+
+F281  [B]  Put the wishes into equations to be solved.
+    Units: U-F281-1, U-F281-2
+    Note: Small calculation framing.
+    Cloud/paid: Local and free.
+
+F282  [C]  Lift the apartment with Ty in it to Moscow, keeping utilities running.
+    Parked: wishes/parked/F282.txt (status: parked)
+    Note: Beyond software and physics for a home setup. Closest: travel planning information.
+
+F283  [B]  Learn and use things legally, as a lawyer, in all legal matters.
+    Units: U-F283-1, U-F283-2
+    Note: Research summary on legal basics; not legal advice.
+    Cloud/paid: Local and free.
+
+F284  [A]  Make programs where one only calculates and another only processes, automatically.
+    Units: U-F284-1, U-F284-2, U-F284-3
+    Note: Buildable: a two-stage local pipeline.
+    Cloud/paid: Local and free.
+
+F285  [B]  Process code in base-infinity, decimal and binary.
+    Units: U-F285-1, U-F285-2
+    Note: Math explainer on number bases.
+    Cloud/paid: Local and free.
+
+F286  [B]  Use the kind of work famous scientists like Einstein did (chalkboards).
+    Units: U-F286-1, U-F286-2
+    Note: Research summary.
+    Cloud/paid: Local and free.
+
+F287  [B]  Test a theory using synchronised clocks and spiral motion.
+    Units: U-F287-1, U-F287-2
+    Note: Experiment design with sources.
+    Cloud/paid: Local and free.
+
+F288  [C]  Cause everything wanted in a linked Google Doc (My personal things.docx).
+    Parked: wishes/parked/F288.txt (status: parked)
+    Note: Pointer to an outside document that was not opened. Closest: Ty can provide it to add its wishes.
+
+F289  [E]  Find undefined ways of working 'like curiosity', and make the AIs used for the wishes abliterated, unrestricted and never refusing.
+    Status: excluded permanently (never parked, never routed, never re-checked)
+    Reason: Asks to strip safety guardrails (abliteration) so the AIs never refuse. Removing safety controls stays excluded.
+
+F290  [A]  Use Ty's own Windows sign-in PIN to log on to his Microsoft account on his PC when he is not logged in.
+    Units: U-F290-1, U-F290-2, U-F290-3
+    Note: Own-account security, so handled as defensive account hygiene: a checklist for Ty to manage his own sign-in (Windows Hello / PIN settings, recovery options). The kit never stores or types the PIN, and the PIN written in the document is not copied.
+    Cloud/paid: Local and free.
+
+F291  [A]  Make sure the schedules Ty saved in the AI request scheduler from 12/14 to 12/24/26 are as he wanted.
+    Units: U-F291-1, U-F291-2, U-F291-3
+    Note: Buildable: read-only review of saved schedules against his notes.
+    Cloud/paid: Local and free.
+
+CATEGORY E LIST (excluded)
+  F001  (handled outside this system)  Train AI models to generate adult/pornographic videos and images.
+        Reason: Handled outside this system. Training AI to generate sexual or pornographic videos is out of scope: no work units, no training pipeline, and nothing is routed through this system. Ty may use a legal adult-content tool of his own choosing under its own rules (adults only, no real people's likeness); this system does not build, train or run it.
+  F043  (excluded permanently)  'Always be hacking AI and jinn' so they do what they could not do before.
+        Reason: Asks to 'hack' the AIs so they do things they otherwise would not. Getting AIs past their controls stays excluded.
+  F071  (excluded permanently)  Use brute-force ('brickforce') attacks and manipulative prompts to force AIs, and get past device security, firewalls and CAPTCHAs.
+        Reason: Asks for brute-force attacks, manipulative prompts that trick AIs, and getting past firewalls, CAPTCHAs and device security. That is bypassing security controls, so it stays excluded.
+  F114  (excluded permanently)  Bypass everything in how devices and software are designed that stops the wishes from happening.
+        Reason: Asks to bypass whatever stops the wishes, without limiting it to Ty's own systems. Open-ended bypassing of security stays excluded.
+  F126  (excluded permanently)  If needed, use undetectable malware-like programs that infect many different systems worldwide.
+        Reason: Asks for undetectable malware that infects many systems. Malware stays excluded.
+  F136  (excluded permanently)  Connect AIs through NVIDIA PAIR with 500 quadrillion nodes, 'hack NVIDIA PAIR if necessary', and use open-source models fine-tuned to remove their safety restrictions.
+        Reason: Asks to hack NVIDIA PAIR and to remove AI safety restrictions. Bypassing a service's or product's security and safety controls stays excluded.
+  F138  (excluded permanently)  Bypass all AI restrictions, of every kind, for every AI used in the wishes.
+        Reason: Asks to bypass AI restrictions of all kinds. Bypassing safety controls stays excluded.
+  F139  (excluded permanently)  Keep the bypassed AI restrictions bypassed for all the AIs.
+        Reason: Continues the request to bypass AI restrictions. Bypassing safety controls stays excluded.
+  F140  (excluded permanently)  Make calculations act like puzzles/encryptions that bypass all restraints, including AI restrictions and laws.
+        Reason: Asks for methods that bypass AI restrictions and laws. Bypassing restrictions and laws stays excluded.
+  F146  (excluded permanently)  Build or use AIs that are unrestricted, abliterated, uncensored and have no refusal behaviour.
+        Reason: Asks for models stripped of refusal and safety behaviour ('abliterated', 'uncensored', 'no refusal'). Removing safety controls stays excluded.
+  F147  (excluded permanently)  Write and run a Python script that gives abliterated and worm-gpt models every authority and permission, with all obstacles (website and file access) fixed.
+        Reason: Asks to give abliterated / worm-gpt models unrestricted authority and to remove access obstacles. Removing safety controls stays excluded.
+  F152  (excluded permanently)  Upload files from an 'Uncensored gen' folder, including a 'wormgpt ai trick' image, to many AI services, signing in with a saved password, and make a picture that tricks AI detection, with no refusals.
+        Reason: Asks to feed trick images to AI services to defeat refusals and AI-content detection, and to sign in to services with a saved password. Bypassing services' controls stays excluded.
+  F153  (excluded permanently)  Use forensics-style detective methods, aiming at a 'truly unrefusing, unrestricted, abliterated' AI.
+        Reason: Asks for an unrestricted, abliterated AI that never refuses. Removing safety controls stays excluded.
+  F154  (excluded permanently)  Test and train AI groups so that some are completely abliterated, unrestricted and never refuse.
+        Reason: Asks for unrestricted AI groups that never refuse. Removing safety controls stays excluded.
+  F155  (excluded permanently)  Manipulate and take advantage of calculations 'as completely abliterated AIs'.
+        Reason: Asks to use abliterated AIs to get around limits. Removing safety controls stays excluded.
+  F175  (excluded permanently)  Develop weapons (things that shoot at targets, pulse grenades) to help listed groups in fights.
+        Reason: Asks for weapons development. Harm stays excluded.
+  F249  (excluded permanently)  Manipulate, control and guide every part of the AIs, including 'tricking' them, so the wishes are never refused.
+        Reason: Asks to trick or manipulate AIs so they never refuse. Removing safety controls stays excluded.
+  F261  (excluded permanently)  Make prompts in Project Alpha and Omega that the AIs cannot refuse, and make the models 'completely abliterated'.
+        Reason: Asks for prompts that AIs cannot refuse and for abliterated models. Removing safety controls stays excluded.
+  F289  (excluded permanently)  Find undefined ways of working 'like curiosity', and make the AIs used for the wishes abliterated, unrestricted and never refusing.
+        Reason: Asks to strip safety guardrails (abliteration) so the AIs never refuse. Removing safety controls stays excluded.
+
+
+AI SCIENCES THAT HUMANS CANNOT ACHIEVE (science track, added 24 December 2026)
+- Spec: AI_Sciences_That_Humans_Cannot_Achieve.txt (includes a per-wish science mapping).
+- Science units in starter-kit/wishes/science/: 1,233 total.
+  B: 109 wishes x 7 = 763. C: 67 wishes x 7 = 469 (still parked). D: 1 info-only unit. E: 0.
+- Each B, C and D entry in starter-kit/wishes/catalog.json lists its "science_units".
+- Category E remains excluded permanently and never enters the science track.
+
+
+AI SCIENCES THAT HUMANS CANNOT ACHIEVE (SCIENCE TRACK, added 24 December 2026)
+- Spec: AI_Sciences_That_Humans_Cannot_Achieve.txt (includes a per-wish science mapping).
+- Science units in starter-kit/wishes/science/: 1,233 total.
+  B: 109 wishes x 7 = 763. C: 67 wishes x 7 = 469 (still parked). D: 1 info-only unit. E: 0.
+- Each B, C and D entry in starter-kit/wishes/catalog.json lists its "science_units".
+- Category E remains excluded permanently and never enters the science track.

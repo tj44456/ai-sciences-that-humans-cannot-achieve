@@ -1,0 +1,14 @@
+Wish: F282
+Status: parked
+Category: C (beyond what software can do today)
+
+Wish (paraphrase):
+Lift the apartment with Ty in it to Moscow, keeping utilities running.
+
+Reason it cannot be done today:
+Beyond software and physics for a home setup. Closest: travel planning information.
+
+What would have to become possible first:
+A real, verified capability far beyond today's hardware, AI and science, shown by published, repeatable results.
+
+Re-check: looked at by the periodic parked re-check; moving it to A or B needs grading and Ty's approval.

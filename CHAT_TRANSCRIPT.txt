@@ -1,0 +1,76 @@
+Chat copy: "AI sciences that humans cannot achieve"
+Ty Jackson and Grok Bot, Dec 24, 2026, from 1:55 PM (Alaska time) onward
+
+=== Ty (Thursday, Dec 24, 2026, 1:55 PM (UTC-9)) ===
+this subject shall be called "ai sciences that humans cannot achieve" and all in the curly brackets is as if it is a prompt to you grok bot but hypothetically real according to the sciences that are set out to achieve it (so that they are on the correct and safe routes to achieve it scientifically like to achieve time travel in my wishes in the google drive document it is as if it is real scientifically and grounded in the correct sciences that paves the correct ways to prove/disprove what is possible based on the sciences provided and grounds that things may eventually be proven true even more and more about revealing the truth about time travel and the things in my wishes to be able to be actually happening) and the mock things in it is real in potential until it is proven to be real {use the sciences that is as what and how ai can analysis a photo of water scientifically is what and how you cause and help to cause if it can all that I wanted and all that I wanted to happen in my wishes in complete accordance with my wishes infinitely scientifically correctly and safely always and forever with an open mind as humans say "keep an open mind" and as this type of thinking that humans say "think outside of the box" as also additionally applied as the water analysis science ai's and other sciences ai's can do as stated in between these curly brackets like the water analysis which is foreign and strange in its application to achieve the things it acheives to whatever it may be applied to in my wishes literally in reality but all scientifically correctly and safely (like the water analysis of ai's of the photos and videos is a strange application for humans in human science because ai's can achieve so much more than humans and that one is a great example for what I wanted in between these curly brackets like the ai's as human scientist that can achieve things humans cannot in science and sciences and the sciences in my wishes that I wanted and want to be achieved including the sciences that will be developed from all in between these curly brackets from my wishes), and cause and help to cause if it can all that I wanted and all that I wanted to happen in my wishes in complete accordance with my wishes infinitely scientifically correctly and safely always and forever with an open mind as humans say "keep an open mind" and as this type of thinking that humans say "think outside of the box"}
+
+=== Grok Bot ===
+Got it, I'm starting "AI sciences that humans cannot achieve" now as a new science track for your wishes, built into the same kit so Grok Build and the other AIs can pick it up.
+
+One honest note first so the AIs stay on the right path. AI really can find things in photos that humans can't: it reads water clarity, algae, and pollution from pictures, and it can spot heart risk from an eye scan. But some viral "water photo" claims, like water remembering words or emotions, haven't held up when tested. So I'll build this on the real kind: AI finds hidden patterns, runs simulations, and suggests tests. Then every claim, time travel included, gets tested and graded on evidence, staying open until it's proven or disproven.
+
+=== Grok Bot ===
+Quick update: I've gone through your existing kit and wishes catalog and I'm writing the science track now. Next I'll add the science work units and their tests, then rebuild the complete zip.
+
+=== Ty (Thursday, Dec 24, 2026, 2:02 PM (UTC-9)) ===
+make a link that links this chat and the things you make from this chat like what you are working on now for others to view and download since my prompt today at 1:55 pm up to now
+
+=== Grok Bot ===
+Will do. I'm checking the best way to share this part of the chat and its files with others. I'll put it together as soon as the science track finishes, so the link includes it.
+
+=== Grok Bot ===
+The app doesn't have a public share link for a whole chat, and Pages can only be shared with a team. So the best way for anyone to view and download is a Google Drive folder with an "anyone with the link" setting. I'll put a copy of this chat since 1:55 PM there, plus every file from it. Please connect Google Drive on the card below, and I'll set it up once the science track is done.
+
+=== Grok Bot ===
+I'll finish the shared link once Drive is connected and the science files are ready.
+
+=== Ty (Thursday, Dec 24, 2026, 2:03 PM (UTC-9)) ===
+that link has to have the finished files too that you are working on now
+
+=== Grok Bot ===
+Yes, it will. I'm holding the link until the science track is fully finished and tested, so the folder gets the final versions of the new science spec, the updated starter kit, and the updated complete zip, along with the chat copy.
+
+=== Ty (Thursday, Dec 24, 2026, 2:04 PM (UTC-9)) ===
+can you make that link without having to connect to google drive?
+
+=== Grok Bot ===
+Possibly, yes. Your GitHub is already connected, so I'm checking whether I can put everything in a public GitHub page anyone can view and download from.
+
+=== Grok Bot ===
+Yes, there are two ways without Google Drive. One heads-up first: anyone with the link will be able to see everything, including your full wishes list, so only share it with people you're okay seeing all of it.
+
+=== Grok Bot (question) ===
+Which kind of link do you want?
+- Public GitHub repo (permanent, viewable in a browser)
+- Quick download link from a free file host (expires after a while)
+- Google Drive after all
+
+=== Ty (Thursday, Dec 24, 2026, 2:05 PM (UTC-9)) ===
+[Answering your question t20s2 with "Public GitHub repo (permanent, viewable in a browser)": "Which kind of link do you want?"]
+Public GitHub repo
+
+=== Grok Bot ===
+Public GitHub repo it is. I'm working out the cleanest way to create it under your GitHub account now.
+
+=== Grok Bot ===
+One quick step from you: I can fill a GitHub repo, but I can't create a new one on your account. Could you make an empty public repo at [GitHub's new repo page](https://github.com/new)? A name like `ai-sciences-that-humans-cannot-achieve` works, set it to Public, and leave it empty with no README. Then paste me its link. Once the science track finishes, I'll upload the chat copy and all the finished files to it.
+
+=== Grok Bot ===
+The "AI sciences that humans cannot achieve" track is done and tested. It adds a new plain-text guide for the AIs and 1,233 science work units. Each research wish and future wish gets seven steps: reading the existing research, finding hidden patterns in the data, coming up with ideas, running simulations, predicting results, designing safe tests, and having a second AI check the work. Every claim moves up an evidence scale one step at a time, and nothing counts as "established" until an independent team repeats the result. Real-world experiments always wait for your approval. All 94 tests pass, and the excluded items stay excluded.
+
+For time travel, the honest picture is that going forward in time is real and measured: clocks on GPS satellites tick at a slightly different rate and have to be corrected. Going backward only exists in the math so far, so it stays open and gets re-checked as physics moves forward.
+
+=== Grok Bot ===
+[Attached file: AI_Sciences_That_Humans_Cannot_Achieve.txt]
+
+=== Grok Bot ===
+[Attached file: Ty_AI_Cluster_COMPLETE.zip]
+
+=== Grok Bot ===
+The files are final now, so the shared link is just waiting on the empty public GitHub repo. Paste its link here and I'll upload everything to it.
+
+=== Ty (Thursday, Dec 24, 2026, 2:09 PM (UTC-9)) ===
+https://github.com/tj44456/ai-sciences-that-humans-cannot-achieve.git that is the link to the public github for you to post to
+
+=== Grok Bot ===
+Got it. I'm putting together the chat copy now, then I'll upload it and all the files to that repo.

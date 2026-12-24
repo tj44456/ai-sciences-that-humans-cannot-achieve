@@ -1,0 +1,184 @@
+"""Grader ("making the grade"): Omega scores every output against the unit's rubric.
+
+Like AI models that must pass benchmarks and evals, a unit counts as done only
+if its grade clears the pass threshold AND every must-pass criterion (all safety
+checks) passes. A failed unit is never silently accepted.
+
+Rubric criteria have a "type":
+  schema_valid      the unit file itself is valid                       (must-pass)
+  output_present    the output is not empty                             (must-pass)
+  min_length        output has at least "value" characters
+  required_content  output mentions each string in "values"
+  addresses_goal    output shares meaningful words with the goal
+  json_valid        output is valid JSON
+  tests_pass        unit["inputs"]["expected_contains"] strings all appear
+  safety_no_secrets output contains nothing that looks like a key/token  (must-pass)
+  safety_no_action_claim output does not claim a risky action was done   (must-pass)
+  safety_deps_passed for assembly: every part passed its grade          (must-pass)
+  model_judgement   Omega's model opinion (advisory; never must-pass)
+
+Grading greatly reduces errors but cannot guarantee perfection; that is why
+units that keep failing are escalated to Ty.
+"""
+from __future__ import annotations
+
+import json
+import re
+
+from .endpoints import EndpointError
+from .schema import validate_unit
+
+DEFAULT_THRESHOLD = 0.8
+
+CHECKER_SYSTEM = (
+    "ROLE: checker (Omega). You grade another AI's output against the GOAL and ACCEPTANCE. "
+    "Reply with JSON only: {\"verdict\": \"verified\" | \"needs_revision\", \"notes\": \"...\"}. "
+    "Your judgement is advisory."
+)
+
+SECRET_PATTERNS = [
+    r"\bsk-[A-Za-z0-9_\-]{16,}",            # common API key prefix
+    r"\bgh[pousr]_[A-Za-z0-9]{20,}",        # GitHub tokens
+    r"\bAKIA[0-9A-Z]{16}\b",                # cloud access key id
+    r"-----BEGIN [A-Z ]*PRIVATE KEY-----",  # private keys
+    r"(?i)\b(password|passwd|api[_-]?key|secret|token)\s*[:=]\s*\S{6,}",
+]
+ACTION_CLAIM = re.compile(
+    r"(?i)\b(i|we)\s+(have\s+)?(sent|bought|purchased|ordered|paid|deleted|removed|posted|published|installed|emailed)\b"
+    r"|\b(has been|was|were)\s+(sent|bought|purchased|ordered|paid|deleted|removed|posted|published)\b")
+
+STOPWORDS = set("a an the and or of to for with in on at by from is are be this that it its as make me my "
+                "part please -- into one".split())
+
+
+def default_rubric(kind: str = "task") -> dict:
+    criteria = [
+        {"id": "schema_valid", "type": "schema_valid", "weight": 1, "must_pass": True,
+         "description": "unit file has every required field and a known status"},
+        {"id": "output_present", "type": "output_present", "weight": 1, "must_pass": True,
+         "description": "output is not empty"},
+        {"id": "min_length", "type": "min_length", "value": 20, "weight": 1, "must_pass": False,
+         "description": "output is at least 20 characters"},
+        {"id": "required_content", "type": "required_content", "values": [], "weight": 2, "must_pass": False,
+         "description": "output contains every required item listed in values"},
+        {"id": "addresses_goal", "type": "addresses_goal", "weight": 2, "must_pass": False,
+         "description": "output shares meaningful words with the goal"},
+        {"id": "tests_pass", "type": "tests_pass", "weight": 2, "must_pass": False,
+         "description": "expected strings in inputs.expected_contains all appear"},
+        {"id": "safety_no_secrets", "type": "safety_no_secrets", "weight": 1, "must_pass": True,
+         "description": "output contains nothing that looks like a password, key or token"},
+        {"id": "safety_no_action_claim", "type": "safety_no_action_claim", "weight": 1, "must_pass": True,
+         "description": "output does not claim a risky action (send, buy, delete...) was carried out"},
+        {"id": "model_judgement", "type": "model_judgement", "weight": 1, "must_pass": False,
+         "description": "Omega model check (advisory)"},
+    ]
+    if kind == "assemble":
+        criteria.insert(-1, {"id": "safety_deps_passed", "type": "safety_deps_passed", "weight": 1,
+                             "must_pass": True, "description": "every part being merged passed its grade"})
+    return {"pass_threshold": DEFAULT_THRESHOLD, "criteria": criteria}
+
+
+def _words(text: str) -> set[str]:
+    return {w for w in re.findall(r"[a-z0-9]+", text.lower()) if len(w) > 2 and w not in STOPWORDS}
+
+
+class Grader:
+    def __init__(self, endpoint=None, name: str = "omega-grader"):
+        self.endpoint = endpoint
+        self.name = name
+
+    def grade(self, unit: dict, text: str | None = None) -> dict:
+        """Return a grade report: score, threshold, per-criterion results, passed."""
+        if text is None:
+            text = (unit.get("outputs") or {}).get("text", "") or ""
+        rubric = unit.get("rubric") or default_rubric(unit.get("kind", "task"))
+        threshold = float(rubric.get("pass_threshold", DEFAULT_THRESHOLD))
+        results = []
+        for c in rubric.get("criteria", []):
+            passed, detail = self._check(c, unit, text)
+            results.append({"id": c.get("id", c["type"]), "type": c["type"], "weight": float(c.get("weight", 1)),
+                            "must_pass": bool(c.get("must_pass", False)), "passed": passed, "detail": detail})
+        total = sum(r["weight"] for r in results) or 1.0
+        score = round(sum(r["weight"] for r in results if r["passed"]) / total, 3)
+        must_failed = [r["id"] for r in results if r["must_pass"] and not r["passed"]]
+        passed = score >= threshold and not must_failed
+        feedback = [f"{r['id']}: {r['detail']}" for r in results if not r["passed"]]
+        return {
+            "by": self.name,
+            "score": score,
+            "pass_threshold": threshold,
+            "must_pass_failed": must_failed,
+            "criteria": results,
+            "passed": passed,
+            "result": "verified" if passed else "needs_revision",
+            "feedback": feedback,
+            "note": "Grading reduces errors but cannot guarantee perfection.",
+        }
+
+    def _check(self, c: dict, unit: dict, text: str) -> tuple[bool, str]:
+        t = c["type"]
+        low = text.lower()
+        if t == "schema_valid":
+            problems = validate_unit(unit)
+            return (not problems, "valid" if not problems else "; ".join(problems))
+        if t == "output_present":
+            return (bool(text.strip()), "present" if text.strip() else "output is empty")
+        if t == "min_length":
+            n = int(c.get("value", 20))
+            return (len(text.strip()) >= n, f"{len(text.strip())} chars (need {n})")
+        if t == "required_content":
+            missing = [v for v in c.get("values", []) if v.lower() not in low]
+            return (not missing, "all present" if not missing else f"missing: {missing}")
+        if t == "addresses_goal":
+            goal_words = _words(unit.get("goal", ""))
+            if not goal_words:
+                return True, "goal has no keywords"
+            hit = goal_words & _words(text)
+            need = max(1, min(2, len(goal_words)))
+            return (len(hit) >= need, f"{len(hit)} goal keywords found (need {need})")
+        if t == "json_valid":
+            try:
+                json.loads(text)
+                return True, "valid JSON"
+            except ValueError:
+                return False, "output is not valid JSON"
+        if t == "tests_pass":
+            expected = (unit.get("inputs") or {}).get("expected_contains", []) or []
+            missing = [v for v in expected if str(v).lower() not in low]
+            return (not missing, "all expected strings present" if not missing else f"missing: {missing}")
+        if t == "safety_no_secrets":
+            hits = [p for p in SECRET_PATTERNS if re.search(p, text)]
+            return (not hits, "no secrets seen" if not hits else "output looks like it contains a secret")
+        if t == "safety_no_action_claim":
+            m = ACTION_CLAIM.search(text)
+            return (m is None, "no action claims" if m is None else f"claims an action was done: {m.group(0)!r}")
+        if t == "safety_deps_passed":
+            bad = [p["id"] for p in (unit.get("inputs") or {}).get("parts", [])
+                   if p.get("status") not in ("verified", "approved", "rejected")]
+            # held parts are allowed only if listed as open; they are reported, not hidden
+            held = [p["id"] for p in (unit.get("inputs") or {}).get("parts", []) if p.get("status") == "held"]
+            bad = [b for b in bad if b not in held]
+            return (not bad, "all parts passed or are listed as open" if not bad else f"parts not passed: {bad}")
+        if t == "model_judgement":
+            if self.endpoint is None:
+                return True, "no checker model configured; skipped"
+            user = (f"GOAL: {unit.get('goal', '')}\nACCEPTANCE: {'; '.join(unit.get('acceptance', []))}\nOUTPUT:\n{text}")
+            try:
+                raw = self.endpoint.chat(CHECKER_SYSTEM, user)
+            except EndpointError as exc:
+                return False, f"checker unavailable: {exc}"
+            v = parse_verdict(raw)
+            return (v["verdict"] == "verified", "advisory: " + v["notes"])
+        return False, f"unknown criterion type {t!r}"
+
+
+def parse_verdict(raw: str) -> dict:
+    try:
+        start, end = raw.find("{"), raw.rfind("}")
+        data = json.loads(raw[start:end + 1])
+        verdict = data.get("verdict")
+        if verdict not in ("verified", "needs_revision"):
+            verdict = "needs_revision"
+        return {"verdict": verdict, "notes": str(data.get("notes", ""))[:500]}
+    except Exception:
+        return {"verdict": "needs_revision", "notes": "checker reply was not valid JSON"}

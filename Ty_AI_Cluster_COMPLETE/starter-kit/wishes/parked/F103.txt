@@ -1,0 +1,14 @@
+Wish: F103
+Status: parked
+Category: C (beyond what software can do today)
+
+Wish (paraphrase):
+Find a way that is scientifically the same but exactly what was wanted, regardless of anything.
+
+Reason it cannot be done today:
+Meta wish. Closest: record acceptance criteria for each wish.
+
+What would have to become possible first:
+A concrete, specific goal that can be checked. As written this is a general statement, so it is kept until Ty gives a specific target.
+
+Re-check: looked at by the periodic parked re-check; moving it to A or B needs grading and Ty's approval.

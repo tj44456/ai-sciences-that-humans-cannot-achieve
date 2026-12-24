@@ -1,0 +1,165 @@
+# Ty AI Cluster starter kit
+
+A small starter kit for Ty's multi-AI cluster idea, written in **Python 3 standard library only** (tested on Python 3.13). It runs on a slow PC, needs no installs, no servers, no Docker, and no internet.
+
+> This is **software** that organizes AI work the way a CPU/GPU or compute cluster organizes jobs (Folding@home work units, a Slurm-style scheduler, a router across model endpoints). It is **not** hardware, and it does not guarantee that every wish is fulfilled.
+
+It was built and tested on the assistant's box only. Nothing was installed or run on tysbox.
+
+## What it does
+
+1. **Wish -> work units.** "submit" saves Ty's wish and splits it into small units with a rule-based planner. Each unit is one plain-text JSON file with a fixed schema (schema/work_unit.schema.json). An extra "assemble" unit waits for the parts.
+2. **Scheduler.** Picks the next ready unit (dependencies finished), respects the parallel limit (1 = Slow mode, default; or 2), and chooses a worker using retries, redundancy and the scoreboard.
+3. **Worker.** Claims the unit with a lock file (only one worker at a time), runs small steps (plan -> execute -> return), saves a **checkpoint after each step**, and writes its output. The model endpoint is pluggable: "mock" (no model, for testing) or any local OpenAI-compatible server such as LM Studio.
+4. **Grader / verifier (Omega checks Alpha).** Scores the output against the unit's rubric. The unit is done only if the score reaches the pass threshold (default 0.8) **and** every must-pass check passes. All safety checks are must-pass.
+5. **Failure ladder.** A failed unit is never silently accepted:
+   - attempt 1 fails -> retry the same worker with the grader's feedback
+   - attempt 2 fails -> send to a different worker with feedback
+   - attempt 3 fails -> cross-check: two workers answer independently; both must pass and agree
+   - still failing (default max 4 attempts) -> escalate to Ty ("held")
+6. **Merging rule.** The assemble unit runs only after every part passed (or Ty approved/rejected a risky part). If a part was escalated, the assembly is held and the report says "Not merged".
+7. **Scoreboard.** scoreboard.json keeps grades and pass rate per worker. Weak workers (below 50% after 3+ grades) are skipped for normal units while a stronger worker exists, so they get fewer or easier units.
+8. **Approval gate.** Units whose goal looks risky (send/post, buy/pay, delete, install/settings, passwords/accounts, devices) stop at "awaiting_approval" and write a request in approvals/. Ty approves or rejects. The kit never carries out the action.
+9. **Append-only log.** logs/events.jsonl records every assignment, claim, result, grade, retry, escalation and approval.
+10. **Crash-safe resume.** Unit files are written atomically. If a worker dies, its lock is left behind; the next run sees the process is gone, moves the stale lock to locks/stale/ (nothing is deleted) and puts the unit back to "ready" with its checkpoints kept.
+11. **Making the grade.** See section 4-7 above: rubric, threshold, must-pass safety checks, failure ladder, merge rule, scoreboard.
+12. **Interrupts.** Creating the file control/STOP pauses new work. Removing it (Ty's choice) lets work continue.
+
+No time limits are imposed on correctness: the kit keeps going until units pass, are escalated, or wait for Ty. The only loop guard (max_steps) protects against bugs.
+
+**Grading greatly reduces errors but cannot guarantee perfection.** That is why units that keep failing are escalated to Ty, and why model judgements are recorded as advisory.
+
+## Continuous improvement
+
+- **Knowledge base** (knowledge/): lessons.md, solutions/, failures.md and regression_checks.jsonl grow from graded units. Workers read a short excerpt before starting a unit (checkpoint "kb_read").
+- **Ratcheting standards** (knowledge/standards.json): after each run, a worker with at least 5 grades and a pass rate of 90% or more gets its pass threshold raised by 0.05, up to 0.95. Thresholds never go down automatically. Regression checks record past must-pass failures; if a later unit repeats one, the grader adds "repeats a past mistake" to its feedback.
+- **Scale-out**: "add-worker --name NAME [--location local|cloud]" appends a worker to workers.json. Cloud workers are added disabled and marked requires_approval; Ty enables them.
+- **Self-review**: "self-review" creates a proposal unit. "self-review --unit-id U-xxx --proposal file.txt" grades the proposal and always sends it to Ty for approval. The kit never applies proposals.
+
+Growth is open-ended over time, but every step is bounded by the PC's disk, RAM and model speed, and stays safe and approval-gated.
+
+~~~
+python3 -m tycluster add-worker  --home ./cluster_home --name alpha-3
+python3 -m tycluster self-review --home ./cluster_home
+python3 -m tycluster knowledge   --home ./cluster_home
+~~~
+
+## Shared folder layout
+
+~~~
+cluster_home/
+  wishes/          W-<id>.json
+  units/           U-<id>.json      (stage is in the "status" field)
+  locks/           U-<id>.lock      locks/stale/ keeps old locks
+  approvals/       A-<id>.json      waiting for Ty
+  results/         W-<id>-result.md assembled answer, grades, open items, scoreboard
+  scoreboard.json  grades and pass rate per worker
+  logs/            events.jsonl     append-only
+  control/STOP     optional pause file
+  workers.json     the workers ("cores")
+  knowledge/       lessons, solutions, failures, regression checks, standards
+~~~
+
+## How to run (Windows: use "py" or "C:\Python314\python.exe" instead of "python3")
+
+Run these from the starter-kit folder. Use a folder on F: or D:, not C:.
+
+~~~
+python3 -m tycluster init    --home ./cluster_home
+python3 -m tycluster submit  --home ./cluster_home --wish "Make me a one-page plan for learning basic electronics this month, with a weekly schedule, a parts list with rough costs, and sources."
+python3 -m tycluster run     --home ./cluster_home --endpoint mock --parallel 1
+python3 -m tycluster status  --home ./cluster_home
+python3 -m tycluster approvals --home ./cluster_home
+python3 -m tycluster approve --home ./cluster_home --approval-id A-xxxx
+python3 -m tycluster reject  --home ./cluster_home --approval-id A-xxxx
+python3 -m tycluster log     --home ./cluster_home
+~~~
+
+Run the tests:
+
+~~~
+python3 -m unittest discover -s tests -v
+~~~
+
+### Using a real local model
+
+Start the local server in LM Studio first (Ty does this himself). On tysbox, LM Studio was listening on **127.0.0.1:1235** (1234 is LM Studio's usual default), and a loaded Qwen3-4B llama-server was on 127.0.0.1:1705. Use the model name the server lists.
+
+~~~
+python3 -m tycluster run --home ./cluster_home --endpoint openai_compatible --base-url http://127.0.0.1:1235/v1 --model qwen3-4b-instruct-2507
+~~~
+
+Only localhost URLs are accepted, unless remote use is enabled on purpose in code. If the local server needs a key, put it in an environment variable and pass the variable's NAME with --api-key-env. Never write keys into files.
+
+## Work-unit schema (short)
+
+Required fields: schema, schema_version, id, parent_wish {id, text}, goal, inputs, status, assigned_worker, checkpoints [{at, step, note}], outputs, verification, next_step, acceptance, rubric {pass_threshold, criteria [{id, type, weight, must_pass}]}.
+
+Extra fields: grade_history, role, kind (task / assemble / action), depends_on, risk, difficulty, attempts, max_attempts, tried_workers, cross_check.
+
+See examples/example_unit.json for a filled-in unit.
+
+## How other AIs should extend it
+
+- **Stay compatible with the schema.** Add fields, but do not rename or remove required ones. Bump schema_version if the meaning of a field changes.
+- **Planner:** replace split_wish() in tycluster/scheduler.py with a model-based planner, but keep its output: a short list of small goals, each with acceptance criteria.
+- **Endpoints:** add a class with a chat(system, user) -> str method in tycluster/endpoints.py. Keep mock mode working.
+- **Grading:** add new criterion types in Grader._check in tycluster/grader.py. Mark safety checks must_pass. Keep exact checks in code where possible; keep model judgements advisory.
+- **Workers:** workers.json lists workers. Maren and SPIRITT can be added as handoff workers: write the unit for them and record their reply only when it is actually observed.
+- **Existing apps:** do not modify ai request line, ai request scheduler, the Viewer, Alpha or Alpha 2 without Ty's permission. Integrate by reading their receipts or by using their documented command-line intake.
+- **Never** delete files, touch system settings, add secrets, or carry out risky actions. Keep the approval gate.
+- Run the tests after every change; all must pass.
+
+## Limits
+
+- The planner is rule-based and simple.
+- Mock mode returns placeholder text; it proves the pipeline, not answer quality.
+- The keyword risk screen is cautious but not complete; Ty's judgement stays the final gate.
+- Cross-check agreement is a simple word-overlap measure.
+
+
+## Resource ceilings and growth
+
+resource_policy.json in the shared folder holds ram_ceiling_mib (default 637050000000, the same ~666 TB+ value saved in Ty's shared Viewer/Alpha policy), vram_ceiling_mib, disk_ceiling_mib, max_workers_ceiling and auto_sizing. Values are whole MiB as Python integers, so huge ceilings are exact.
+
+tycluster/resources.py measures free RAM (Windows GlobalMemoryStatusEx via ctypes, Linux /proc/meminfo), VRAM via nvidia-smi when available, free disk on the data drive and CPU threads. The effective budget is the smallest of the ceiling, measured available minus a reserve, and model limits. It sets workers at once (1-2 on tysbox today; more on bigger hardware or with more registered workers), context size and batch size. "run --parallel auto" (default) follows this plan.
+
+~~~
+python3 -m tycluster resources --home ./cluster_home
+~~~
+
+This prints ceiling, measured and effective separately. Each run logs a resource_plan event and each unit gets a "resources" checkpoint. The planner never allocates memory to match a ceiling. A high ceiling allows growth but does not create RAM.
+
+## Ty's wishes (wishes/)
+- wishes/catalog.json and ../Ty_Wishes_Catalog.txt: all 291 wishes with category.
+- wishes/units/: 503 small work units for category A and B wishes.
+- wishes/parked/: 67 plain-text parked files for category C wishes.
+- tycluster/wishes.py: load_units_into_queue, park_item, create_parked_recheck, propose_unpark.
+- wishes_e2e.py: mock end-to-end run; report in wishes/e2e_report.txt.
+- Category E is excluded permanently: never loaded, never parked, never re-checked.
+
+
+## AI sciences that humans cannot achieve (science track)
+
+Spec: ../AI_Sciences_That_Humans_Cannot_Achieve.txt (plain text, written for Grok Build and the other AIs).
+
+- wishes/science/: 1,233 science work units with id prefix SCI-.
+  - Category B: 109 wishes x 7 units = 763.
+  - Category C: 67 wishes x 7 units = 469. These wishes stay parked; the science units only study them.
+  - Category D (F002): 1 information-only literature unit.
+  - Category E: none. E is excluded permanently and the science loader refuses E units, even planted or relabelled ones.
+- The 7-step pipeline per wish: LIT literature_synthesis, PAT hidden_pattern_discovery, HYP hypothesis_generation, SIM simulation_modeling, TEST safe_test_design, XCHK independent_cross_check, GRADE evidence_grading.
+- Extra fields: hypothesis, science_fields, evidence_status, evidence_history, falsification_test, science_unit_type, ai_contribution, open_and_rechecked, real_world_experiment, requires_ty_approval.
+- Evidence ladder: speculative -> consistent-with-known-physics -> simulated -> predicted -> tested -> replicated -> established; side statuses disproven and blocked-by-known-law (with a reason). Claims move up one step at a time with the right kind of evidence, and "established" needs independent replication. Nothing is marked "proven". Claims stay open and are re-checked (SCI-RECHECK).
+- tycluster/science.py: ladder rules, validation, loader, real-world experiment approval (only Ty), new sciences log (cluster_home/science/new_sciences_log.jsonl), re-check.
+- tests/test_science.py: tests for the science track.
+- Load science units separately (they are not picked up by the normal wishes loader):
+
+~~~
+python3 -c "from tycluster.store import Store; from tycluster.eventlog import EventLog; from tycluster import science as S; s=Store('./cluster_home'); s.init(); print(len(S.load_science_units_into_queue(s, EventLog(s.home))['loaded']))"
+python3 -m tycluster run --home ./cluster_home --endpoint mock --wish-id SCIENCE-F018
+~~~
+
+Each wish's science units are queued as the wish "SCIENCE-<wish>" (for example SCIENCE-F018), separate from the normal wish F018. Store.units() also lists SCI- units.
+
+Openness does not override evidence: strange ideas get a fair test, and failed tests count. Grading reduces errors but cannot guarantee truth.

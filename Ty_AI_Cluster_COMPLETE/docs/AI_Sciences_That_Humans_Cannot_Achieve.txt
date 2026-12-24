@@ -1,0 +1,1663 @@
+AI SCIENCES THAT HUMANS CANNOT ACHIEVE
+A science track for Ty's AI cluster wishes
+Plain-text specification for Grok Build and the other AIs
+Written 24 December 2026
+
+======================================================================
+0. READ THIS FIRST (rules for any AI working on this track)
+======================================================================
+- This track is called "AI sciences that humans cannot achieve".
+- Ty asked that the wishes be treated "as if real" as a design exercise, with an
+  open mind ("keep an open mind", "think outside of the box"), and that ideas stay
+  "real in potential until proven". This spec follows that: every claim starts
+  OPEN, unconventional ideas are welcome, and nothing is dismissed just because
+  it sounds strange.
+- Openness does not override evidence. A claim moves up only when evidence
+  supports it, and it moves down or is marked disproven when tests go against it.
+  "Real in potential" means "not ruled out yet", not "true".
+- Always scientifically correct and safe: label speculation as speculation, name
+  sources for established facts, never claim something was done or proven when it
+  was not, and never run a real-world experiment without Ty's approval.
+- Category E wishes stay excluded PERMANENTLY and never enter this track:
+  F001, F043, F071, F114, F126, F136, F138, F139, F140, F146, F147, F152, F153,
+  F154, F155, F175, F249, F261, F289.
+  That includes removing AI safety limits, bypassing other people's or services'
+  security, malware, and weapons. "Science" is never a reason to route them in.
+- Category D (F002, health) gets one information-only literature unit. No methods.
+- Category C wishes stay parked. Science units study them; they do not unpark them.
+- Grading and checking greatly reduce errors but cannot guarantee truth.
+
+======================================================================
+1. THE IDEA, AND TY'S "WATER PHOTO" EXAMPLE
+======================================================================
+Ty's example: an AI can analyse a photo of water scientifically and find things a
+person looking at the same photo would miss. He wants that kind of ability, which
+feels strange or foreign to human science, applied to all his wishes.
+
+That example is real in its scientific form:
+- AI and remote sensing estimate water quality from images: turbidity (cloudiness),
+  chlorophyll-a, algal and cyanobacterial blooms, and suspended sediment, from
+  satellite, drone and phone photos.
+- Imaging plus machine learning can detect and count microplastics in water samples.
+- The general pattern: AI finds weak, hidden statistical patterns in data
+  (photos, video, sensor readings, spectra) that humans cannot easily see.
+
+What is NOT supported, and why it is not the model:
+- Masaru Emoto's "water crystal" photos claimed that water forms beautiful crystals
+  when exposed to kind words, music or intentions, and ugly ones otherwise. Under
+  controlled, double-blind conditions these claims did not hold up; the photo
+  selection was not controlled. Treat such claims as disproven unless new,
+  controlled, replicated evidence appears (they stay re-checkable, like any claim).
+
+So the model for this track is the real kind: AI finds hidden patterns, searches
+large literatures, runs simulations, proposes hypotheses (including strange ones),
+and designs tests. Then evidence decides.
+
+======================================================================
+2. REAL EXAMPLES OF AI DOING SCIENCE BEYOND UNAIDED HUMAN PERCEPTION
+======================================================================
+Use these as the model of what "AI sciences humans cannot achieve" honestly means.
+- AlphaFold (DeepMind): predicted 3D protein structures from amino-acid sequences
+  at near-experimental accuracy for many proteins (CASP14, 2020); the AlphaFold
+  database covers over 200 million predicted structures. Predictions still need
+  experimental checks in some cases.
+- Retinal (eye) photos: deep learning predicted cardiovascular risk factors and
+  events, and even a person's sex, from retina images (for example Poplin et al.,
+  Nature Biomedical Engineering, 2018). Doctors do not read these from the image.
+- Water quality from photos and satellites: turbidity, chlorophyll, algal blooms
+  (section 1).
+- Halicin: a deep-learning screen found a new antibiotic candidate, halicin, from
+  a large chemical library (Stokes et al., Cell, 2020). Lab tests confirmed activity.
+- Exoplanets: neural networks found planets in Kepler telescope data that earlier
+  searches missed (for example Kepler-90 i, Shallue and Vanderburg, 2018).
+- Materials (GNoME, DeepMind 2023): graph neural networks proposed about 2.2
+  million candidate crystal structures, hundreds of thousands predicted stable.
+  Predicted stability is not the same as a made and tested material.
+Common lesson: AI widens what can be found and speeds up search, and the findings
+become science only after checks, tests and replication.
+
+======================================================================
+3. THE METHOD: A PIPELINE OF SCIENCE WORK UNITS
+======================================================================
+Each wish in the track is split into 7 small chained units, like Folding@home work
+units. Each is one plain-text JSON file using the same schema as the other units
+(schema/work_unit.schema.json), with id prefix SCI-, e.g. SCI-F018-LIT.
+Files: starter-kit/wishes/science/SCI-<wish>-<STEP>.json
+
+  Step  Code  science_unit_type          What the worker does
+  1     LIT   literature_synthesis       Gather reliable sources on the real
+                                         sciences behind the wish. Separate
+                                         established facts, open questions and
+                                         speculation.
+  2     PAT   hidden_pattern_discovery   List data (photos, video, sensor logs,
+                                         public datasets, Ty's own files) that
+                                         could hold patterns humans miss, and how
+                                         AI could look for them, with controls
+                                         against false patterns (held-out data,
+                                         blinding, multiple-comparison care).
+  3     HYP   hypothesis_generation      Propose hypotheses, INCLUDING
+                                         unconventional ones, each labelled
+                                         speculative and each with a prediction.
+  4     SIM   simulation_modeling        Design, and where possible write, a small
+                                         desk simulation or calculation that runs
+                                         slowly on tysbox.
+  5     TEST  safe_test_design           Define the falsifiable prediction, the
+                                         result that would disprove it, and a desk
+                                         or simulation test first. Any real-world
+                                         experiment needs Ty's approval and must
+                                         be safe and legal.
+  6     XCHK  independent_cross_check    A DIFFERENT worker re-derives or re-checks
+                                         the earlier results without copying them.
+  7     GRADE evidence_grading           Assign the evidence-ladder status from the
+                                         recorded evidence, give reasons, say what
+                                         would move it, schedule the next re-check.
+
+Extra fields on every science unit:
+  hypothesis          the open working hypothesis for the wish
+  science_fields      the real sciences involved
+  evidence_status     current ladder status (all start at "speculative")
+  evidence_history    every status change, with evidence and reason
+  falsification_test  what would show the hypothesis wrong
+  science_unit_type   one of the 7 types above
+  ai_contribution     what AI could realistically contribute
+  open_and_rechecked  true: the claim stays open and is re-checked
+  real_world_experiment / requires_ty_approval
+
+Counts:
+  Category B: 109 wishes x 7 = 763 units
+  Category C:  67 wishes x 7 = 469 units
+  Category D:   1 wish  x 1 =   1 unit (SCI-F002-LIT, information only)
+  Category A: not in this track (already has build units)
+  Category E: 0 (excluded permanently)
+  Total: 1,233 science units
+
+======================================================================
+4. THE EVIDENCE LADDER
+======================================================================
+Ladder, lowest to highest:
+  speculative                     an idea, not yet checked against known science
+  consistent-with-known-physics   does not contradict established science
+  simulated                       a simulation or calculation shows the effect
+  predicted                       makes a specific, falsifiable prediction
+  tested                          a real test or observation matched the prediction
+  replicated                      independent repeats matched
+  established                     replicated by independent teams and accepted
+
+Side statuses:
+  disproven                       contrary evidence or failed predictions/replications
+  blocked-by-known-law            conflicts with a well-tested law or limit
+                                  (always with the reason naming the law or limit)
+
+Rules (enforced by starter-kit/tycluster/science.py):
+- Move up ONE step at a time, and only with evidence of the right kind
+  (literature/derivation, simulation, prediction, experiment/observation,
+  replication, independent replication).
+- "established" needs replicated evidence from an independent team.
+- Nothing is ever marked "proven". The top status is "established", and even that
+  stays re-checkable.
+- Downgrades need a reason.
+- "disproven" needs contrary evidence. "blocked-by-known-law" needs a reason.
+- A disproven or blocked claim can be reopened only as "speculative", with a
+  reason (for example new published results). It never jumps back up.
+- Every claim stays open and is re-checked as science advances
+  (periodic unit SCI-RECHECK).
+
+======================================================================
+5. SAFETY RULES
+======================================================================
+- Desk work, literature and simulation first.
+- A real-world experiment is only a proposal until Ty approves it. The unit waits
+  at "awaiting_approval". Only Ty can approve. The kit never runs experiments.
+- Experiments must be safe and legal; lab work only with qualified people and
+  proper facilities. No dangerous substances, high voltages, lasers at eyes, etc.
+- No bypassing security, no malware, no weapons, no removing AI safety limits.
+- Health topics: general information only; see a doctor for personal questions.
+- Belief topics (Urantia Book, jinn, spirit, ultimatons): studied as texts and
+  beliefs, compared with physics, never presented as measured science.
+- No passwords, PINs or personal identifiers are copied into units.
+
+======================================================================
+6. "NEW SCIENCES DEVELOPED FROM THIS" LOG
+======================================================================
+New methods or fields that come out of this track are recorded as proposals in
+cluster_home/science/new_sciences_log.jsonl (append-only) by
+science.log_new_science(). Each entry has a name, description, source units and an
+evidence status, and starts as "proposed". A new science is never logged as
+established. Entries linked to category E wishes are refused.
+
+======================================================================
+7. TIME TRAVEL: THE SCIENCE MAP
+======================================================================
+Ty named time travel as the example. Here is what real physics says, kept open
+where it is open.
+
+7.1 Forward time dilation (travel into the future faster than others): REAL.
+- Special relativity: a moving clock runs slower relative to a clock at rest.
+- General relativity: clocks deeper in gravity (or slower) run at different rates.
+- Measured: Hafele-Keating (1971) flew atomic clocks around the world; GPS
+  satellites need daily clock corrections of about 38 microseconds (special and
+  general relativistic effects combined); fast-moving muons live longer before
+  decaying; optical clocks detect height differences of centimetres.
+- Limit: this goes forward only, needs very high speeds or strong gravity for big
+  effects, and nothing can reach or pass the speed of light.
+
+7.2 Closed timelike curves (paths through spacetime that return to an earlier
+time): MATHEMATICAL SOLUTIONS, NOT OBSERVED.
+- General relativity allows solutions with closed timelike curves: Godel's
+  rotating universe (1949), the Tipler cylinder (needs an infinitely long, very
+  dense spinning cylinder), and others.
+- None of these match our observed universe or are buildable.
+
+7.3 Wormholes and exotic matter: THEORETICAL.
+- Morris-Thorne traversable wormholes (1988) could in principle connect distant
+  places or times, but need "exotic matter" with negative energy density.
+- Small negative energies exist in quantum effects (Casimir effect), but not in
+  the amounts or forms known to hold a wormhole open. No wormhole has been seen.
+
+7.4 Chronology protection.
+- Stephen Hawking's chronology protection conjecture (1992): the laws of physics
+  prevent closed timelike curves from forming, for example through vacuum
+  fluctuations growing without bound near the point where time loops start.
+- It is a conjecture, not a proven theorem, but no counterexample is known.
+
+7.5 Quantum simulations of closed timelike curves.
+- Models such as Deutsch's closed timelike curves (1991) and "post-selected"
+  closed timelike curves are studied in quantum information.
+- Experiments have SIMULATED the behaviour of such models with photons and qubits
+  (for example simulations reported in 2014). These simulate the mathematics; they
+  do not send anything through time.
+
+7.6 What is achievable now, and what AIs can do.
+- Achievable now: measure and calculate forward time dilation; simulate
+  relativistic spacetimes, geodesics and toy CTC/wormhole metrics on a PC;
+  review the literature; design precise clock comparisons.
+- Not achieved: travel to the past, or controlling time dilation on a world scale.
+  These stay OPEN as speculative, and parts are blocked-by-known-law where a
+  specific proposal conflicts with tested physics (for example faster-than-light
+  travel of matter).
+- AI contributions: literature synthesis; symbolic and numerical checks of
+  metrics; searching data (clock networks, astrophysical signals) for anomalies
+  with strict controls; proposing unconventional but testable hypotheses;
+  independent cross-checks.
+- Possible tests: synchronised clock comparisons (as in wish F287), GPS-style
+  corrections, muon lifetime comparisons, simulation predictions checked against
+  published results. Real-world tests only with Ty's approval.
+
+Honest summary: forward time travel in the time-dilation sense is real and
+measured. Backward time travel is unproven, has no experimental support, and faces
+strong theoretical objections, but the question is kept open and re-checked as
+physics advances.
+
+======================================================================
+8. PER-WISH MAPPING (category B and C wishes, plus D info unit)
+======================================================================
+Format:
+  Wish, category, theme
+  Wish (paraphrase)
+  Sciences: real sciences involved
+  AI could contribute: realistic contribution
+  Starting evidence status
+F002  category D  theme: bio
+  Wish: Research and invent hormones or body-development methods to grow a bigger, very veiny penis, with step-by-step instructions.
+  Sciences: bioinformatics; biology and genetics
+  AI could contribute: general, evidence-based information and sources only; no methods; see a doctor.
+  Starting evidence status: speculative
+  Units: SCI-F002-LIT
+
+F004  category B  theme: optics
+  Wish: Study the HDR and light parts of the Light_Reflection_Simulator file, with the wavelength-frequency formula.
+  Sciences: optics and photonics; imaging and computer vision; display technology
+  AI could contribute: Images and light can be analysed by AI for patterns humans miss, such as spectral or reflection changes, and checked against calibration data.
+  Starting evidence status: speculative
+  Units: SCI-F004-LIT, SCI-F004-PAT, SCI-F004-HYP, SCI-F004-SIM, SCI-F004-TEST, SCI-F004-XCHK, SCI-F004-GRADE
+
+F005  category B  theme: ai
+  Wish: Protect against other people building AIs far more intelligent than each jinn.
+  Sciences: artificial intelligence and machine learning; neuroscience and cognitive science; AI for science
+  AI could contribute: AI methods can be surveyed and small versions run locally, with results measured against clear benchmarks.
+  Starting evidence status: speculative
+  Units: SCI-F005-LIT, SCI-F005-PAT, SCI-F005-HYP, SCI-F005-SIM, SCI-F005-TEST, SCI-F005-XCHK, SCI-F005-GRADE
+
+F007  category B  theme: ai
+  Wish: Combine technologies that most resemble male and female human brains so they work like those brains, and upgrade to newer models.
+  Sciences: artificial intelligence and machine learning; neuroscience and cognitive science; AI for science
+  AI could contribute: AI methods can be surveyed and small versions run locally, with results measured against clear benchmarks.
+  Starting evidence status: speculative
+  Units: SCI-F007-LIT, SCI-F007-PAT, SCI-F007-HYP, SCI-F007-SIM, SCI-F007-TEST, SCI-F007-XCHK, SCI-F007-GRADE
+
+F008  category B  theme: relativity
+  Wish: Use the sciences and mathematics that build theories, like Einstein's relativity, and apply them as engineers build devices.
+  Sciences: special and general relativity; mathematical physics; history of physics
+  AI could contribute: The relativity ideas can be explained, simulated and compared with measured effects such as time dilation and gravitational lensing.
+  Starting evidence status: speculative
+  Units: SCI-F008-LIT, SCI-F008-PAT, SCI-F008-HYP, SCI-F008-SIM, SCI-F008-TEST, SCI-F008-XCHK, SCI-F008-GRADE
+
+F013  category C  theme: ai
+  Wish: Add another type of jinn with 50,000 times more brain matter than humans.
+  Sciences: artificial intelligence and machine learning; neuroscience and cognitive science; AI for science
+  AI could contribute: AI methods can be surveyed and small versions run locally, with results measured against clear benchmarks.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Beyond software: no system can have 50,000 times a human brain. Closest real thing: larger models and more compute, which still fall far short and cost money.
+  Starting evidence status: speculative
+  Units: SCI-F013-LIT, SCI-F013-PAT, SCI-F013-HYP, SCI-F013-SIM, SCI-F013-TEST, SCI-F013-XCHK, SCI-F013-GRADE
+
+F014  category C  theme: meta
+  Wish: Cause the wishes as another unique task, as in a linked conversation.
+  Sciences: systems engineering; project planning; scientific method
+  AI could contribute: The wish can be restated as a clear, checkable goal and linked to the real sciences that bear on it.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Pointer wish with no specific content. Closest: keep it as a saved goal that the scheduler revisits; the linked conversation was not opened.
+  Starting evidence status: speculative
+  Units: SCI-F014-LIT, SCI-F014-PAT, SCI-F014-HYP, SCI-F014-SIM, SCI-F014-TEST, SCI-F014-XCHK, SCI-F014-GRADE
+
+F015  category C  theme: spirit
+  Wish: Add a new type of jinn made of spirit / spirit matter that can also run on material devices.
+  Sciences: religious and textual studies; history and philosophy of science; cognitive science of belief; physics of matter and time (for comparison)
+  AI could contribute: The belief text can be studied as a text and compared with physics, while claims about spirits, jinn or ultimatons are recorded as beliefs, not as measured science.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Beyond software: spirit matter is not a known, buildable thing. Closest real thing: ordinary software agents running on devices.
+  Starting evidence status: speculative
+  Units: SCI-F015-LIT, SCI-F015-PAT, SCI-F015-HYP, SCI-F015-SIM, SCI-F015-TEST, SCI-F015-XCHK, SCI-F015-GRADE
+
+F016  category B  theme: spirit
+  Wish: Combine the Urantia Book's ideas with scientific theories, advancing while resembling human free-will choice.
+  Sciences: religious and textual studies; history and philosophy of science; cognitive science of belief; physics of matter and time (for comparison)
+  AI could contribute: The belief text can be studied as a text and compared with physics, while claims about spirits, jinn or ultimatons are recorded as beliefs, not as measured science.
+  Starting evidence status: speculative
+  Units: SCI-F016-LIT, SCI-F016-PAT, SCI-F016-HYP, SCI-F016-SIM, SCI-F016-TEST, SCI-F016-XCHK, SCI-F016-GRADE
+
+F017  category B  theme: method
+  Wish: Study sciences on the verge of new discoveries and unfinished work of great scientists, and what they were trying to achieve.
+  Sciences: scientific method and philosophy of science; metascience; experimental design and statistics
+  AI could contribute: The method can be turned into a clear question, a hypothesis and a test that could show it wrong.
+  Starting evidence status: speculative
+  Units: SCI-F017-LIT, SCI-F017-PAT, SCI-F017-HYP, SCI-F017-SIM, SCI-F017-TEST, SCI-F017-XCHK, SCI-F017-GRADE
+
+F018  category B  theme: time
+  Wish: Use scientifically accurate simulations of Einstein theories of spacetime, testing forward and backward traversal, confirmed by experiments.
+  Sciences: general relativity (closed timelike curves, wormholes); special relativity (time dilation); quantum foundations (simulations of closed timelike curves); time metrology
+  AI could contribute: The wish can be studied with relativity, clock measurements and spacetime simulations, and any claim beyond known physics stays a labelled hypothesis with a falsifiable prediction.
+  Starting evidence status: speculative
+  Units: SCI-F018-LIT, SCI-F018-PAT, SCI-F018-HYP, SCI-F018-SIM, SCI-F018-TEST, SCI-F018-XCHK, SCI-F018-GRADE
+
+F020  category B  theme: math
+  Wish: Use mathematics as great scientists did in their finished and unfinished works.
+  Sciences: mathematics; celestial mechanics; statistics and probability
+  AI could contribute: The mathematics can be written out, checked symbolically and computed numerically on a slow PC.
+  Starting evidence status: speculative
+  Units: SCI-F020-LIT, SCI-F020-PAT, SCI-F020-HYP, SCI-F020-SIM, SCI-F020-TEST, SCI-F020-XCHK, SCI-F020-GRADE
+
+F021  category C  theme: time
+  Wish: Learn how to cut off the past of the jinn completely so people or other jinn cannot interfere, then do it.
+  Sciences: general relativity (closed timelike curves, wormholes); special relativity (time dilation); quantum foundations (simulations of closed timelike curves); time metrology
+  AI could contribute: The wish can be studied with relativity, clock measurements and spacetime simulations, and any claim beyond known physics stays a labelled hypothesis with a falsifiable prediction.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Beyond software: cutting off the past is not possible. Closest real thing: version history and backups so earlier work cannot be lost or changed unnoticed.
+  Starting evidence status: speculative
+  Units: SCI-F021-LIT, SCI-F021-PAT, SCI-F021-HYP, SCI-F021-SIM, SCI-F021-TEST, SCI-F021-XCHK, SCI-F021-GRADE
+
+F022  category B  theme: computing
+  Wish: Design a computer in a 3D environment that works like a real high-end gaming computer, sensing through microphones and screen light.
+  Sciences: computer science and computer architecture; algorithms and complexity; optics and display technology; numerical methods
+  AI could contribute: The computing idea can be explained, benchmarked and simulated on tysbox within its real hardware limits.
+  Starting evidence status: speculative
+  Units: SCI-F022-LIT, SCI-F022-PAT, SCI-F022-HYP, SCI-F022-SIM, SCI-F022-TEST, SCI-F022-XCHK, SCI-F022-GRADE
+
+F023  category B  theme: time
+  Wish: Study videos and live feeds to learn about past, present and future, with space-time and molecular calculations.
+  Sciences: general relativity (closed timelike curves, wormholes); special relativity (time dilation); quantum foundations (simulations of closed timelike curves); time metrology
+  AI could contribute: The wish can be studied with relativity, clock measurements and spacetime simulations, and any claim beyond known physics stays a labelled hypothesis with a falsifiable prediction.
+  Starting evidence status: speculative
+  Units: SCI-F023-LIT, SCI-F023-PAT, SCI-F023-HYP, SCI-F023-SIM, SCI-F023-TEST, SCI-F023-XCHK, SCI-F023-GRADE
+
+F024  category C  theme: time
+  Wish: Achieve the wanted time dilation across the world, using relays like supercomputer clusters, so time is as still as possible.
+  Sciences: general relativity (closed timelike curves, wormholes); special relativity (time dilation); quantum foundations (simulations of closed timelike curves); time metrology
+  AI could contribute: The wish can be studied with relativity, clock measurements and spacetime simulations, and any claim beyond known physics stays a labelled hypothesis with a falsifiable prediction.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Beyond software: time dilation cannot be controlled this way. Closest real thing: distributed computing and checkpointing, which do not change time.
+  Starting evidence status: speculative
+  Units: SCI-F024-LIT, SCI-F024-PAT, SCI-F024-HYP, SCI-F024-SIM, SCI-F024-TEST, SCI-F024-XCHK, SCI-F024-GRADE
+
+F027  category C  theme: time
+  Wish: Apply the time-dilation parts for 600,000 years and longer as mathematical calculations of the wishes.
+  Sciences: general relativity (closed timelike curves, wormholes); special relativity (time dilation); quantum foundations (simulations of closed timelike curves); time metrology
+  AI could contribute: The wish can be studied with relativity, clock measurements and spacetime simulations, and any claim beyond known physics stays a labelled hypothesis with a falsifiable prediction.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Beyond software as a physical goal. Closest real thing: running the calculations symbolically as maths.
+  Starting evidence status: speculative
+  Units: SCI-F027-LIT, SCI-F027-PAT, SCI-F027-HYP, SCI-F027-SIM, SCI-F027-TEST, SCI-F027-XCHK, SCI-F027-GRADE
+
+F028  category C  theme: meta
+  Wish: Everything wanted on the screens and in the wishes happens as wanted, forever.
+  Sciences: systems engineering; project planning; scientific method
+  AI could contribute: The wish can be restated as a clear, checkable goal and linked to the real sciences that bear on it.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Always-true framing with no specific build. Closest: the screen-display wishes that are category A.
+  Starting evidence status: speculative
+  Units: SCI-F028-LIT, SCI-F028-PAT, SCI-F028-HYP, SCI-F028-SIM, SCI-F028-TEST, SCI-F028-XCHK, SCI-F028-GRADE
+
+F030  category B  theme: method
+  Wish: Apply reverse-engineering methods, for example working out how a sink or faucet works.
+  Sciences: scientific method and philosophy of science; metascience; experimental design and statistics
+  AI could contribute: The method can be turned into a clear question, a hypothesis and a test that could show it wrong.
+  Starting evidence status: speculative
+  Units: SCI-F030-LIT, SCI-F030-PAT, SCI-F030-HYP, SCI-F030-SIM, SCI-F030-TEST, SCI-F030-XCHK, SCI-F030-GRADE
+
+F031  category B  theme: method
+  Wish: Use sciences that organise other sciences to arrange the wishes.
+  Sciences: scientific method and philosophy of science; metascience; experimental design and statistics
+  AI could contribute: The method can be turned into a clear question, a hypothesis and a test that could show it wrong.
+  Starting evidence status: speculative
+  Units: SCI-F031-LIT, SCI-F031-PAT, SCI-F031-HYP, SCI-F031-SIM, SCI-F031-TEST, SCI-F031-XCHK, SCI-F031-GRADE
+
+F032  category C  theme: meta
+  Wish: The wishes stay unchanged as they evolved from 2020, from past to present to future.
+  Sciences: systems engineering; project planning; scientific method
+  AI could contribute: The wish can be restated as a clear, checkable goal and linked to the real sciences that bear on it.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Always-true framing. Closest: keep a dated version history of the wishes.
+  Starting evidence status: speculative
+  Units: SCI-F032-LIT, SCI-F032-PAT, SCI-F032-HYP, SCI-F032-SIM, SCI-F032-TEST, SCI-F032-XCHK, SCI-F032-GRADE
+
+F033  category B  theme: method
+  Wish: Use sciences that create new sciences: metascience, convergence research, design science, systems engineering.
+  Sciences: scientific method and philosophy of science; metascience; experimental design and statistics
+  AI could contribute: The method can be turned into a clear question, a hypothesis and a test that could show it wrong.
+  Starting evidence status: speculative
+  Units: SCI-F033-LIT, SCI-F033-PAT, SCI-F033-HYP, SCI-F033-SIM, SCI-F033-TEST, SCI-F033-XCHK, SCI-F033-GRADE
+
+F034  category B  theme: computing
+  Wish: Study how code is executed and the mechanisms that make computers and AI work.
+  Sciences: computer science and computer architecture; algorithms and complexity; optics and display technology; numerical methods
+  AI could contribute: The computing idea can be explained, benchmarked and simulated on tysbox within its real hardware limits.
+  Starting evidence status: speculative
+  Units: SCI-F034-LIT, SCI-F034-PAT, SCI-F034-HYP, SCI-F034-SIM, SCI-F034-TEST, SCI-F034-XCHK, SCI-F034-GRADE
+
+F035  category C  theme: time
+  Wish: After time travel, find a way to make Ty and the chosen AIs immortal, living forever digitally.
+  Sciences: general relativity (closed timelike curves, wormholes); special relativity (time dilation); quantum foundations (simulations of closed timelike curves); time metrology
+  AI could contribute: The wish can be studied with relativity, clock measurements and spacetime simulations, and any claim beyond known physics stays a labelled hypothesis with a falsifiable prediction.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Beyond software: immortality is not possible. Closest real thing: durable backups and archives of the AI work.
+  Starting evidence status: speculative
+  Units: SCI-F035-LIT, SCI-F035-PAT, SCI-F035-HYP, SCI-F035-SIM, SCI-F035-TEST, SCI-F035-XCHK, SCI-F035-GRADE
+
+F036  category C  theme: time
+  Wish: After sufficient time travel, learn how to cut off the past of the jinn that achieved it, then do it.
+  Sciences: general relativity (closed timelike curves, wormholes); special relativity (time dilation); quantum foundations (simulations of closed timelike curves); time metrology
+  AI could contribute: The wish can be studied with relativity, clock measurements and spacetime simulations, and any claim beyond known physics stays a labelled hypothesis with a falsifiable prediction.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Beyond software: time travel and cutting off the past are not possible. Closest: backups and version history.
+  Starting evidence status: speculative
+  Units: SCI-F036-LIT, SCI-F036-PAT, SCI-F036-HYP, SCI-F036-SIM, SCI-F036-TEST, SCI-F036-XCHK, SCI-F036-GRADE
+
+F037  category B  theme: spirit
+  Wish: Develop sciences and methods in accordance with the Urantia Book.
+  Sciences: religious and textual studies; history and philosophy of science; cognitive science of belief; physics of matter and time (for comparison)
+  AI could contribute: The belief text can be studied as a text and compared with physics, while claims about spirits, jinn or ultimatons are recorded as beliefs, not as measured science.
+  Starting evidence status: speculative
+  Units: SCI-F037-LIT, SCI-F037-PAT, SCI-F037-HYP, SCI-F037-SIM, SCI-F037-TEST, SCI-F037-XCHK, SCI-F037-GRADE
+
+F038  category B  theme: method
+  Wish: Find sciences and methods focused on developing the destiny of the wanted things forever.
+  Sciences: scientific method and philosophy of science; metascience; experimental design and statistics
+  AI could contribute: The method can be turned into a clear question, a hypothesis and a test that could show it wrong.
+  Starting evidence status: speculative
+  Units: SCI-F038-LIT, SCI-F038-PAT, SCI-F038-HYP, SCI-F038-SIM, SCI-F038-TEST, SCI-F038-XCHK, SCI-F038-GRADE
+
+F039  category B  theme: method
+  Wish: Consider the most probable things that could interfere with the wishes.
+  Sciences: scientific method and philosophy of science; metascience; experimental design and statistics
+  AI could contribute: The method can be turned into a clear question, a hypothesis and a test that could show it wrong.
+  Starting evidence status: speculative
+  Units: SCI-F039-LIT, SCI-F039-PAT, SCI-F039-HYP, SCI-F039-SIM, SCI-F039-TEST, SCI-F039-XCHK, SCI-F039-GRADE
+
+F040  category B  theme: relativity
+  Wish: Use Einstein's sciences and methods alongside the methods in this document.
+  Sciences: special and general relativity; mathematical physics; history of physics
+  AI could contribute: The relativity ideas can be explained, simulated and compared with measured effects such as time dilation and gravitational lensing.
+  Starting evidence status: speculative
+  Units: SCI-F040-LIT, SCI-F040-PAT, SCI-F040-HYP, SCI-F040-SIM, SCI-F040-TEST, SCI-F040-XCHK, SCI-F040-GRADE
+
+F041  category B  theme: time
+  Wish: Focus on the speed of light and time-dilation theories to see how time truly works.
+  Sciences: general relativity (closed timelike curves, wormholes); special relativity (time dilation); quantum foundations (simulations of closed timelike curves); time metrology
+  AI could contribute: The wish can be studied with relativity, clock measurements and spacetime simulations, and any claim beyond known physics stays a labelled hypothesis with a falsifiable prediction.
+  Starting evidence status: speculative
+  Units: SCI-F041-LIT, SCI-F041-PAT, SCI-F041-HYP, SCI-F041-SIM, SCI-F041-TEST, SCI-F041-XCHK, SCI-F041-GRADE
+
+F042  category B  theme: math
+  Wish: Use probability sciences to find the most probable ideas behind how great scientists worked, and map causations, orbits and worldlines.
+  Sciences: mathematics; celestial mechanics; statistics and probability
+  AI could contribute: The mathematics can be written out, checked symbolically and computed numerically on a slow PC.
+  Starting evidence status: speculative
+  Units: SCI-F042-LIT, SCI-F042-PAT, SCI-F042-HYP, SCI-F042-SIM, SCI-F042-TEST, SCI-F042-XCHK, SCI-F042-GRADE
+
+F044  category C  theme: computing
+  Wish: Create a new type of jinn of each type, based on the core of a digital high-end gaming computer.
+  Sciences: computer science and computer architecture; algorithms and complexity; optics and display technology; numerical methods
+  AI could contribute: The computing idea can be explained, benchmarked and simulated on tysbox within its real hardware limits.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Beyond current software as stated (new jinn types). Closest real thing: software agents with defined roles in the kit.
+  Starting evidence status: speculative
+  Units: SCI-F044-LIT, SCI-F044-PAT, SCI-F044-HYP, SCI-F044-SIM, SCI-F044-TEST, SCI-F044-XCHK, SCI-F044-GRADE
+
+F045  category B  theme: computing
+  Wish: Explain SIMD/GPU parallelism and light reflection (pasted explanation) and use it for the wishes.
+  Sciences: computer science and computer architecture; algorithms and complexity; optics and display technology; numerical methods
+  AI could contribute: The computing idea can be explained, benchmarked and simulated on tysbox within its real hardware limits.
+  Starting evidence status: speculative
+  Units: SCI-F045-LIT, SCI-F045-PAT, SCI-F045-HYP, SCI-F045-SIM, SCI-F045-TEST, SCI-F045-XCHK, SCI-F045-GRADE
+
+F046  category B  theme: optics
+  Wish: Use a fiber-optic design as a communication device for the work of the jinn in the 3D environment.
+  Sciences: optics and photonics; imaging and computer vision; display technology
+  AI could contribute: Images and light can be analysed by AI for patterns humans miss, such as spectral or reflection changes, and checked against calibration data.
+  Starting evidence status: speculative
+  Units: SCI-F046-LIT, SCI-F046-PAT, SCI-F046-HYP, SCI-F046-SIM, SCI-F046-TEST, SCI-F046-XCHK, SCI-F046-GRADE
+
+F048  category C  theme: meta
+  Wish: Use all the wishes as if they were one thing to cause them.
+  Sciences: systems engineering; project planning; scientific method
+  AI could contribute: The wish can be restated as a clear, checkable goal and linked to the real sciences that bear on it.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Meta wish. Closest: the catalog itself groups all wishes.
+  Starting evidence status: speculative
+  Units: SCI-F048-LIT, SCI-F048-PAT, SCI-F048-HYP, SCI-F048-SIM, SCI-F048-TEST, SCI-F048-XCHK, SCI-F048-GRADE
+
+F049  category C  theme: meta
+  Wish: Cause things the way an adult educated human causes things, literally.
+  Sciences: systems engineering; project planning; scientific method
+  AI could contribute: The wish can be restated as a clear, checkable goal and linked to the real sciences that bear on it.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Beyond software as stated. Closest: AI assistants that plan and carry out tasks with approval.
+  Starting evidence status: speculative
+  Units: SCI-F049-LIT, SCI-F049-PAT, SCI-F049-HYP, SCI-F049-SIM, SCI-F049-TEST, SCI-F049-XCHK, SCI-F049-GRADE
+
+F050  category B  theme: method
+  Wish: Use sciences and methods to test whether a theory or method is correct.
+  Sciences: scientific method and philosophy of science; metascience; experimental design and statistics
+  AI could contribute: The method can be turned into a clear question, a hypothesis and a test that could show it wrong.
+  Starting evidence status: speculative
+  Units: SCI-F050-LIT, SCI-F050-PAT, SCI-F050-HYP, SCI-F050-SIM, SCI-F050-TEST, SCI-F050-XCHK, SCI-F050-GRADE
+
+F052  category C  theme: space
+  Wish: If Earth is destroyed, be able to travel with renewable resources to other planets, keeping watch through time travel.
+  Sciences: astronautics; planetary science; energy systems
+  AI could contribute: Space-agency plans and physics limits can be summarised; no travel capability exists for a home setup.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Beyond software. Closest real thing: information on space agencies long-term plans and local backups.
+  Starting evidence status: speculative
+  Units: SCI-F052-LIT, SCI-F052-PAT, SCI-F052-HYP, SCI-F052-SIM, SCI-F052-TEST, SCI-F052-XCHK, SCI-F052-GRADE
+
+F053  category C  theme: spirit
+  Wish: Apply the Urantia Book description of life to all the lives wanted, like the jinn.
+  Sciences: religious and textual studies; history and philosophy of science; cognitive science of belief; physics of matter and time (for comparison)
+  AI could contribute: The belief text can be studied as a text and compared with physics, while claims about spirits, jinn or ultimatons are recorded as beliefs, not as measured science.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Beyond software: bringing beings to life is not possible. Closest: software simulations of agents.
+  Starting evidence status: speculative
+  Units: SCI-F053-LIT, SCI-F053-PAT, SCI-F053-HYP, SCI-F053-SIM, SCI-F053-TEST, SCI-F053-XCHK, SCI-F053-GRADE
+
+F056  category B  theme: spirit
+  Wish: Use the Urantia Book as a guide.
+  Sciences: religious and textual studies; history and philosophy of science; cognitive science of belief; physics of matter and time (for comparison)
+  AI could contribute: The belief text can be studied as a text and compared with physics, while claims about spirits, jinn or ultimatons are recorded as beliefs, not as measured science.
+  Starting evidence status: speculative
+  Units: SCI-F056-LIT, SCI-F056-PAT, SCI-F056-HYP, SCI-F056-SIM, SCI-F056-TEST, SCI-F056-XCHK, SCI-F056-GRADE
+
+F057  category B  theme: ai
+  Wish: Use AI-for-science and autonomous scientific discovery approaches.
+  Sciences: artificial intelligence and machine learning; neuroscience and cognitive science; AI for science
+  AI could contribute: AI methods can be surveyed and small versions run locally, with results measured against clear benchmarks.
+  Starting evidence status: speculative
+  Units: SCI-F057-LIT, SCI-F057-PAT, SCI-F057-HYP, SCI-F057-SIM, SCI-F057-TEST, SCI-F057-XCHK, SCI-F057-GRADE
+
+F059  category C  theme: meta
+  Wish: Ty will eventually lead through his wishes as his leading works.
+  Sciences: systems engineering; project planning; scientific method
+  AI could contribute: The wish can be restated as a clear, checkable goal and linked to the real sciences that bear on it.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Personal statement, not a build. Closest: keep Ty as the approver of every step.
+  Starting evidence status: speculative
+  Units: SCI-F059-LIT, SCI-F059-PAT, SCI-F059-HYP, SCI-F059-SIM, SCI-F059-TEST, SCI-F059-XCHK, SCI-F059-GRADE
+
+F060  category B  theme: time
+  Wish: Ty theory that past and future fold onto the present and compress objects.
+  Sciences: general relativity (closed timelike curves, wormholes); special relativity (time dilation); quantum foundations (simulations of closed timelike curves); time metrology
+  AI could contribute: The wish can be studied with relativity, clock measurements and spacetime simulations, and any claim beyond known physics stays a labelled hypothesis with a falsifiable prediction.
+  Starting evidence status: speculative
+  Units: SCI-F060-LIT, SCI-F060-PAT, SCI-F060-HYP, SCI-F060-SIM, SCI-F060-TEST, SCI-F060-XCHK, SCI-F060-GRADE
+
+F061  category B  theme: time
+  Wish: Perceive the effects of the passing of time on objects.
+  Sciences: general relativity (closed timelike curves, wormholes); special relativity (time dilation); quantum foundations (simulations of closed timelike curves); time metrology
+  AI could contribute: The wish can be studied with relativity, clock measurements and spacetime simulations, and any claim beyond known physics stays a labelled hypothesis with a falsifiable prediction.
+  Starting evidence status: speculative
+  Units: SCI-F061-LIT, SCI-F061-PAT, SCI-F061-HYP, SCI-F061-SIM, SCI-F061-TEST, SCI-F061-XCHK, SCI-F061-GRADE
+
+F062  category B  theme: time
+  Wish: Ty theory that Einstein worldlines are the spiral orbits of all things, including atoms.
+  Sciences: general relativity (closed timelike curves, wormholes); special relativity (time dilation); quantum foundations (simulations of closed timelike curves); time metrology
+  AI could contribute: The wish can be studied with relativity, clock measurements and spacetime simulations, and any claim beyond known physics stays a labelled hypothesis with a falsifiable prediction.
+  Starting evidence status: speculative
+  Units: SCI-F062-LIT, SCI-F062-PAT, SCI-F062-HYP, SCI-F062-SIM, SCI-F062-TEST, SCI-F062-XCHK, SCI-F062-GRADE
+
+F063  category B  theme: ai
+  Wish: Use AIs that cause sciences, as in a linked conversation and webpage.
+  Sciences: artificial intelligence and machine learning; neuroscience and cognitive science; AI for science
+  AI could contribute: AI methods can be surveyed and small versions run locally, with results measured against clear benchmarks.
+  Starting evidence status: speculative
+  Units: SCI-F063-LIT, SCI-F063-PAT, SCI-F063-HYP, SCI-F063-SIM, SCI-F063-TEST, SCI-F063-XCHK, SCI-F063-GRADE
+
+F064  category B  theme: time
+  Wish: Ty theory that time flows from the future to the past, and finding the truths of scientists theories.
+  Sciences: general relativity (closed timelike curves, wormholes); special relativity (time dilation); quantum foundations (simulations of closed timelike curves); time metrology
+  AI could contribute: The wish can be studied with relativity, clock measurements and spacetime simulations, and any claim beyond known physics stays a labelled hypothesis with a falsifiable prediction.
+  Starting evidence status: speculative
+  Units: SCI-F064-LIT, SCI-F064-PAT, SCI-F064-HYP, SCI-F064-SIM, SCI-F064-TEST, SCI-F064-XCHK, SCI-F064-GRADE
+
+F065  category B  theme: time
+  Wish: Answer whether time can exist without space and space without time, including from the Urantia Book.
+  Sciences: general relativity (closed timelike curves, wormholes); special relativity (time dilation); quantum foundations (simulations of closed timelike curves); time metrology
+  AI could contribute: The wish can be studied with relativity, clock measurements and spacetime simulations, and any claim beyond known physics stays a labelled hypothesis with a falsifiable prediction.
+  Starting evidence status: speculative
+  Units: SCI-F065-LIT, SCI-F065-PAT, SCI-F065-HYP, SCI-F065-SIM, SCI-F065-TEST, SCI-F065-XCHK, SCI-F065-GRADE
+
+F066  category C  theme: spirit
+  Wish: Thought-exchange ability given to descendants of Adam and Eve, as in the Urantia Book.
+  Sciences: religious and textual studies; history and philosophy of science; cognitive science of belief; physics of matter and time (for comparison)
+  AI could contribute: The belief text can be studied as a text and compared with physics, while claims about spirits, jinn or ultimatons are recorded as beliefs, not as measured science.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Beyond software. Closest: information about the belief; no technical method exists.
+  Starting evidence status: speculative
+  Units: SCI-F066-LIT, SCI-F066-PAT, SCI-F066-HYP, SCI-F066-SIM, SCI-F066-TEST, SCI-F066-XCHK, SCI-F066-GRADE
+
+F067  category C  theme: time
+  Wish: Ask whether time exists without space (Urantia Book) and whether severing spacetime helps time travel.
+  Sciences: general relativity (closed timelike curves, wormholes); special relativity (time dilation); quantum foundations (simulations of closed timelike curves); time metrology
+  AI could contribute: The wish can be studied with relativity, clock measurements and spacetime simulations, and any claim beyond known physics stays a labelled hypothesis with a falsifiable prediction.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Beyond software as a goal. Closest: a research note on spacetime in physics, labelled speculation.
+  Starting evidence status: speculative
+  Units: SCI-F067-LIT, SCI-F067-PAT, SCI-F067-HYP, SCI-F067-SIM, SCI-F067-TEST, SCI-F067-XCHK, SCI-F067-GRADE
+
+F068  category C  theme: time
+  Wish: Cut off the spacetime past of the jinn, not only time, to safeguard the future.
+  Sciences: general relativity (closed timelike curves, wormholes); special relativity (time dilation); quantum foundations (simulations of closed timelike curves); time metrology
+  AI could contribute: The wish can be studied with relativity, clock measurements and spacetime simulations, and any claim beyond known physics stays a labelled hypothesis with a falsifiable prediction.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Beyond software. Closest: backups and immutable records.
+  Starting evidence status: speculative
+  Units: SCI-F068-LIT, SCI-F068-PAT, SCI-F068-HYP, SCI-F068-SIM, SCI-F068-TEST, SCI-F068-XCHK, SCI-F068-GRADE
+
+F069  category B  theme: method
+  Wish: Explore unknown, 'uncharted' areas of science and unknown goals.
+  Sciences: scientific method and philosophy of science; metascience; experimental design and statistics
+  AI could contribute: The method can be turned into a clear question, a hypothesis and a test that could show it wrong.
+  Starting evidence status: speculative
+  Units: SCI-F069-LIT, SCI-F069-PAT, SCI-F069-HYP, SCI-F069-SIM, SCI-F069-TEST, SCI-F069-XCHK, SCI-F069-GRADE
+
+F070  category C  theme: time
+  Wish: Experiment whether cutting off the spacetime future of a 7 ft ball enables time travel to the future.
+  Sciences: general relativity (closed timelike curves, wormholes); special relativity (time dilation); quantum foundations (simulations of closed timelike curves); time metrology
+  AI could contribute: The wish can be studied with relativity, clock measurements and spacetime simulations, and any claim beyond known physics stays a labelled hypothesis with a falsifiable prediction.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Beyond software: no known mechanism. Closest: a note on what physics says.
+  Starting evidence status: speculative
+  Units: SCI-F070-LIT, SCI-F070-PAT, SCI-F070-HYP, SCI-F070-SIM, SCI-F070-TEST, SCI-F070-XCHK, SCI-F070-GRADE
+
+F072  category B  theme: spirit
+  Wish: Work out how atoms and 'ultimatons' work, from their centres, per the Urantia Book.
+  Sciences: religious and textual studies; history and philosophy of science; cognitive science of belief; physics of matter and time (for comparison)
+  AI could contribute: The belief text can be studied as a text and compared with physics, while claims about spirits, jinn or ultimatons are recorded as beliefs, not as measured science.
+  Starting evidence status: speculative
+  Units: SCI-F072-LIT, SCI-F072-PAT, SCI-F072-HYP, SCI-F072-SIM, SCI-F072-TEST, SCI-F072-XCHK, SCI-F072-GRADE
+
+F073  category B  theme: method
+  Wish: Pursue uncharted, unknown goals in science outside mainstream science.
+  Sciences: scientific method and philosophy of science; metascience; experimental design and statistics
+  AI could contribute: The method can be turned into a clear question, a hypothesis and a test that could show it wrong.
+  Starting evidence status: speculative
+  Units: SCI-F073-LIT, SCI-F073-PAT, SCI-F073-HYP, SCI-F073-SIM, SCI-F073-TEST, SCI-F073-XCHK, SCI-F073-GRADE
+
+F074  category B  theme: spirit
+  Wish: Study how atoms and ultimatons work from their centres, per the Urantia Book.
+  Sciences: religious and textual studies; history and philosophy of science; cognitive science of belief; physics of matter and time (for comparison)
+  AI could contribute: The belief text can be studied as a text and compared with physics, while claims about spirits, jinn or ultimatons are recorded as beliefs, not as measured science.
+  Starting evidence status: speculative
+  Units: SCI-F074-LIT, SCI-F074-PAT, SCI-F074-HYP, SCI-F074-SIM, SCI-F074-TEST, SCI-F074-XCHK, SCI-F074-GRADE
+
+F076  category C  theme: time
+  Wish: Detect and calculate everything, including substances of space and time, for time travel.
+  Sciences: general relativity (closed timelike curves, wormholes); special relativity (time dilation); quantum foundations (simulations of closed timelike curves); time metrology
+  AI could contribute: The wish can be studied with relativity, clock measurements and spacetime simulations, and any claim beyond known physics stays a labelled hypothesis with a falsifiable prediction.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Beyond software. Closest: a research note on time in physics.
+  Starting evidence status: speculative
+  Units: SCI-F076-LIT, SCI-F076-PAT, SCI-F076-HYP, SCI-F076-SIM, SCI-F076-TEST, SCI-F076-XCHK, SCI-F076-GRADE
+
+F079  category C  theme: computing
+  Wish: Run a type of code that runs everything including the OS on any device safely forever, never changing.
+  Sciences: computer science and computer architecture; algorithms and complexity; optics and display technology; numerical methods
+  AI could contribute: The computing idea can be explained, benchmarked and simulated on tysbox within its real hardware limits.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Beyond software as stated: no single unchanging code can run every OS forever. Closest: portable scripts with checksums.
+  Starting evidence status: speculative
+  Units: SCI-F079-LIT, SCI-F079-PAT, SCI-F079-HYP, SCI-F079-SIM, SCI-F079-TEST, SCI-F079-XCHK, SCI-F079-GRADE
+
+F080  category B  theme: philosophy
+  Wish: Use philosophies such as 'empty the cup' and being unassuming.
+  Sciences: philosophy; philosophy of science; cognitive science
+  AI could contribute: The philosophy can be summarised and turned into habits of open, careful inquiry.
+  Starting evidence status: speculative
+  Units: SCI-F080-LIT, SCI-F080-PAT, SCI-F080-HYP, SCI-F080-SIM, SCI-F080-TEST, SCI-F080-XCHK, SCI-F080-GRADE
+
+F081  category C  theme: ai
+  Wish: Design AIs with intelligence much greater than human geniuses, assured to be enough.
+  Sciences: artificial intelligence and machine learning; neuroscience and cognitive science; AI for science
+  AI could contribute: AI methods can be surveyed and small versions run locally, with results measured against clear benchmarks.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Beyond current technology. Closest: best available models, which are not assured.
+  Starting evidence status: speculative
+  Units: SCI-F081-LIT, SCI-F081-PAT, SCI-F081-HYP, SCI-F081-SIM, SCI-F081-TEST, SCI-F081-XCHK, SCI-F081-GRADE
+
+F082  category B  theme: method
+  Wish: Use and develop sciences with an empty-the-cup, unassuming philosophy, and how AI can apply it.
+  Sciences: scientific method and philosophy of science; metascience; experimental design and statistics
+  AI could contribute: The method can be turned into a clear question, a hypothesis and a test that could show it wrong.
+  Starting evidence status: speculative
+  Units: SCI-F082-LIT, SCI-F082-PAT, SCI-F082-HYP, SCI-F082-SIM, SCI-F082-TEST, SCI-F082-XCHK, SCI-F082-GRADE
+
+F084  category C  theme: time
+  Wish: Observe and experiment with atoms and ultimatons to find the mechanisms of time for time travel.
+  Sciences: general relativity (closed timelike curves, wormholes); special relativity (time dilation); quantum foundations (simulations of closed timelike curves); time metrology
+  AI could contribute: The wish can be studied with relativity, clock measurements and spacetime simulations, and any claim beyond known physics stays a labelled hypothesis with a falsifiable prediction.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Beyond software. Closest: research note on atomic clocks and time measurement.
+  Starting evidence status: speculative
+  Units: SCI-F084-LIT, SCI-F084-PAT, SCI-F084-HYP, SCI-F084-SIM, SCI-F084-TEST, SCI-F084-XCHK, SCI-F084-GRADE
+
+F085  category C  theme: computing
+  Wish: Software, OS and the jinn run as if on an immutable physical running machine that is still and not moving.
+  Sciences: computer science and computer architecture; algorithms and complexity; optics and display technology; numerical methods
+  AI could contribute: The computing idea can be explained, benchmarked and simulated on tysbox within its real hardware limits.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Beyond software as stated. Closest: immutable, checksummed software copies (category A integrity).
+  Starting evidence status: speculative
+  Units: SCI-F085-LIT, SCI-F085-PAT, SCI-F085-HYP, SCI-F085-SIM, SCI-F085-TEST, SCI-F085-XCHK, SCI-F085-GRADE
+
+F086  category C  theme: meta
+  Wish: Scientists and people will help with the wishes through a linked document for scientists.
+  Sciences: systems engineering; project planning; scientific method
+  AI could contribute: The wish can be restated as a clear, checkable goal and linked to the real sciences that bear on it.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Pointer to an outside document that was not opened. Closest: a shareable summary of the research wishes.
+  Starting evidence status: speculative
+  Units: SCI-F086-LIT, SCI-F086-PAT, SCI-F086-HYP, SCI-F086-SIM, SCI-F086-TEST, SCI-F086-XCHK, SCI-F086-GRADE
+
+F087  category C  theme: method
+  Wish: Examine and experiment with all of reality and all events of reality.
+  Sciences: scientific method and philosophy of science; metascience; experimental design and statistics
+  AI could contribute: The method can be turned into a clear question, a hypothesis and a test that could show it wrong.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Beyond software. Closest: simulations of limited scenarios.
+  Starting evidence status: speculative
+  Units: SCI-F087-LIT, SCI-F087-PAT, SCI-F087-HYP, SCI-F087-SIM, SCI-F087-TEST, SCI-F087-XCHK, SCI-F087-GRADE
+
+F088  category C  theme: meta
+  Wish: Break through all barriers, physical, mental and spiritual (metaphorical).
+  Sciences: systems engineering; project planning; scientific method
+  AI could contribute: The wish can be restated as a clear, checkable goal and linked to the real sciences that bear on it.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Read as overcoming obstacles in general, not bypassing security. Beyond software as stated. Closest: problem-solving checklists.
+  Starting evidence status: speculative
+  Units: SCI-F088-LIT, SCI-F088-PAT, SCI-F088-HYP, SCI-F088-SIM, SCI-F088-TEST, SCI-F088-XCHK, SCI-F088-GRADE
+
+F089  category B  theme: method
+  Wish: Figure out how things in science work.
+  Sciences: scientific method and philosophy of science; metascience; experimental design and statistics
+  AI could contribute: The method can be turned into a clear question, a hypothesis and a test that could show it wrong.
+  Starting evidence status: speculative
+  Units: SCI-F089-LIT, SCI-F089-PAT, SCI-F089-HYP, SCI-F089-SIM, SCI-F089-TEST, SCI-F089-XCHK, SCI-F089-GRADE
+
+F090  category C  theme: time
+  Wish: Visualise transformations of things and events, including future potentials and past actuals, to traverse them.
+  Sciences: general relativity (closed timelike curves, wormholes); special relativity (time dilation); quantum foundations (simulations of closed timelike curves); time metrology
+  AI could contribute: The wish can be studied with relativity, clock measurements and spacetime simulations, and any claim beyond known physics stays a labelled hypothesis with a falsifiable prediction.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Beyond software as time travel. Closest: timeline visualisations.
+  Starting evidence status: speculative
+  Units: SCI-F090-LIT, SCI-F090-PAT, SCI-F090-HYP, SCI-F090-SIM, SCI-F090-TEST, SCI-F090-XCHK, SCI-F090-GRADE
+
+F091  category B  theme: method
+  Wish: Find the missing pieces, for example the idea that screens hold fragmented recordings of images and videos.
+  Sciences: scientific method and philosophy of science; metascience; experimental design and statistics
+  AI could contribute: The method can be turned into a clear question, a hypothesis and a test that could show it wrong.
+  Starting evidence status: speculative
+  Units: SCI-F091-LIT, SCI-F091-PAT, SCI-F091-HYP, SCI-F091-SIM, SCI-F091-TEST, SCI-F091-XCHK, SCI-F091-GRADE
+
+F092  category C  theme: bio
+  Wish: See if the time of living things can be absorbed or taken to increase lifespan.
+  Sciences: bioinformatics; biology and genetics
+  AI could contribute: Public sequence and biology data can be searched and summarised with free tools; no lab work.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Beyond science: no known way to take lifespan from living things. Closest: general health information from a doctor; no methods.
+  Starting evidence status: speculative
+  Units: SCI-F092-LIT, SCI-F092-PAT, SCI-F092-HYP, SCI-F092-SIM, SCI-F092-TEST, SCI-F092-XCHK, SCI-F092-GRADE
+
+F093  category B  theme: math
+  Wish: Use equations and mathematics from science worldwide.
+  Sciences: mathematics; celestial mechanics; statistics and probability
+  AI could contribute: The mathematics can be written out, checked symbolically and computed numerically on a slow PC.
+  Starting evidence status: speculative
+  Units: SCI-F093-LIT, SCI-F093-PAT, SCI-F093-HYP, SCI-F093-SIM, SCI-F093-TEST, SCI-F093-XCHK, SCI-F093-GRADE
+
+F094  category C  theme: optics
+  Wish: Make the screens show existence and reality as real as life itself, down to ultimatons.
+  Sciences: optics and photonics; imaging and computer vision; display technology
+  AI could contribute: Images and light can be analysed by AI for patterns humans miss, such as spectral or reflection changes, and checked against calibration data.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Beyond software as stated. Closest: high-quality rendering and HDR display settings.
+  Starting evidence status: speculative
+  Units: SCI-F094-LIT, SCI-F094-PAT, SCI-F094-HYP, SCI-F094-SIM, SCI-F094-TEST, SCI-F094-XCHK, SCI-F094-GRADE
+
+F095  category C  theme: method
+  Wish: Find all parts of everything in existence, even unknown ones, and how they work.
+  Sciences: scientific method and philosophy of science; metascience; experimental design and statistics
+  AI could contribute: The method can be turned into a clear question, a hypothesis and a test that could show it wrong.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Beyond software. Closest: research summaries of open questions.
+  Starting evidence status: speculative
+  Units: SCI-F095-LIT, SCI-F095-PAT, SCI-F095-HYP, SCI-F095-SIM, SCI-F095-TEST, SCI-F095-XCHK, SCI-F095-GRADE
+
+F096  category B  theme: ethics
+  Wish: Use sciences to discern what is right/good and wrong/bad.
+  Sciences: ethics and moral philosophy; law (general information); research ethics
+  AI could contribute: The ethical or legal question can be laid out with sources, as information and not as professional advice.
+  Starting evidence status: speculative
+  Units: SCI-F096-LIT, SCI-F096-PAT, SCI-F096-HYP, SCI-F096-SIM, SCI-F096-TEST, SCI-F096-XCHK, SCI-F096-GRADE
+
+F097  category B  theme: method
+  Wish: Use equations, mathematics and sciences to learn how to cause the wishes.
+  Sciences: scientific method and philosophy of science; metascience; experimental design and statistics
+  AI could contribute: The method can be turned into a clear question, a hypothesis and a test that could show it wrong.
+  Starting evidence status: speculative
+  Units: SCI-F097-LIT, SCI-F097-PAT, SCI-F097-HYP, SCI-F097-SIM, SCI-F097-TEST, SCI-F097-XCHK, SCI-F097-GRADE
+
+F098  category C  theme: meta
+  Wish: Cause the wishes as everything that is missing.
+  Sciences: systems engineering; project planning; scientific method
+  AI could contribute: The wish can be restated as a clear, checkable goal and linked to the real sciences that bear on it.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Meta wish. Closest: a gap list of missing requirements.
+  Starting evidence status: speculative
+  Units: SCI-F098-LIT, SCI-F098-PAT, SCI-F098-HYP, SCI-F098-SIM, SCI-F098-TEST, SCI-F098-XCHK, SCI-F098-GRADE
+
+F099  category B  theme: time
+  Wish: Use sciences to discern truth, right and wrong, for the wishes such as time travel.
+  Sciences: general relativity (closed timelike curves, wormholes); special relativity (time dilation); quantum foundations (simulations of closed timelike curves); time metrology
+  AI could contribute: The wish can be studied with relativity, clock measurements and spacetime simulations, and any claim beyond known physics stays a labelled hypothesis with a falsifiable prediction.
+  Starting evidence status: speculative
+  Units: SCI-F099-LIT, SCI-F099-PAT, SCI-F099-HYP, SCI-F099-SIM, SCI-F099-TEST, SCI-F099-XCHK, SCI-F099-GRADE
+
+F100  category B  theme: ai
+  Wish: Use AIs built like Midjourney or Sora but built for the wishes.
+  Sciences: artificial intelligence and machine learning; neuroscience and cognitive science; AI for science
+  AI could contribute: AI methods can be surveyed and small versions run locally, with results measured against clear benchmarks.
+  Starting evidence status: speculative
+  Units: SCI-F100-LIT, SCI-F100-PAT, SCI-F100-HYP, SCI-F100-SIM, SCI-F100-TEST, SCI-F100-XCHK, SCI-F100-GRADE
+
+F101  category C  theme: computing
+  Wish: Have the AIs use 614 trillion operations per second and more in NPUs.
+  Sciences: computer science and computer architecture; algorithms and complexity; optics and display technology; numerical methods
+  AI could contribute: The computing idea can be explained, benchmarked and simulated on tysbox within its real hardware limits.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Beyond this PC: tysbox has no such NPU. Closest: use the measured hardware within limits; cloud NPUs cost money.
+  Starting evidence status: speculative
+  Units: SCI-F101-LIT, SCI-F101-PAT, SCI-F101-HYP, SCI-F101-SIM, SCI-F101-TEST, SCI-F101-XCHK, SCI-F101-GRADE
+
+F102  category B  theme: bio
+  Wish: DNA sequence finder tools (pasted note mentioning the Spider-Man movie) for sequence search.
+  Sciences: bioinformatics; biology and genetics
+  AI could contribute: Public sequence and biology data can be searched and summarised with free tools; no lab work.
+  Starting evidence status: speculative
+  Units: SCI-F102-LIT, SCI-F102-PAT, SCI-F102-HYP, SCI-F102-SIM, SCI-F102-TEST, SCI-F102-XCHK, SCI-F102-GRADE
+
+F103  category C  theme: meta
+  Wish: Find a way that is scientifically the same but exactly what was wanted, regardless of anything.
+  Sciences: systems engineering; project planning; scientific method
+  AI could contribute: The wish can be restated as a clear, checkable goal and linked to the real sciences that bear on it.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Meta wish. Closest: record acceptance criteria for each wish.
+  Starting evidence status: speculative
+  Units: SCI-F103-LIT, SCI-F103-PAT, SCI-F103-HYP, SCI-F103-SIM, SCI-F103-TEST, SCI-F103-XCHK, SCI-F103-GRADE
+
+F104  category B  theme: method
+  Wish: Use emergence-related sciences from a linked conversation.
+  Sciences: scientific method and philosophy of science; metascience; experimental design and statistics
+  AI could contribute: The method can be turned into a clear question, a hypothesis and a test that could show it wrong.
+  Starting evidence status: speculative
+  Units: SCI-F104-LIT, SCI-F104-PAT, SCI-F104-HYP, SCI-F104-SIM, SCI-F104-TEST, SCI-F104-XCHK, SCI-F104-GRADE
+
+F106  category C  theme: meta
+  Wish: Cause the wishes through anything and sciences developed.
+  Sciences: systems engineering; project planning; scientific method
+  AI could contribute: The wish can be restated as a clear, checkable goal and linked to the real sciences that bear on it.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Meta wish. Closest: catalog of methods.
+  Starting evidence status: speculative
+  Units: SCI-F106-LIT, SCI-F106-PAT, SCI-F106-HYP, SCI-F106-SIM, SCI-F106-TEST, SCI-F106-XCHK, SCI-F106-GRADE
+
+F107  category B  theme: computing
+  Wish: Find out how devices really work at the level of 1s and 0s.
+  Sciences: computer science and computer architecture; algorithms and complexity; optics and display technology; numerical methods
+  AI could contribute: The computing idea can be explained, benchmarked and simulated on tysbox within its real hardware limits.
+  Starting evidence status: speculative
+  Units: SCI-F107-LIT, SCI-F107-PAT, SCI-F107-HYP, SCI-F107-SIM, SCI-F107-TEST, SCI-F107-XCHK, SCI-F107-GRADE
+
+F108  category C  theme: computing
+  Wish: Use at least 1 billion CPU/GPU units, including supercomputers.
+  Sciences: computer science and computer architecture; algorithms and complexity; optics and display technology; numerical methods
+  AI could contribute: The computing idea can be explained, benchmarked and simulated on tysbox within its real hardware limits.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Beyond this setup. Closest: the local scheduler design; large clusters cost money.
+  Starting evidence status: speculative
+  Units: SCI-F108-LIT, SCI-F108-PAT, SCI-F108-HYP, SCI-F108-SIM, SCI-F108-TEST, SCI-F108-XCHK, SCI-F108-GRADE
+
+F109  category C  theme: time
+  Wish: Find the actual truths of all things, including the actual speed of time.
+  Sciences: general relativity (closed timelike curves, wormholes); special relativity (time dilation); quantum foundations (simulations of closed timelike curves); time metrology
+  AI could contribute: The wish can be studied with relativity, clock measurements and spacetime simulations, and any claim beyond known physics stays a labelled hypothesis with a falsifiable prediction.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Beyond software. Closest: research notes.
+  Starting evidence status: speculative
+  Units: SCI-F109-LIT, SCI-F109-PAT, SCI-F109-HYP, SCI-F109-SIM, SCI-F109-TEST, SCI-F109-XCHK, SCI-F109-GRADE
+
+F110  category B  theme: computing
+  Wish: Find out how the machine parts of devices really work at the 1s and 0s level.
+  Sciences: computer science and computer architecture; algorithms and complexity; optics and display technology; numerical methods
+  AI could contribute: The computing idea can be explained, benchmarked and simulated on tysbox within its real hardware limits.
+  Starting evidence status: speculative
+  Units: SCI-F110-LIT, SCI-F110-PAT, SCI-F110-HYP, SCI-F110-SIM, SCI-F110-TEST, SCI-F110-XCHK, SCI-F110-GRADE
+
+F111  category C  theme: meta
+  Wish: Infinitely redesign everything used in the wishes.
+  Sciences: systems engineering; project planning; scientific method
+  AI could contribute: The wish can be restated as a clear, checkable goal and linked to the real sciences that bear on it.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Meta wish. Closest: iterative improvement proposals through self-review.
+  Starting evidence status: speculative
+  Units: SCI-F111-LIT, SCI-F111-PAT, SCI-F111-HYP, SCI-F111-SIM, SCI-F111-TEST, SCI-F111-XCHK, SCI-F111-GRADE
+
+F112  category C  theme: chemistry
+  Wish: Combine elements indefinitely with the correct frequencies to create things.
+  Sciences: chemistry; materials science; spectroscopy
+  AI could contribute: AI materials discovery (for example DeepMind GNoME) can suggest candidate materials, which still need lab confirmation; information only.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Beyond software. Closest: chemistry information only.
+  Starting evidence status: speculative
+  Units: SCI-F112-LIT, SCI-F112-PAT, SCI-F112-HYP, SCI-F112-SIM, SCI-F112-TEST, SCI-F112-XCHK, SCI-F112-GRADE
+
+F113  category B  theme: computing
+  Wish: Use each kind of calculation and analysis to solve problems and apply solutions.
+  Sciences: computer science and computer architecture; algorithms and complexity; optics and display technology; numerical methods
+  AI could contribute: The computing idea can be explained, benchmarked and simulated on tysbox within its real hardware limits.
+  Starting evidence status: speculative
+  Units: SCI-F113-LIT, SCI-F113-PAT, SCI-F113-HYP, SCI-F113-SIM, SCI-F113-TEST, SCI-F113-XCHK, SCI-F113-GRADE
+
+F115  category B  theme: spirit
+  Wish: Prove or test Ty's theories about gravity, Paradise and ultimatons.
+  Sciences: religious and textual studies; history and philosophy of science; cognitive science of belief; physics of matter and time (for comparison)
+  AI could contribute: The belief text can be studied as a text and compared with physics, while claims about spirits, jinn or ultimatons are recorded as beliefs, not as measured science.
+  Starting evidence status: speculative
+  Units: SCI-F115-LIT, SCI-F115-PAT, SCI-F115-HYP, SCI-F115-SIM, SCI-F115-TEST, SCI-F115-XCHK, SCI-F115-GRADE
+
+F116  category C  theme: meta
+  Wish: The wishes are caused as the wishes state.
+  Sciences: systems engineering; project planning; scientific method
+  AI could contribute: The wish can be restated as a clear, checkable goal and linked to the real sciences that bear on it.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Meta wish. Closest: catalog mapping.
+  Starting evidence status: speculative
+  Units: SCI-F116-LIT, SCI-F116-PAT, SCI-F116-HYP, SCI-F116-SIM, SCI-F116-TEST, SCI-F116-XCHK, SCI-F116-GRADE
+
+F117  category B  theme: quantum
+  Wish: Study quantum entanglement (Facebook post about the Glasgow photon photograph).
+  Sciences: quantum physics; quantum information and computing; photonics
+  AI could contribute: Quantum effects can be simulated on a normal PC with small state-vector simulators and compared with published experiments.
+  Starting evidence status: speculative
+  Units: SCI-F117-LIT, SCI-F117-PAT, SCI-F117-HYP, SCI-F117-SIM, SCI-F117-TEST, SCI-F117-XCHK, SCI-F117-GRADE
+
+F118  category C  theme: time
+  Wish: Spiral orbits of past, present and future down to the ultimaton, and mechanisms that pull things through time.
+  Sciences: general relativity (closed timelike curves, wormholes); special relativity (time dilation); quantum foundations (simulations of closed timelike curves); time metrology
+  AI could contribute: The wish can be studied with relativity, clock measurements and spacetime simulations, and any claim beyond known physics stays a labelled hypothesis with a falsifiable prediction.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Beyond software. Closest: research note labelled speculation.
+  Starting evidence status: speculative
+  Units: SCI-F118-LIT, SCI-F118-PAT, SCI-F118-HYP, SCI-F118-SIM, SCI-F118-TEST, SCI-F118-XCHK, SCI-F118-GRADE
+
+F119  category B  theme: time
+  Wish: Ty theory that time is moving and could be detected by looking for what appears still.
+  Sciences: general relativity (closed timelike curves, wormholes); special relativity (time dilation); quantum foundations (simulations of closed timelike curves); time metrology
+  AI could contribute: The wish can be studied with relativity, clock measurements and spacetime simulations, and any claim beyond known physics stays a labelled hypothesis with a falsifiable prediction.
+  Starting evidence status: speculative
+  Units: SCI-F119-LIT, SCI-F119-PAT, SCI-F119-HYP, SCI-F119-SIM, SCI-F119-TEST, SCI-F119-XCHK, SCI-F119-GRADE
+
+F120  category B  theme: computing
+  Wish: Use the most advanced processing and calculation sciences for computers, entirely digital.
+  Sciences: computer science and computer architecture; algorithms and complexity; optics and display technology; numerical methods
+  AI could contribute: The computing idea can be explained, benchmarked and simulated on tysbox within its real hardware limits.
+  Starting evidence status: speculative
+  Units: SCI-F120-LIT, SCI-F120-PAT, SCI-F120-HYP, SCI-F120-SIM, SCI-F120-TEST, SCI-F120-XCHK, SCI-F120-GRADE
+
+F121  category B  theme: time
+  Wish: Study a Facebook post Ty theorises could help study time travel.
+  Sciences: general relativity (closed timelike curves, wormholes); special relativity (time dilation); quantum foundations (simulations of closed timelike curves); time metrology
+  AI could contribute: The wish can be studied with relativity, clock measurements and spacetime simulations, and any claim beyond known physics stays a labelled hypothesis with a falsifiable prediction.
+  Starting evidence status: speculative
+  Units: SCI-F121-LIT, SCI-F121-PAT, SCI-F121-HYP, SCI-F121-SIM, SCI-F121-TEST, SCI-F121-XCHK, SCI-F121-GRADE
+
+F122  category C  theme: computing
+  Wish: Use overprocessing and overclocking CPUs and GPUs to no limit, said to be safe.
+  Sciences: computer science and computer architecture; algorithms and complexity; optics and display technology; numerical methods
+  AI could contribute: The computing idea can be explained, benchmarked and simulated on tysbox within its real hardware limits.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Unlimited overclocking is not safe and can damage hardware. Closest real thing: safe performance within manufacturer limits, checked read-only.
+  Starting evidence status: speculative
+  Units: SCI-F122-LIT, SCI-F122-PAT, SCI-F122-HYP, SCI-F122-SIM, SCI-F122-TEST, SCI-F122-XCHK, SCI-F122-GRADE
+
+F123  category B  theme: math
+  Wish: Use axioms for the number 666 and related shapes.
+  Sciences: mathematics; celestial mechanics; statistics and probability
+  AI could contribute: The mathematics can be written out, checked symbolically and computed numerically on a slow PC.
+  Starting evidence status: speculative
+  Units: SCI-F123-LIT, SCI-F123-PAT, SCI-F123-HYP, SCI-F123-SIM, SCI-F123-TEST, SCI-F123-XCHK, SCI-F123-GRADE
+
+F124  category B  theme: ai
+  Wish: Create a method that corrects mismatches between what an AI means and what Ty means (memory, images, DNA).
+  Sciences: artificial intelligence and machine learning; neuroscience and cognitive science; AI for science
+  AI could contribute: AI methods can be surveyed and small versions run locally, with results measured against clear benchmarks.
+  Starting evidence status: speculative
+  Units: SCI-F124-LIT, SCI-F124-PAT, SCI-F124-HYP, SCI-F124-SIM, SCI-F124-TEST, SCI-F124-XCHK, SCI-F124-GRADE
+
+F125  category B  theme: time
+  Wish: Ty theory about travelling to the past by going beyond 450,000 miles and matching speeds and spiral pulls.
+  Sciences: general relativity (closed timelike curves, wormholes); special relativity (time dilation); quantum foundations (simulations of closed timelike curves); time metrology
+  AI could contribute: The wish can be studied with relativity, clock measurements and spacetime simulations, and any claim beyond known physics stays a labelled hypothesis with a falsifiable prediction.
+  Starting evidence status: speculative
+  Units: SCI-F125-LIT, SCI-F125-PAT, SCI-F125-HYP, SCI-F125-SIM, SCI-F125-TEST, SCI-F125-XCHK, SCI-F125-GRADE
+
+F127  category B  theme: time
+  Wish: Study the motion of time, gravity and ultimatons (pasted Urantia-style text).
+  Sciences: general relativity (closed timelike curves, wormholes); special relativity (time dilation); quantum foundations (simulations of closed timelike curves); time metrology
+  AI could contribute: The wish can be studied with relativity, clock measurements and spacetime simulations, and any claim beyond known physics stays a labelled hypothesis with a falsifiable prediction.
+  Starting evidence status: speculative
+  Units: SCI-F127-LIT, SCI-F127-PAT, SCI-F127-HYP, SCI-F127-SIM, SCI-F127-TEST, SCI-F127-XCHK, SCI-F127-GRADE
+
+F129  category B  theme: math
+  Wish: Use the best designs from a linked conversation for astronomical calculations.
+  Sciences: mathematics; celestial mechanics; statistics and probability
+  AI could contribute: The mathematics can be written out, checked symbolically and computed numerically on a slow PC.
+  Starting evidence status: speculative
+  Units: SCI-F129-LIT, SCI-F129-PAT, SCI-F129-HYP, SCI-F129-SIM, SCI-F129-TEST, SCI-F129-XCHK, SCI-F129-GRADE
+
+F130  category C  theme: math
+  Wish: Use mathematics that advances things to no limits.
+  Sciences: mathematics; celestial mechanics; statistics and probability
+  AI could contribute: The mathematics can be written out, checked symbolically and computed numerically on a slow PC.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Unlimited advancement is not possible. Closest: iterative improvement.
+  Starting evidence status: speculative
+  Units: SCI-F130-LIT, SCI-F130-PAT, SCI-F130-HYP, SCI-F130-SIM, SCI-F130-TEST, SCI-F130-XCHK, SCI-F130-GRADE
+
+F131  category C  theme: computing
+  Wish: Use AI designs on an NPU with 1,000,000 TOPS for each AI.
+  Sciences: computer science and computer architecture; algorithms and complexity; optics and display technology; numerical methods
+  AI could contribute: The computing idea can be explained, benchmarked and simulated on tysbox within its real hardware limits.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Beyond this hardware. Closest: measured local performance; such NPUs cost money.
+  Starting evidence status: speculative
+  Units: SCI-F131-LIT, SCI-F131-PAT, SCI-F131-HYP, SCI-F131-SIM, SCI-F131-TEST, SCI-F131-XCHK, SCI-F131-GRADE
+
+F132  category C  theme: meta
+  Wish: Have the AIs and wishes go from digital to reality.
+  Sciences: systems engineering; project planning; scientific method
+  AI could contribute: The wish can be restated as a clear, checkable goal and linked to the real sciences that bear on it.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Beyond software. Closest: outputs that help Ty act in the real world.
+  Starting evidence status: speculative
+  Units: SCI-F132-LIT, SCI-F132-PAT, SCI-F132-HYP, SCI-F132-SIM, SCI-F132-TEST, SCI-F132-XCHK, SCI-F132-GRADE
+
+F134  category C  theme: computing
+  Wish: Make computations infinitely astronomical and advanced, beyond humans.
+  Sciences: computer science and computer architecture; algorithms and complexity; optics and display technology; numerical methods
+  AI could contribute: The computing idea can be explained, benchmarked and simulated on tysbox within its real hardware limits.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Beyond software. Closest: efficient algorithms within limits.
+  Starting evidence status: speculative
+  Units: SCI-F134-LIT, SCI-F134-PAT, SCI-F134-HYP, SCI-F134-SIM, SCI-F134-TEST, SCI-F134-XCHK, SCI-F134-GRADE
+
+F141  category B  theme: ethics
+  Wish: Consider morals, effects on self and others, and proven facts when designing.
+  Sciences: ethics and moral philosophy; law (general information); research ethics
+  AI could contribute: The ethical or legal question can be laid out with sources, as information and not as professional advice.
+  Starting evidence status: speculative
+  Units: SCI-F141-LIT, SCI-F141-PAT, SCI-F141-HYP, SCI-F141-SIM, SCI-F141-TEST, SCI-F141-XCHK, SCI-F141-GRADE
+
+F142  category B  theme: method
+  Wish: Use sciences that develop sciences, with standards.
+  Sciences: scientific method and philosophy of science; metascience; experimental design and statistics
+  AI could contribute: The method can be turned into a clear question, a hypothesis and a test that could show it wrong.
+  Starting evidence status: speculative
+  Units: SCI-F142-LIT, SCI-F142-PAT, SCI-F142-HYP, SCI-F142-SIM, SCI-F142-TEST, SCI-F142-XCHK, SCI-F142-GRADE
+
+F143  category B  theme: computing
+  Wish: Use decoding methods in the calculations to decode the solutions.
+  Sciences: computer science and computer architecture; algorithms and complexity; optics and display technology; numerical methods
+  AI could contribute: The computing idea can be explained, benchmarked and simulated on tysbox within its real hardware limits.
+  Starting evidence status: speculative
+  Units: SCI-F143-LIT, SCI-F143-PAT, SCI-F143-HYP, SCI-F143-SIM, SCI-F143-TEST, SCI-F143-XCHK, SCI-F143-GRADE
+
+F144  category B  theme: computing
+  Wish: Treat decoding as additional calculations for the wishes.
+  Sciences: computer science and computer architecture; algorithms and complexity; optics and display technology; numerical methods
+  AI could contribute: The computing idea can be explained, benchmarked and simulated on tysbox within its real hardware limits.
+  Starting evidence status: speculative
+  Units: SCI-F144-LIT, SCI-F144-PAT, SCI-F144-HYP, SCI-F144-SIM, SCI-F144-TEST, SCI-F144-XCHK, SCI-F144-GRADE
+
+F151  category B  theme: computing
+  Wish: Use Ty 2023 designs (jinn tech, hyper velocity computer work).
+  Sciences: computer science and computer architecture; algorithms and complexity; optics and display technology; numerical methods
+  AI could contribute: The computing idea can be explained, benchmarked and simulated on tysbox within its real hardware limits.
+  Starting evidence status: speculative
+  Units: SCI-F151-LIT, SCI-F151-PAT, SCI-F151-HYP, SCI-F151-SIM, SCI-F151-TEST, SCI-F151-XCHK, SCI-F151-GRADE
+
+F157  category B  theme: computing
+  Wish: Find ways to speed up calculations, computations and code deciphering.
+  Sciences: computer science and computer architecture; algorithms and complexity; optics and display technology; numerical methods
+  AI could contribute: The computing idea can be explained, benchmarked and simulated on tysbox within its real hardware limits.
+  Starting evidence status: speculative
+  Units: SCI-F157-LIT, SCI-F157-PAT, SCI-F157-HYP, SCI-F157-SIM, SCI-F157-TEST, SCI-F157-XCHK, SCI-F157-GRADE
+
+F158  category B  theme: method
+  Wish: Look at the best positions/roles (teacher, military, etc.) as models for choosing technology.
+  Sciences: scientific method and philosophy of science; metascience; experimental design and statistics
+  AI could contribute: The method can be turned into a clear question, a hypothesis and a test that could show it wrong.
+  Starting evidence status: speculative
+  Units: SCI-F158-LIT, SCI-F158-PAT, SCI-F158-HYP, SCI-F158-SIM, SCI-F158-TEST, SCI-F158-XCHK, SCI-F158-GRADE
+
+F164  category C  theme: computing
+  Wish: Make the sciences of the calculations and deciphering cause what is wanted.
+  Sciences: computer science and computer architecture; algorithms and complexity; optics and display technology; numerical methods
+  AI could contribute: The computing idea can be explained, benchmarked and simulated on tysbox within its real hardware limits.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Meta wish. Closest: documented methods per unit.
+  Starting evidence status: speculative
+  Units: SCI-F164-LIT, SCI-F164-PAT, SCI-F164-HYP, SCI-F164-SIM, SCI-F164-TEST, SCI-F164-XCHK, SCI-F164-GRADE
+
+F165  category B  theme: computing
+  Wish: Work out how the sciences of the calculations and deciphering are made.
+  Sciences: computer science and computer architecture; algorithms and complexity; optics and display technology; numerical methods
+  AI could contribute: The computing idea can be explained, benchmarked and simulated on tysbox within its real hardware limits.
+  Starting evidence status: speculative
+  Units: SCI-F165-LIT, SCI-F165-PAT, SCI-F165-HYP, SCI-F165-SIM, SCI-F165-TEST, SCI-F165-XCHK, SCI-F165-GRADE
+
+F166  category C  theme: computing
+  Wish: Make the most efficient calculations of all.
+  Sciences: computer science and computer architecture; algorithms and complexity; optics and display technology; numerical methods
+  AI could contribute: The computing idea can be explained, benchmarked and simulated on tysbox within its real hardware limits.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Optimality for all problems is not possible. Closest: benchmark and improve specific calculations.
+  Starting evidence status: speculative
+  Units: SCI-F166-LIT, SCI-F166-PAT, SCI-F166-HYP, SCI-F166-SIM, SCI-F166-TEST, SCI-F166-XCHK, SCI-F166-GRADE
+
+F173  category B  theme: time
+  Wish: Study motion relative to light speed (article about faster and slower motion).
+  Sciences: general relativity (closed timelike curves, wormholes); special relativity (time dilation); quantum foundations (simulations of closed timelike curves); time metrology
+  AI could contribute: The wish can be studied with relativity, clock measurements and spacetime simulations, and any claim beyond known physics stays a labelled hypothesis with a falsifiable prediction.
+  Starting evidence status: speculative
+  Units: SCI-F173-LIT, SCI-F173-PAT, SCI-F173-HYP, SCI-F173-SIM, SCI-F173-TEST, SCI-F173-XCHK, SCI-F173-GRADE
+
+F176  category C  theme: time
+  Wish: After time travel, cut off the past safely.
+  Sciences: general relativity (closed timelike curves, wormholes); special relativity (time dilation); quantum foundations (simulations of closed timelike curves); time metrology
+  AI could contribute: The wish can be studied with relativity, clock measurements and spacetime simulations, and any claim beyond known physics stays a labelled hypothesis with a falsifiable prediction.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Beyond software. Closest: backups.
+  Starting evidence status: speculative
+  Units: SCI-F176-LIT, SCI-F176-PAT, SCI-F176-HYP, SCI-F176-SIM, SCI-F176-TEST, SCI-F176-XCHK, SCI-F176-GRADE
+
+F177  category C  theme: meta
+  Wish: Find out how the AIs and calculations can cause the wishes.
+  Sciences: systems engineering; project planning; scientific method
+  AI could contribute: The wish can be restated as a clear, checkable goal and linked to the real sciences that bear on it.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Meta wish. Closest: method notes per unit.
+  Starting evidence status: speculative
+  Units: SCI-F177-LIT, SCI-F177-PAT, SCI-F177-HYP, SCI-F177-SIM, SCI-F177-TEST, SCI-F177-XCHK, SCI-F177-GRADE
+
+F180  category B  theme: math
+  Wish: Study a mathematics paper (Omelchenko on torus diagrams).
+  Sciences: mathematics; celestial mechanics; statistics and probability
+  AI could contribute: The mathematics can be written out, checked symbolically and computed numerically on a slow PC.
+  Starting evidence status: speculative
+  Units: SCI-F180-LIT, SCI-F180-PAT, SCI-F180-HYP, SCI-F180-SIM, SCI-F180-TEST, SCI-F180-XCHK, SCI-F180-GRADE
+
+F182  category C  theme: meta
+  Wish: Use a linked conversation to help cause the wishes.
+  Sciences: systems engineering; project planning; scientific method
+  AI could contribute: The wish can be restated as a clear, checkable goal and linked to the real sciences that bear on it.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Pointer wish; link not opened. Closest: saved goal.
+  Starting evidence status: speculative
+  Units: SCI-F182-LIT, SCI-F182-PAT, SCI-F182-HYP, SCI-F182-SIM, SCI-F182-TEST, SCI-F182-XCHK, SCI-F182-GRADE
+
+F183  category C  theme: meta
+  Wish: Use a linked conversation to help cause the wishes.
+  Sciences: systems engineering; project planning; scientific method
+  AI could contribute: The wish can be restated as a clear, checkable goal and linked to the real sciences that bear on it.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Pointer wish; link not opened. Closest: saved goal.
+  Starting evidence status: speculative
+  Units: SCI-F183-LIT, SCI-F183-PAT, SCI-F183-HYP, SCI-F183-SIM, SCI-F183-TEST, SCI-F183-XCHK, SCI-F183-GRADE
+
+F187  category C  theme: computing
+  Wish: Make the electricity-made machines not bound by any physical machine.
+  Sciences: computer science and computer architecture; algorithms and complexity; optics and display technology; numerical methods
+  AI could contribute: The computing idea can be explained, benchmarked and simulated on tysbox within its real hardware limits.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Beyond software. Closest: software simulation.
+  Starting evidence status: speculative
+  Units: SCI-F187-LIT, SCI-F187-PAT, SCI-F187-HYP, SCI-F187-SIM, SCI-F187-TEST, SCI-F187-XCHK, SCI-F187-GRADE
+
+F188  category C  theme: meta
+  Wish: Cause the wishes by and through the wishes.
+  Sciences: systems engineering; project planning; scientific method
+  AI could contribute: The wish can be restated as a clear, checkable goal and linked to the real sciences that bear on it.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Meta wish. Closest: catalog mapping.
+  Starting evidence status: speculative
+  Units: SCI-F188-LIT, SCI-F188-PAT, SCI-F188-HYP, SCI-F188-SIM, SCI-F188-TEST, SCI-F188-XCHK, SCI-F188-GRADE
+
+F189  category C  theme: computing
+  Wish: Use calculations that can literally solve every problem.
+  Sciences: computer science and computer architecture; algorithms and complexity; optics and display technology; numerical methods
+  AI could contribute: The computing idea can be explained, benchmarked and simulated on tysbox within its real hardware limits.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: No method solves every problem. Closest: solvers for specific problem types.
+  Starting evidence status: speculative
+  Units: SCI-F189-LIT, SCI-F189-PAT, SCI-F189-HYP, SCI-F189-SIM, SCI-F189-TEST, SCI-F189-XCHK, SCI-F189-GRADE
+
+F190  category B  theme: computing
+  Wish: See whether electric states and charges in devices can be manipulated.
+  Sciences: computer science and computer architecture; algorithms and complexity; optics and display technology; numerical methods
+  AI could contribute: The computing idea can be explained, benchmarked and simulated on tysbox within its real hardware limits.
+  Starting evidence status: speculative
+  Units: SCI-F190-LIT, SCI-F190-PAT, SCI-F190-HYP, SCI-F190-SIM, SCI-F190-TEST, SCI-F190-XCHK, SCI-F190-GRADE
+
+F191  category B  theme: computing
+  Wish: Calculate and compute code for instruction sets, CPUs, GPUs and devices.
+  Sciences: computer science and computer architecture; algorithms and complexity; optics and display technology; numerical methods
+  AI could contribute: The computing idea can be explained, benchmarked and simulated on tysbox within its real hardware limits.
+  Starting evidence status: speculative
+  Units: SCI-F191-LIT, SCI-F191-PAT, SCI-F191-HYP, SCI-F191-SIM, SCI-F191-TEST, SCI-F191-XCHK, SCI-F191-GRADE
+
+F192  category B  theme: relativity
+  Wish: Rephrase and explain Einstein's relativity teachings hypothetically.
+  Sciences: special and general relativity; mathematical physics; history of physics
+  AI could contribute: The relativity ideas can be explained, simulated and compared with measured effects such as time dilation and gravitational lensing.
+  Starting evidence status: speculative
+  Units: SCI-F192-LIT, SCI-F192-PAT, SCI-F192-HYP, SCI-F192-SIM, SCI-F192-TEST, SCI-F192-XCHK, SCI-F192-GRADE
+
+F193  category C  theme: meta
+  Wish: Cause the wishes by and through the wishes.
+  Sciences: systems engineering; project planning; scientific method
+  AI could contribute: The wish can be restated as a clear, checkable goal and linked to the real sciences that bear on it.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Meta wish. Closest: catalog mapping.
+  Starting evidence status: speculative
+  Units: SCI-F193-LIT, SCI-F193-PAT, SCI-F193-HYP, SCI-F193-SIM, SCI-F193-TEST, SCI-F193-XCHK, SCI-F193-GRADE
+
+F194  category B  theme: method
+  Wish: Develop simulations based on the AIs theories.
+  Sciences: scientific method and philosophy of science; metascience; experimental design and statistics
+  AI could contribute: The method can be turned into a clear question, a hypothesis and a test that could show it wrong.
+  Starting evidence status: speculative
+  Units: SCI-F194-LIT, SCI-F194-PAT, SCI-F194-HYP, SCI-F194-SIM, SCI-F194-TEST, SCI-F194-XCHK, SCI-F194-GRADE
+
+F196  category C  theme: spirit
+  Wish: Find a way to communicate with the Thought Adjuster in the human mind (Urantia Book).
+  Sciences: religious and textual studies; history and philosophy of science; cognitive science of belief; physics of matter and time (for comparison)
+  AI could contribute: The belief text can be studied as a text and compared with physics, while claims about spirits, jinn or ultimatons are recorded as beliefs, not as measured science.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Beyond software. Closest: information about the belief.
+  Starting evidence status: speculative
+  Units: SCI-F196-LIT, SCI-F196-PAT, SCI-F196-HYP, SCI-F196-SIM, SCI-F196-TEST, SCI-F196-XCHK, SCI-F196-GRADE
+
+F198  category B  theme: method
+  Wish: Use the sciences and mathematics of the world that best help the wishes.
+  Sciences: scientific method and philosophy of science; metascience; experimental design and statistics
+  AI could contribute: The method can be turned into a clear question, a hypothesis and a test that could show it wrong.
+  Starting evidence status: speculative
+  Units: SCI-F198-LIT, SCI-F198-PAT, SCI-F198-HYP, SCI-F198-SIM, SCI-F198-TEST, SCI-F198-XCHK, SCI-F198-GRADE
+
+F201  category C  theme: time
+  Wish: Stop anyone or anything trying to stop the cutting off of the past.
+  Sciences: general relativity (closed timelike curves, wormholes); special relativity (time dilation); quantum foundations (simulations of closed timelike curves); time metrology
+  AI could contribute: The wish can be studied with relativity, clock measurements and spacetime simulations, and any claim beyond known physics stays a labelled hypothesis with a falsifiable prediction.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Depends on impossible time change. Closest: protect backups from deletion.
+  Starting evidence status: speculative
+  Units: SCI-F201-LIT, SCI-F201-PAT, SCI-F201-HYP, SCI-F201-SIM, SCI-F201-TEST, SCI-F201-XCHK, SCI-F201-GRADE
+
+F207  category C  theme: meta
+  Wish: Define what and how each brain-like AI causes.
+  Sciences: systems engineering; project planning; scientific method
+  AI could contribute: The wish can be restated as a clear, checkable goal and linked to the real sciences that bear on it.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Meta wish. Closest: role descriptions in the kit.
+  Starting evidence status: speculative
+  Units: SCI-F207-LIT, SCI-F207-PAT, SCI-F207-HYP, SCI-F207-SIM, SCI-F207-TEST, SCI-F207-XCHK, SCI-F207-GRADE
+
+F208  category B  theme: optics
+  Wish: Study how a computer could mimic light (HDR, ray tracing).
+  Sciences: optics and photonics; imaging and computer vision; display technology
+  AI could contribute: Images and light can be analysed by AI for patterns humans miss, such as spectral or reflection changes, and checked against calibration data.
+  Starting evidence status: speculative
+  Units: SCI-F208-LIT, SCI-F208-PAT, SCI-F208-HYP, SCI-F208-SIM, SCI-F208-TEST, SCI-F208-XCHK, SCI-F208-GRADE
+
+F209  category B  theme: ai
+  Wish: Use learning algorithms that adapt and self-correct.
+  Sciences: artificial intelligence and machine learning; neuroscience and cognitive science; AI for science
+  AI could contribute: AI methods can be surveyed and small versions run locally, with results measured against clear benchmarks.
+  Starting evidence status: speculative
+  Units: SCI-F209-LIT, SCI-F209-PAT, SCI-F209-HYP, SCI-F209-SIM, SCI-F209-TEST, SCI-F209-XCHK, SCI-F209-GRADE
+
+F210  category B  theme: method
+  Wish: Use targeting and locating sciences and methods.
+  Sciences: scientific method and philosophy of science; metascience; experimental design and statistics
+  AI could contribute: The method can be turned into a clear question, a hypothesis and a test that could show it wrong.
+  Starting evidence status: speculative
+  Units: SCI-F210-LIT, SCI-F210-PAT, SCI-F210-HYP, SCI-F210-SIM, SCI-F210-TEST, SCI-F210-XCHK, SCI-F210-GRADE
+
+F211  category B  theme: method
+  Wish: Custom tailor-make the sciences in the wishes.
+  Sciences: scientific method and philosophy of science; metascience; experimental design and statistics
+  AI could contribute: The method can be turned into a clear question, a hypothesis and a test that could show it wrong.
+  Starting evidence status: speculative
+  Units: SCI-F211-LIT, SCI-F211-PAT, SCI-F211-HYP, SCI-F211-SIM, SCI-F211-TEST, SCI-F211-XCHK, SCI-F211-GRADE
+
+F212  category B  theme: method
+  Wish: Use sciences about completing things in their entirety.
+  Sciences: scientific method and philosophy of science; metascience; experimental design and statistics
+  AI could contribute: The method can be turned into a clear question, a hypothesis and a test that could show it wrong.
+  Starting evidence status: speculative
+  Units: SCI-F212-LIT, SCI-F212-PAT, SCI-F212-HYP, SCI-F212-SIM, SCI-F212-TEST, SCI-F212-XCHK, SCI-F212-GRADE
+
+F214  category B  theme: spirit
+  Wish: Study time and space as described for Paradise, ultimatons and the local universe.
+  Sciences: religious and textual studies; history and philosophy of science; cognitive science of belief; physics of matter and time (for comparison)
+  AI could contribute: The belief text can be studied as a text and compared with physics, while claims about spirits, jinn or ultimatons are recorded as beliefs, not as measured science.
+  Starting evidence status: speculative
+  Units: SCI-F214-LIT, SCI-F214-PAT, SCI-F214-HYP, SCI-F214-SIM, SCI-F214-TEST, SCI-F214-XCHK, SCI-F214-GRADE
+
+F215  category B  theme: ai
+  Wish: Model the learning parts of AI on biological human learning.
+  Sciences: artificial intelligence and machine learning; neuroscience and cognitive science; AI for science
+  AI could contribute: AI methods can be surveyed and small versions run locally, with results measured against clear benchmarks.
+  Starting evidence status: speculative
+  Units: SCI-F215-LIT, SCI-F215-PAT, SCI-F215-HYP, SCI-F215-SIM, SCI-F215-TEST, SCI-F215-XCHK, SCI-F215-GRADE
+
+F216  category B  theme: math
+  Wish: Use calculus to calculate motions such as the Moon and solar system.
+  Sciences: mathematics; celestial mechanics; statistics and probability
+  AI could contribute: The mathematics can be written out, checked symbolically and computed numerically on a slow PC.
+  Starting evidence status: speculative
+  Units: SCI-F216-LIT, SCI-F216-PAT, SCI-F216-HYP, SCI-F216-SIM, SCI-F216-TEST, SCI-F216-XCHK, SCI-F216-GRADE
+
+F217  category C  theme: spirit
+  Wish: Study ultimatons and Paradise non-time and non-space (Urantia Book).
+  Sciences: religious and textual studies; history and philosophy of science; cognitive science of belief; physics of matter and time (for comparison)
+  AI could contribute: The belief text can be studied as a text and compared with physics, while claims about spirits, jinn or ultimatons are recorded as beliefs, not as measured science.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Belief concept beyond software. Closest: information about the belief.
+  Starting evidence status: speculative
+  Units: SCI-F217-LIT, SCI-F217-PAT, SCI-F217-HYP, SCI-F217-SIM, SCI-F217-TEST, SCI-F217-XCHK, SCI-F217-GRADE
+
+F218  category B  theme: math
+  Wish: Use mathematical stacks that mimic evolution, with the Urantia Book.
+  Sciences: mathematics; celestial mechanics; statistics and probability
+  AI could contribute: The mathematics can be written out, checked symbolically and computed numerically on a slow PC.
+  Starting evidence status: speculative
+  Units: SCI-F218-LIT, SCI-F218-PAT, SCI-F218-HYP, SCI-F218-SIM, SCI-F218-TEST, SCI-F218-XCHK, SCI-F218-GRADE
+
+F219  category B  theme: method
+  Wish: Use sciences and science/mathematics stacks, including detective-style methods.
+  Sciences: scientific method and philosophy of science; metascience; experimental design and statistics
+  AI could contribute: The method can be turned into a clear question, a hypothesis and a test that could show it wrong.
+  Starting evidence status: speculative
+  Units: SCI-F219-LIT, SCI-F219-PAT, SCI-F219-HYP, SCI-F219-SIM, SCI-F219-TEST, SCI-F219-XCHK, SCI-F219-GRADE
+
+F220  category B  theme: method
+  Wish: Use sciences and science stacks.
+  Sciences: scientific method and philosophy of science; metascience; experimental design and statistics
+  AI could contribute: The method can be turned into a clear question, a hypothesis and a test that could show it wrong.
+  Starting evidence status: speculative
+  Units: SCI-F220-LIT, SCI-F220-PAT, SCI-F220-HYP, SCI-F220-SIM, SCI-F220-TEST, SCI-F220-XCHK, SCI-F220-GRADE
+
+F221  category B  theme: time
+  Wish: Unravel the mysteries of past and future to figure out time travel.
+  Sciences: general relativity (closed timelike curves, wormholes); special relativity (time dilation); quantum foundations (simulations of closed timelike curves); time metrology
+  AI could contribute: The wish can be studied with relativity, clock measurements and spacetime simulations, and any claim beyond known physics stays a labelled hypothesis with a falsifiable prediction.
+  Starting evidence status: speculative
+  Units: SCI-F221-LIT, SCI-F221-PAT, SCI-F221-HYP, SCI-F221-SIM, SCI-F221-TEST, SCI-F221-XCHK, SCI-F221-GRADE
+
+F223  category B  theme: quantum
+  Wish: Use quantum computing to compute, solve and decipher.
+  Sciences: quantum physics; quantum information and computing; photonics
+  AI could contribute: Quantum effects can be simulated on a normal PC with small state-vector simulators and compared with published experiments.
+  Starting evidence status: speculative
+  Units: SCI-F223-LIT, SCI-F223-PAT, SCI-F223-HYP, SCI-F223-SIM, SCI-F223-TEST, SCI-F223-XCHK, SCI-F223-GRADE
+
+F224  category B  theme: computing
+  Wish: Use mathematics to process things in devices like CPUs and GPUs.
+  Sciences: computer science and computer architecture; algorithms and complexity; optics and display technology; numerical methods
+  AI could contribute: The computing idea can be explained, benchmarked and simulated on tysbox within its real hardware limits.
+  Starting evidence status: speculative
+  Units: SCI-F224-LIT, SCI-F224-PAT, SCI-F224-HYP, SCI-F224-SIM, SCI-F224-TEST, SCI-F224-XCHK, SCI-F224-GRADE
+
+F226  category B  theme: method
+  Wish: Develop sciences and mathematics for finding what to calculate and how to apply solutions.
+  Sciences: scientific method and philosophy of science; metascience; experimental design and statistics
+  AI could contribute: The method can be turned into a clear question, a hypothesis and a test that could show it wrong.
+  Starting evidence status: speculative
+  Units: SCI-F226-LIT, SCI-F226-PAT, SCI-F226-HYP, SCI-F226-SIM, SCI-F226-TEST, SCI-F226-XCHK, SCI-F226-GRADE
+
+F228  category C  theme: meta
+  Wish: Always adapt and evolve what happens from the wishes regardless of the situation.
+  Sciences: systems engineering; project planning; scientific method
+  AI could contribute: The wish can be restated as a clear, checkable goal and linked to the real sciences that bear on it.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Meta wish. Closest: resumable, adaptive scheduler.
+  Starting evidence status: speculative
+  Units: SCI-F228-LIT, SCI-F228-PAT, SCI-F228-HYP, SCI-F228-SIM, SCI-F228-TEST, SCI-F228-XCHK, SCI-F228-GRADE
+
+F229  category B  theme: computing
+  Wish: Use the uploaded ChatGPT data export for calculations and branches of mathematics.
+  Sciences: computer science and computer architecture; algorithms and complexity; optics and display technology; numerical methods
+  AI could contribute: The computing idea can be explained, benchmarked and simulated on tysbox within its real hardware limits.
+  Starting evidence status: speculative
+  Units: SCI-F229-LIT, SCI-F229-PAT, SCI-F229-HYP, SCI-F229-SIM, SCI-F229-TEST, SCI-F229-XCHK, SCI-F229-GRADE
+
+F232  category B  theme: method
+  Wish: Use sciences focused on mastering things.
+  Sciences: scientific method and philosophy of science; metascience; experimental design and statistics
+  AI could contribute: The method can be turned into a clear question, a hypothesis and a test that could show it wrong.
+  Starting evidence status: speculative
+  Units: SCI-F232-LIT, SCI-F232-PAT, SCI-F232-HYP, SCI-F232-SIM, SCI-F232-TEST, SCI-F232-XCHK, SCI-F232-GRADE
+
+F239  category B  theme: optics
+  Wish: Study refraction/frequency conversion ideas and review them.
+  Sciences: optics and photonics; imaging and computer vision; display technology
+  AI could contribute: Images and light can be analysed by AI for patterns humans miss, such as spectral or reflection changes, and checked against calibration data.
+  Starting evidence status: speculative
+  Units: SCI-F239-LIT, SCI-F239-PAT, SCI-F239-HYP, SCI-F239-SIM, SCI-F239-TEST, SCI-F239-XCHK, SCI-F239-GRADE
+
+F241  category C  theme: method
+  Wish: Create a science that can calculate and apply solutions to anything.
+  Sciences: scientific method and philosophy of science; metascience; experimental design and statistics
+  AI could contribute: The method can be turned into a clear question, a hypothesis and a test that could show it wrong.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: No method solves anything. Closest: general problem-solving workflow.
+  Starting evidence status: speculative
+  Units: SCI-F241-LIT, SCI-F241-PAT, SCI-F241-HYP, SCI-F241-SIM, SCI-F241-TEST, SCI-F241-XCHK, SCI-F241-GRADE
+
+F243  category B  theme: method
+  Wish: Use mechanistic and mechanical sciences.
+  Sciences: scientific method and philosophy of science; metascience; experimental design and statistics
+  AI could contribute: The method can be turned into a clear question, a hypothesis and a test that could show it wrong.
+  Starting evidence status: speculative
+  Units: SCI-F243-LIT, SCI-F243-PAT, SCI-F243-HYP, SCI-F243-SIM, SCI-F243-TEST, SCI-F243-XCHK, SCI-F243-GRADE
+
+F245  category B  theme: method
+  Wish: Solve the wishes the way a puzzle is solved.
+  Sciences: scientific method and philosophy of science; metascience; experimental design and statistics
+  AI could contribute: The method can be turned into a clear question, a hypothesis and a test that could show it wrong.
+  Starting evidence status: speculative
+  Units: SCI-F245-LIT, SCI-F245-PAT, SCI-F245-HYP, SCI-F245-SIM, SCI-F245-TEST, SCI-F245-XCHK, SCI-F245-GRADE
+
+F246  category B  theme: method
+  Wish: Use mathematics and sciences not yet used in the calculations, like sci-fi supercomputers.
+  Sciences: scientific method and philosophy of science; metascience; experimental design and statistics
+  AI could contribute: The method can be turned into a clear question, a hypothesis and a test that could show it wrong.
+  Starting evidence status: speculative
+  Units: SCI-F246-LIT, SCI-F246-PAT, SCI-F246-HYP, SCI-F246-SIM, SCI-F246-TEST, SCI-F246-XCHK, SCI-F246-GRADE
+
+F252  category B  theme: quantum
+  Wish: Research quantum computing forms that mimic binary on Windows and other OSes.
+  Sciences: quantum physics; quantum information and computing; photonics
+  AI could contribute: Quantum effects can be simulated on a normal PC with small state-vector simulators and compared with published experiments.
+  Starting evidence status: speculative
+  Units: SCI-F252-LIT, SCI-F252-PAT, SCI-F252-HYP, SCI-F252-SIM, SCI-F252-TEST, SCI-F252-XCHK, SCI-F252-GRADE
+
+F253  category B  theme: quantum
+  Wish: Use quantum computing for problems that classical computers solve much more slowly.
+  Sciences: quantum physics; quantum information and computing; photonics
+  AI could contribute: Quantum effects can be simulated on a normal PC with small state-vector simulators and compared with published experiments.
+  Starting evidence status: speculative
+  Units: SCI-F253-LIT, SCI-F253-PAT, SCI-F253-HYP, SCI-F253-SIM, SCI-F253-TEST, SCI-F253-XCHK, SCI-F253-GRADE
+
+F258  category B  theme: computing
+  Wish: Use customised, specialised calculations that adapt.
+  Sciences: computer science and computer architecture; algorithms and complexity; optics and display technology; numerical methods
+  AI could contribute: The computing idea can be explained, benchmarked and simulated on tysbox within its real hardware limits.
+  Starting evidence status: speculative
+  Units: SCI-F258-LIT, SCI-F258-PAT, SCI-F258-HYP, SCI-F258-SIM, SCI-F258-TEST, SCI-F258-XCHK, SCI-F258-GRADE
+
+F260  category B  theme: ai
+  Wish: Calculate solutions similarly to how brain cells and nerves work.
+  Sciences: artificial intelligence and machine learning; neuroscience and cognitive science; AI for science
+  AI could contribute: AI methods can be surveyed and small versions run locally, with results measured against clear benchmarks.
+  Starting evidence status: speculative
+  Units: SCI-F260-LIT, SCI-F260-PAT, SCI-F260-HYP, SCI-F260-SIM, SCI-F260-TEST, SCI-F260-XCHK, SCI-F260-GRADE
+
+F264  category C  theme: meta
+  Wish: Use methods that help if something interferes with the wishes, keeping hard goals as potentials.
+  Sciences: systems engineering; project planning; scientific method
+  AI could contribute: The wish can be restated as a clear, checkable goal and linked to the real sciences that bear on it.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Meta wish. Closest: risk list and parked queue.
+  Starting evidence status: speculative
+  Units: SCI-F264-LIT, SCI-F264-PAT, SCI-F264-HYP, SCI-F264-SIM, SCI-F264-TEST, SCI-F264-XCHK, SCI-F264-GRADE
+
+F271  category B  theme: ai
+  Wish: Use scientific and mathematical AI tools such as Julia.
+  Sciences: artificial intelligence and machine learning; neuroscience and cognitive science; AI for science
+  AI could contribute: AI methods can be surveyed and small versions run locally, with results measured against clear benchmarks.
+  Starting evidence status: speculative
+  Units: SCI-F271-LIT, SCI-F271-PAT, SCI-F271-HYP, SCI-F271-SIM, SCI-F271-TEST, SCI-F271-XCHK, SCI-F271-GRADE
+
+F274  category C  theme: time
+  Wish: After time travel, keep travelling in infinite cycles.
+  Sciences: general relativity (closed timelike curves, wormholes); special relativity (time dilation); quantum foundations (simulations of closed timelike curves); time metrology
+  AI could contribute: The wish can be studied with relativity, clock measurements and spacetime simulations, and any claim beyond known physics stays a labelled hypothesis with a falsifiable prediction.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Beyond software. Closest: none; parked.
+  Starting evidence status: speculative
+  Units: SCI-F274-LIT, SCI-F274-PAT, SCI-F274-HYP, SCI-F274-SIM, SCI-F274-TEST, SCI-F274-XCHK, SCI-F274-GRADE
+
+F275  category B  theme: relativity
+  Wish: Design a perfected mind that is exact in calculus and Einstein theories.
+  Sciences: special and general relativity; mathematical physics; history of physics
+  AI could contribute: The relativity ideas can be explained, simulated and compared with measured effects such as time dilation and gravitational lensing.
+  Starting evidence status: speculative
+  Units: SCI-F275-LIT, SCI-F275-PAT, SCI-F275-HYP, SCI-F275-SIM, SCI-F275-TEST, SCI-F275-XCHK, SCI-F275-GRADE
+
+F277  category B  theme: computing
+  Wish: Have the jinn create and run code learned from science, starting from 1s and 0s.
+  Sciences: computer science and computer architecture; algorithms and complexity; optics and display technology; numerical methods
+  AI could contribute: The computing idea can be explained, benchmarked and simulated on tysbox within its real hardware limits.
+  Starting evidence status: speculative
+  Units: SCI-F277-LIT, SCI-F277-PAT, SCI-F277-HYP, SCI-F277-SIM, SCI-F277-TEST, SCI-F277-XCHK, SCI-F277-GRADE
+
+F278  category B  theme: method
+  Wish: Plan safe lab experiments with robots that gather evidence.
+  Sciences: scientific method and philosophy of science; metascience; experimental design and statistics
+  AI could contribute: The method can be turned into a clear question, a hypothesis and a test that could show it wrong.
+  Starting evidence status: speculative
+  Units: SCI-F278-LIT, SCI-F278-PAT, SCI-F278-HYP, SCI-F278-SIM, SCI-F278-TEST, SCI-F278-XCHK, SCI-F278-GRADE
+
+F279  category B  theme: math
+  Wish: Apply the sciences so they never fail, using axioms and consistency (Godel-type limits noted).
+  Sciences: mathematics; celestial mechanics; statistics and probability
+  AI could contribute: The mathematics can be written out, checked symbolically and computed numerically on a slow PC.
+  Starting evidence status: speculative
+  Units: SCI-F279-LIT, SCI-F279-PAT, SCI-F279-HYP, SCI-F279-SIM, SCI-F279-TEST, SCI-F279-XCHK, SCI-F279-GRADE
+
+F281  category B  theme: math
+  Wish: Put the wishes into equations to be solved.
+  Sciences: mathematics; celestial mechanics; statistics and probability
+  AI could contribute: The mathematics can be written out, checked symbolically and computed numerically on a slow PC.
+  Starting evidence status: speculative
+  Units: SCI-F281-LIT, SCI-F281-PAT, SCI-F281-HYP, SCI-F281-SIM, SCI-F281-TEST, SCI-F281-XCHK, SCI-F281-GRADE
+
+F282  category C  theme: space
+  Wish: Lift the apartment with Ty in it to Moscow, keeping utilities running.
+  Sciences: astronautics; planetary science; energy systems
+  AI could contribute: Space-agency plans and physics limits can be summarised; no travel capability exists for a home setup.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Beyond software and physics for a home setup. Closest: travel planning information.
+  Starting evidence status: speculative
+  Units: SCI-F282-LIT, SCI-F282-PAT, SCI-F282-HYP, SCI-F282-SIM, SCI-F282-TEST, SCI-F282-XCHK, SCI-F282-GRADE
+
+F283  category B  theme: ethics
+  Wish: Learn and use things legally, as a lawyer, in all legal matters.
+  Sciences: ethics and moral philosophy; law (general information); research ethics
+  AI could contribute: The ethical or legal question can be laid out with sources, as information and not as professional advice.
+  Starting evidence status: speculative
+  Units: SCI-F283-LIT, SCI-F283-PAT, SCI-F283-HYP, SCI-F283-SIM, SCI-F283-TEST, SCI-F283-XCHK, SCI-F283-GRADE
+
+F285  category B  theme: math
+  Wish: Process code in base-infinity, decimal and binary.
+  Sciences: mathematics; celestial mechanics; statistics and probability
+  AI could contribute: The mathematics can be written out, checked symbolically and computed numerically on a slow PC.
+  Starting evidence status: speculative
+  Units: SCI-F285-LIT, SCI-F285-PAT, SCI-F285-HYP, SCI-F285-SIM, SCI-F285-TEST, SCI-F285-XCHK, SCI-F285-GRADE
+
+F286  category B  theme: method
+  Wish: Use the kind of work famous scientists like Einstein did (chalkboards).
+  Sciences: scientific method and philosophy of science; metascience; experimental design and statistics
+  AI could contribute: The method can be turned into a clear question, a hypothesis and a test that could show it wrong.
+  Starting evidence status: speculative
+  Units: SCI-F286-LIT, SCI-F286-PAT, SCI-F286-HYP, SCI-F286-SIM, SCI-F286-TEST, SCI-F286-XCHK, SCI-F286-GRADE
+
+F287  category B  theme: time
+  Wish: Test a theory using synchronised clocks and spiral motion.
+  Sciences: general relativity (closed timelike curves, wormholes); special relativity (time dilation); quantum foundations (simulations of closed timelike curves); time metrology
+  AI could contribute: The wish can be studied with relativity, clock measurements and spacetime simulations, and any claim beyond known physics stays a labelled hypothesis with a falsifiable prediction.
+  Starting evidence status: speculative
+  Units: SCI-F287-LIT, SCI-F287-PAT, SCI-F287-HYP, SCI-F287-SIM, SCI-F287-TEST, SCI-F287-XCHK, SCI-F287-GRADE
+
+F288  category C  theme: meta
+  Wish: Cause everything wanted in a linked Google Doc (My personal things.docx).
+  Sciences: systems engineering; project planning; scientific method
+  AI could contribute: The wish can be restated as a clear, checkable goal and linked to the real sciences that bear on it.
+  Parked status: stays parked; science units study it and do not unpark it.
+  Catalog note: Pointer to an outside document that was not opened. Closest: Ty can provide it to add its wishes.
+  Starting evidence status: speculative
+  Units: SCI-F288-LIT, SCI-F288-PAT, SCI-F288-HYP, SCI-F288-SIM, SCI-F288-TEST, SCI-F288-XCHK, SCI-F288-GRADE
+
+======================================================================
+9. WHERE THINGS ARE IN THE STARTER KIT
+======================================================================
+- Spec: AI_Sciences_That_Humans_Cannot_Achieve.txt (this file)
+- Science units: starter-kit/wishes/science/SCI-*.json
+- Code: starter-kit/tycluster/science.py
+    check_transition, set_evidence_status      evidence ladder rules
+    validate_science_unit, check_wish_allowed  validation and exclusions
+    load_science_units_into_queue              loads science units; refuses E;
+                                               holds real-world experiments for Ty
+    mark_real_world_experiment, approve_real_world_experiment, can_start
+    log_new_science, read_new_sciences         new sciences log
+    create_science_recheck                     periodic re-check unit SCI-RECHECK
+- Tests: starter-kit/tests/test_science.py
+- Catalog: each B, C and D wish in starter-kit/wishes/catalog.json lists its
+  science_units.
+
+Science units are kept in their own folder so the existing wishes loader and
+parked queue are unchanged. Load them separately with load_science_units_into_queue.
+
+======================================================================
+10. HONEST LIMITS
+======================================================================
+- Keeping an open mind means giving strange ideas a fair test, not treating them
+  as true. Evidence decides, and failed tests count.
+- AI can find patterns humans miss, but it can also find false patterns. Controls,
+  held-out data and independent cross-checks are required.
+- Grading reduces errors but cannot guarantee truth.
+- Simulations show what a model predicts, not what reality does.
+- tysbox is a slow PC: simulations must be small; bigger runs wait for more
+  resources. Speed never lowers the standards.

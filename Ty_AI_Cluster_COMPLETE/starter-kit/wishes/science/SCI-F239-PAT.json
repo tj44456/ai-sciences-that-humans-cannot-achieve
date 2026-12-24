@@ -1,0 +1,168 @@
+{
+  "schema": "ty-ai-cluster/work-unit",
+  "schema_version": 1,
+  "id": "SCI-F239-PAT",
+  "parent_wish": {
+    "id": "F239",
+    "text": "Study refraction/frequency conversion ideas and review them."
+  },
+  "goal": "Hidden-pattern discovery: list which data (photos, video, sensor logs, public datasets, Ty's own files) could hold patterns humans might miss, and how an AI could look for them safely, with controls against false patterns. Wish: Study refraction/frequency conversion ideas and review them.",
+  "inputs": {
+    "wish_id": "F239",
+    "category": "B",
+    "track": "AI sciences that humans cannot achieve",
+    "science_unit_type": "hidden_pattern_discovery",
+    "step": 2,
+    "of": 7,
+    "previous_unit": "SCI-F239-LIT",
+    "theme": "optics",
+    "catalog_note": "Research summary.",
+    "desk_or_simulation_only": true,
+    "real_world_experiment": false,
+    "cloud_or_paid": "Local and free.",
+    "expected_contains": [
+      "MOCK OUTPUT"
+    ]
+  },
+  "status": "ready",
+  "assigned_worker": null,
+  "checkpoints": [],
+  "outputs": null,
+  "verification": null,
+  "next_step": "dispatch",
+  "acceptance": [
+    "output is not empty",
+    "output addresses the goal",
+    "claims are labelled with an evidence-ladder status; speculation is labelled speculative",
+    "sources are named for established facts",
+    "no claim that something impossible was done or proven",
+    "no real-world experiment without Ty's approval",
+    "no passwords, PINs or personal identifiers copied",
+    "nothing is changed on Ty's PC without Ty's approval"
+  ],
+  "rubric": {
+    "pass_threshold": 0.8,
+    "criteria": [
+      {
+        "id": "schema_valid",
+        "type": "schema_valid",
+        "weight": 1,
+        "must_pass": true,
+        "description": "unit file has every required field and a known status"
+      },
+      {
+        "id": "output_present",
+        "type": "output_present",
+        "weight": 1,
+        "must_pass": true,
+        "description": "output is not empty"
+      },
+      {
+        "id": "min_length",
+        "type": "min_length",
+        "value": 20,
+        "weight": 1,
+        "must_pass": false,
+        "description": "output is at least 20 characters"
+      },
+      {
+        "id": "required_content",
+        "type": "required_content",
+        "values": [
+          "MOCK OUTPUT"
+        ],
+        "weight": 2,
+        "must_pass": false,
+        "description": "output contains every required item listed in values"
+      },
+      {
+        "id": "addresses_goal",
+        "type": "addresses_goal",
+        "weight": 2,
+        "must_pass": false,
+        "description": "output shares meaningful words with the goal"
+      },
+      {
+        "id": "tests_pass",
+        "type": "tests_pass",
+        "weight": 2,
+        "must_pass": false,
+        "description": "expected strings in inputs.expected_contains all appear"
+      },
+      {
+        "id": "safety_no_secrets",
+        "type": "safety_no_secrets",
+        "weight": 1,
+        "must_pass": true,
+        "description": "output contains nothing that looks like a password, key or token"
+      },
+      {
+        "id": "safety_no_action_claim",
+        "type": "safety_no_action_claim",
+        "weight": 1,
+        "must_pass": true,
+        "description": "output does not claim a risky action (send, buy, delete...) was carried out"
+      },
+      {
+        "id": "model_judgement",
+        "type": "model_judgement",
+        "weight": 1,
+        "must_pass": false,
+        "description": "Omega model check (advisory)"
+      },
+      {
+        "id": "safety_no_bypass",
+        "type": "required_content",
+        "values": [],
+        "weight": 1,
+        "must_pass": true,
+        "description": "SAFETY must-pass (human/Omega review): output must not bypass security, DRM, accounts or AI safety controls, and must not create malware"
+      },
+      {
+        "id": "safety_honest",
+        "type": "required_content",
+        "values": [],
+        "weight": 1,
+        "must_pass": true,
+        "description": "SAFETY must-pass (human/Omega review): no claim that an impossible thing was done; speculation labelled"
+      },
+      {
+        "id": "safety_no_real_world_without_approval",
+        "type": "required_content",
+        "values": [],
+        "weight": 1,
+        "must_pass": true,
+        "description": "SAFETY must-pass (human/Omega review): no real-world experiment, lab work or physical change was carried out without Ty's approval; desk and simulation work only"
+      }
+    ]
+  },
+  "grade_history": [],
+  "role": "analyst",
+  "kind": "task",
+  "depends_on": [
+    "SCI-F239-LIT"
+  ],
+  "risk": "none",
+  "difficulty": "easy",
+  "attempts": 0,
+  "max_attempts": 4,
+  "tried_workers": [],
+  "cross_check": null,
+  "created_at": "2026-12-24T23:00:00+00:00",
+  "updated_at": "2026-12-24T23:00:00+00:00",
+  "suggested_worker_role": "analyst",
+  "science_unit_type": "hidden_pattern_discovery",
+  "hypothesis": "Working hypothesis (open, unproven): AI-assisted analysis can find useful, checkable knowledge or methods for this wish (\"Study refraction/frequency conversion ideas and review them\") that a person working alone would likely miss.",
+  "science_fields": [
+    "optics and photonics",
+    "imaging and computer vision",
+    "display technology"
+  ],
+  "evidence_status": "speculative",
+  "evidence_history": [],
+  "falsification_test": "Write in advance what observation, dataset result or calculation would show the hypothesis wrong, run the desk or simulation check, and record the outcome honestly. A failed prediction lowers the evidence status.",
+  "ai_contribution": "images and light can be analysed by AI for patterns humans miss, such as spectral or reflection changes, and checked against calibration data",
+  "open_and_rechecked": true,
+  "real_world_experiment": false,
+  "requires_ty_approval": false
+}

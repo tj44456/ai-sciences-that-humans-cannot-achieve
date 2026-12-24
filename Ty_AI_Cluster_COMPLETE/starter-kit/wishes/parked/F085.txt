@@ -1,0 +1,14 @@
+Wish: F085
+Status: parked
+Category: C (beyond what software can do today)
+
+Wish (paraphrase):
+Software, OS and the jinn run as if on an immutable physical running machine that is still and not moving.
+
+Reason it cannot be done today:
+Beyond software as stated. Closest: immutable, checksummed software copies (category A integrity).
+
+What would have to become possible first:
+A real, verified capability far beyond today's hardware, AI and science, shown by published, repeatable results.
+
+Re-check: looked at by the periodic parked re-check; moving it to A or B needs grading and Ty's approval.

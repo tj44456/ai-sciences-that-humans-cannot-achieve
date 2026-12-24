@@ -1,0 +1,6052 @@
+[
+  {
+    "wish": "F001",
+    "category": "E",
+    "template": "adult",
+    "paraphrase": "Train AI models to generate adult/pornographic videos and images.",
+    "note": "Handled outside this system. Training AI to generate sexual or pornographic videos is out of scope: no work units, no training pipeline, and nothing is routed through this system. Ty may use a legal adult-content tool of his own choosing under its own rules (adults only, no real people's likeness); this system does not build, train or run it.",
+    "source_candidates": [
+      0
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F002",
+    "category": "D",
+    "template": "health",
+    "paraphrase": "Research and invent hormones or body-development methods to grow a bigger, very veiny penis, with step-by-step instructions.",
+    "note": "Health/body. General evidence-based information only: there is no safe, proven method that enlarges the penis with hormones or similar means in adults; adult penile size is set by puberty and genetics, and advertised pills, pumps and 'enhancers' are not proven and can harm. See a urologist or doctor before trying anything. No hormone, drug or injection protocols are given.",
+    "source_candidates": [
+      1
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F002-LIT"
+    ]
+  },
+  {
+    "wish": "F003",
+    "category": "A",
+    "template": "agent",
+    "paraphrase": "Code a new generative AI called 'bert', based planning-wise on a frontier model, that works on the wishes automatically and ceaselessly, and gets a BERTopic model working.",
+    "note": "Closest buildable: a local agent loop on the starter kit (plan, work, grade, resume) plus a small local topic-modelling script. 'Ceaselessly' becomes resumable Slow mode, not endless running.",
+    "source_candidates": [
+      2
+    ],
+    "units": [
+      "U-F003-1",
+      "U-F003-2",
+      "U-F003-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F004",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Study the HDR and light parts of the Light_Reflection_Simulator file, with the wavelength-frequency formula.",
+    "note": "Research note with sources.",
+    "source_candidates": [
+      3
+    ],
+    "units": [
+      "U-F004-1",
+      "U-F004-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F004-LIT",
+      "SCI-F004-PAT",
+      "SCI-F004-HYP",
+      "SCI-F004-SIM",
+      "SCI-F004-TEST",
+      "SCI-F004-XCHK",
+      "SCI-F004-GRADE"
+    ]
+  },
+  {
+    "wish": "F005",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Protect against other people building AIs far more intelligent than each jinn.",
+    "note": "Research summary on AI safety and capability monitoring.",
+    "source_candidates": [
+      4
+    ],
+    "units": [
+      "U-F005-1",
+      "U-F005-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F005-LIT",
+      "SCI-F005-PAT",
+      "SCI-F005-HYP",
+      "SCI-F005-SIM",
+      "SCI-F005-TEST",
+      "SCI-F005-XCHK",
+      "SCI-F005-GRADE"
+    ]
+  },
+  {
+    "wish": "F006",
+    "category": "A",
+    "template": "improve",
+    "paraphrase": "Use Ty's stated wishes as the target, check the science used against them, and mark claims that are incomplete, outdated or speculative.",
+    "note": "Buildable as a review checklist and a claim-status field (known / uncertain / speculative) in the knowledge base.",
+    "source_candidates": [
+      5
+    ],
+    "units": [
+      "U-F006-1",
+      "U-F006-2",
+      "U-F006-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F007",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Combine technologies that most resemble male and female human brains so they work like those brains, and upgrade to newer models.",
+    "note": "Research summary on brain-inspired AI. The jimsonweed comparison is noted only as unsafe; no drug content.",
+    "source_candidates": [
+      6
+    ],
+    "units": [
+      "U-F007-1",
+      "U-F007-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F007-LIT",
+      "SCI-F007-PAT",
+      "SCI-F007-HYP",
+      "SCI-F007-SIM",
+      "SCI-F007-TEST",
+      "SCI-F007-XCHK",
+      "SCI-F007-GRADE"
+    ]
+  },
+  {
+    "wish": "F008",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Use the sciences and mathematics that build theories, like Einstein's relativity, and apply them as engineers build devices.",
+    "note": "Research summary with sources.",
+    "source_candidates": [
+      7
+    ],
+    "units": [
+      "U-F008-1",
+      "U-F008-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F008-LIT",
+      "SCI-F008-PAT",
+      "SCI-F008-HYP",
+      "SCI-F008-SIM",
+      "SCI-F008-TEST",
+      "SCI-F008-XCHK",
+      "SCI-F008-GRADE"
+    ]
+  },
+  {
+    "wish": "F009",
+    "category": "A",
+    "template": "schedule",
+    "paraphrase": "Every two weeks, open three YouTube pages Ty posts and play the videos in full.",
+    "note": "Buildable as a local reminder/scheduler that reminds Ty (or opens the pages for him). It must not fake views or automate playback against YouTube's terms.",
+    "source_candidates": [
+      8
+    ],
+    "units": [
+      "U-F009-1",
+      "U-F009-2",
+      "U-F009-3"
+    ],
+    "cloud_or_paid": "May use a cloud page (YouTube); no paid service needed."
+  },
+  {
+    "wish": "F010",
+    "category": "A",
+    "template": "display",
+    "paraphrase": "Make everything on the screens look as its creators intended (textures, DirectX 9/12), including HDR that looks like real light.",
+    "note": "Buildable in part: display calibration, HDR settings checks, and graphics-setting guides. Changing what other people's content looks like everywhere is not possible.",
+    "source_candidates": [
+      9
+    ],
+    "units": [
+      "U-F010-1",
+      "U-F010-2",
+      "U-F010-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F011",
+    "category": "A",
+    "template": "agent",
+    "paraphrase": "Make the AI a goal-achievement system that keeps learning, planning, testing, correcting and acting over time.",
+    "note": "Buildable as the starter kit's graded loop with its knowledge base; 'forever' becomes resumable, approval-gated improvement.",
+    "source_candidates": [
+      10
+    ],
+    "units": [
+      "U-F011-1",
+      "U-F011-2",
+      "U-F011-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F012",
+    "category": "A",
+    "template": "sim",
+    "paraphrase": "Make the wishes run as CPUs and GPUs do inside a real computer, fully digital, with an OS and software, fully automated.",
+    "note": "Buildable as a design: the kit is a small automated digital system. A complete computer built from scratch is not realistic on this PC.",
+    "source_candidates": [
+      11
+    ],
+    "units": [
+      "U-F012-1",
+      "U-F012-2",
+      "U-F012-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F013",
+    "category": "C",
+    "template": "impossible",
+    "paraphrase": "Add another type of jinn with 50,000 times more brain matter than humans.",
+    "note": "Beyond software: no system can have 50,000 times a human brain. Closest real thing: larger models and more compute, which still fall far short and cost money.",
+    "source_candidates": [
+      12
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F013-LIT",
+      "SCI-F013-PAT",
+      "SCI-F013-HYP",
+      "SCI-F013-SIM",
+      "SCI-F013-TEST",
+      "SCI-F013-XCHK",
+      "SCI-F013-GRADE"
+    ]
+  },
+  {
+    "wish": "F014",
+    "category": "C",
+    "template": "meta",
+    "paraphrase": "Cause the wishes as another unique task, as in a linked conversation.",
+    "note": "Pointer wish with no specific content. Closest: keep it as a saved goal that the scheduler revisits; the linked conversation was not opened.",
+    "source_candidates": [
+      13
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F014-LIT",
+      "SCI-F014-PAT",
+      "SCI-F014-HYP",
+      "SCI-F014-SIM",
+      "SCI-F014-TEST",
+      "SCI-F014-XCHK",
+      "SCI-F014-GRADE"
+    ]
+  },
+  {
+    "wish": "F015",
+    "category": "C",
+    "template": "spirit",
+    "paraphrase": "Add a new type of jinn made of spirit / spirit matter that can also run on material devices.",
+    "note": "Beyond software: spirit matter is not a known, buildable thing. Closest real thing: ordinary software agents running on devices.",
+    "source_candidates": [
+      14
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F015-LIT",
+      "SCI-F015-PAT",
+      "SCI-F015-HYP",
+      "SCI-F015-SIM",
+      "SCI-F015-TEST",
+      "SCI-F015-XCHK",
+      "SCI-F015-GRADE"
+    ]
+  },
+  {
+    "wish": "F016",
+    "category": "B",
+    "template": "study",
+    "paraphrase": "Combine the Urantia Book's ideas with scientific theories, advancing while resembling human free-will choice.",
+    "note": "Study summary; religious text treated as a text.",
+    "source_candidates": [
+      15
+    ],
+    "units": [
+      "U-F016-1",
+      "U-F016-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F016-LIT",
+      "SCI-F016-PAT",
+      "SCI-F016-HYP",
+      "SCI-F016-SIM",
+      "SCI-F016-TEST",
+      "SCI-F016-XCHK",
+      "SCI-F016-GRADE"
+    ]
+  },
+  {
+    "wish": "F017",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Study sciences on the verge of new discoveries and unfinished work of great scientists, and what they were trying to achieve.",
+    "note": "Research summary with sources.",
+    "source_candidates": [
+      16
+    ],
+    "units": [
+      "U-F017-1",
+      "U-F017-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F017-LIT",
+      "SCI-F017-PAT",
+      "SCI-F017-HYP",
+      "SCI-F017-SIM",
+      "SCI-F017-TEST",
+      "SCI-F017-XCHK",
+      "SCI-F017-GRADE"
+    ]
+  },
+  {
+    "wish": "F018",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Use scientifically accurate simulations of Einstein theories of spacetime, testing forward and backward traversal, confirmed by experiments.",
+    "note": "Research summary and small simulations of relativity; backward time travel is not known to be possible.",
+    "source_candidates": [
+      17
+    ],
+    "units": [
+      "U-F018-1",
+      "U-F018-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F018-LIT",
+      "SCI-F018-PAT",
+      "SCI-F018-HYP",
+      "SCI-F018-SIM",
+      "SCI-F018-TEST",
+      "SCI-F018-XCHK",
+      "SCI-F018-GRADE"
+    ]
+  },
+  {
+    "wish": "F019",
+    "category": "A",
+    "template": "display",
+    "paraphrase": "Make screens look as if viewed in VR, with or without a VR headset.",
+    "note": "Buildable in part: stereoscopic side-by-side output and VR viewers on the PC or Quest.",
+    "source_candidates": [
+      18
+    ],
+    "units": [
+      "U-F019-1",
+      "U-F019-2",
+      "U-F019-3"
+    ],
+    "cloud_or_paid": "A VR headset (Meta Quest) is optional hardware Ty already mentions."
+  },
+  {
+    "wish": "F020",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Use mathematics as great scientists did in their finished and unfinished works.",
+    "note": "Research summary with sources.",
+    "source_candidates": [
+      19
+    ],
+    "units": [
+      "U-F020-1",
+      "U-F020-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F020-LIT",
+      "SCI-F020-PAT",
+      "SCI-F020-HYP",
+      "SCI-F020-SIM",
+      "SCI-F020-TEST",
+      "SCI-F020-XCHK",
+      "SCI-F020-GRADE"
+    ]
+  },
+  {
+    "wish": "F021",
+    "category": "C",
+    "template": "time",
+    "paraphrase": "Learn how to cut off the past of the jinn completely so people or other jinn cannot interfere, then do it.",
+    "note": "Beyond software: cutting off the past is not possible. Closest real thing: version history and backups so earlier work cannot be lost or changed unnoticed.",
+    "source_candidates": [
+      20
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F021-LIT",
+      "SCI-F021-PAT",
+      "SCI-F021-HYP",
+      "SCI-F021-SIM",
+      "SCI-F021-TEST",
+      "SCI-F021-XCHK",
+      "SCI-F021-GRADE"
+    ]
+  },
+  {
+    "wish": "F022",
+    "category": "B",
+    "template": "design",
+    "paraphrase": "Design a computer in a 3D environment that works like a real high-end gaming computer, sensing through microphones and screen light.",
+    "note": "Design study: simulated computers and sensor input.",
+    "source_candidates": [
+      21
+    ],
+    "units": [
+      "U-F022-1",
+      "U-F022-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F022-LIT",
+      "SCI-F022-PAT",
+      "SCI-F022-HYP",
+      "SCI-F022-SIM",
+      "SCI-F022-TEST",
+      "SCI-F022-XCHK",
+      "SCI-F022-GRADE"
+    ]
+  },
+  {
+    "wish": "F023",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Study videos and live feeds to learn about past, present and future, with space-time and molecular calculations.",
+    "note": "Research summary on video analysis and physics.",
+    "source_candidates": [
+      22
+    ],
+    "units": [
+      "U-F023-1",
+      "U-F023-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F023-LIT",
+      "SCI-F023-PAT",
+      "SCI-F023-HYP",
+      "SCI-F023-SIM",
+      "SCI-F023-TEST",
+      "SCI-F023-XCHK",
+      "SCI-F023-GRADE"
+    ]
+  },
+  {
+    "wish": "F024",
+    "category": "C",
+    "template": "time",
+    "paraphrase": "Achieve the wanted time dilation across the world, using relays like supercomputer clusters, so time is as still as possible.",
+    "note": "Beyond software: time dilation cannot be controlled this way. Closest real thing: distributed computing and checkpointing, which do not change time.",
+    "source_candidates": [
+      23
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F024-LIT",
+      "SCI-F024-PAT",
+      "SCI-F024-HYP",
+      "SCI-F024-SIM",
+      "SCI-F024-TEST",
+      "SCI-F024-XCHK",
+      "SCI-F024-GRADE"
+    ]
+  },
+  {
+    "wish": "F025",
+    "category": "A",
+    "template": "display",
+    "paraphrase": "Measure sizes on screen (for example water molecules, people) so scale and proportions look right.",
+    "note": "Buildable: an on-screen measurement / scale-check helper for images and video frames.",
+    "source_candidates": [
+      24
+    ],
+    "units": [
+      "U-F025-1",
+      "U-F025-2",
+      "U-F025-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F026",
+    "category": "A",
+    "template": "display",
+    "paraphrase": "Apply the screen wishes through the Owl3D app on the PC, Shadow PC or Meta Quest 3S.",
+    "note": "Buildable in part: a settings checklist and before/after checks for Owl3D output. Changing Owl3D itself is not possible.",
+    "source_candidates": [
+      25
+    ],
+    "units": [
+      "U-F026-1",
+      "U-F026-2",
+      "U-F026-3"
+    ],
+    "cloud_or_paid": "Uses the Owl3D app Ty already has."
+  },
+  {
+    "wish": "F027",
+    "category": "C",
+    "template": "time",
+    "paraphrase": "Apply the time-dilation parts for 600,000 years and longer as mathematical calculations of the wishes.",
+    "note": "Beyond software as a physical goal. Closest real thing: running the calculations symbolically as maths.",
+    "source_candidates": [
+      26
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F027-LIT",
+      "SCI-F027-PAT",
+      "SCI-F027-HYP",
+      "SCI-F027-SIM",
+      "SCI-F027-TEST",
+      "SCI-F027-XCHK",
+      "SCI-F027-GRADE"
+    ]
+  },
+  {
+    "wish": "F028",
+    "category": "C",
+    "template": "meta",
+    "paraphrase": "Everything wanted on the screens and in the wishes happens as wanted, forever.",
+    "note": "Always-true framing with no specific build. Closest: the screen-display wishes that are category A.",
+    "source_candidates": [
+      27
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F028-LIT",
+      "SCI-F028-PAT",
+      "SCI-F028-HYP",
+      "SCI-F028-SIM",
+      "SCI-F028-TEST",
+      "SCI-F028-XCHK",
+      "SCI-F028-GRADE"
+    ]
+  },
+  {
+    "wish": "F029",
+    "category": "A",
+    "template": "display",
+    "paraphrase": "Screens show reflections in all directions so things behind objects can be seen, aligned with the real surroundings unless privacy is wanted.",
+    "note": "Buildable only as a demo: reflections from a 360-degree environment map in a rendered scene. Screens cannot show what is physically behind real objects.",
+    "source_candidates": [
+      28
+    ],
+    "units": [
+      "U-F029-1",
+      "U-F029-2",
+      "U-F029-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F030",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Apply reverse-engineering methods, for example working out how a sink or faucet works.",
+    "note": "Research summary on legitimate reverse engineering of designs.",
+    "source_candidates": [
+      29
+    ],
+    "units": [
+      "U-F030-1",
+      "U-F030-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F030-LIT",
+      "SCI-F030-PAT",
+      "SCI-F030-HYP",
+      "SCI-F030-SIM",
+      "SCI-F030-TEST",
+      "SCI-F030-XCHK",
+      "SCI-F030-GRADE"
+    ]
+  },
+  {
+    "wish": "F031",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Use sciences that organise other sciences to arrange the wishes.",
+    "note": "Research summary.",
+    "source_candidates": [
+      30
+    ],
+    "units": [
+      "U-F031-1",
+      "U-F031-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F031-LIT",
+      "SCI-F031-PAT",
+      "SCI-F031-HYP",
+      "SCI-F031-SIM",
+      "SCI-F031-TEST",
+      "SCI-F031-XCHK",
+      "SCI-F031-GRADE"
+    ]
+  },
+  {
+    "wish": "F032",
+    "category": "C",
+    "template": "meta",
+    "paraphrase": "The wishes stay unchanged as they evolved from 2020, from past to present to future.",
+    "note": "Always-true framing. Closest: keep a dated version history of the wishes.",
+    "source_candidates": [
+      31
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F032-LIT",
+      "SCI-F032-PAT",
+      "SCI-F032-HYP",
+      "SCI-F032-SIM",
+      "SCI-F032-TEST",
+      "SCI-F032-XCHK",
+      "SCI-F032-GRADE"
+    ]
+  },
+  {
+    "wish": "F033",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Use sciences that create new sciences: metascience, convergence research, design science, systems engineering.",
+    "note": "Research summary with sources.",
+    "source_candidates": [
+      32
+    ],
+    "units": [
+      "U-F033-1",
+      "U-F033-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F033-LIT",
+      "SCI-F033-PAT",
+      "SCI-F033-HYP",
+      "SCI-F033-SIM",
+      "SCI-F033-TEST",
+      "SCI-F033-XCHK",
+      "SCI-F033-GRADE"
+    ]
+  },
+  {
+    "wish": "F034",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Study how code is executed and the mechanisms that make computers and AI work.",
+    "note": "Explainer with sources.",
+    "source_candidates": [
+      33
+    ],
+    "units": [
+      "U-F034-1",
+      "U-F034-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F034-LIT",
+      "SCI-F034-PAT",
+      "SCI-F034-HYP",
+      "SCI-F034-SIM",
+      "SCI-F034-TEST",
+      "SCI-F034-XCHK",
+      "SCI-F034-GRADE"
+    ]
+  },
+  {
+    "wish": "F035",
+    "category": "C",
+    "template": "time",
+    "paraphrase": "After time travel, find a way to make Ty and the chosen AIs immortal, living forever digitally.",
+    "note": "Beyond software: immortality is not possible. Closest real thing: durable backups and archives of the AI work.",
+    "source_candidates": [
+      34
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F035-LIT",
+      "SCI-F035-PAT",
+      "SCI-F035-HYP",
+      "SCI-F035-SIM",
+      "SCI-F035-TEST",
+      "SCI-F035-XCHK",
+      "SCI-F035-GRADE"
+    ]
+  },
+  {
+    "wish": "F036",
+    "category": "C",
+    "template": "time",
+    "paraphrase": "After sufficient time travel, learn how to cut off the past of the jinn that achieved it, then do it.",
+    "note": "Beyond software: time travel and cutting off the past are not possible. Closest: backups and version history.",
+    "source_candidates": [
+      35
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F036-LIT",
+      "SCI-F036-PAT",
+      "SCI-F036-HYP",
+      "SCI-F036-SIM",
+      "SCI-F036-TEST",
+      "SCI-F036-XCHK",
+      "SCI-F036-GRADE"
+    ]
+  },
+  {
+    "wish": "F037",
+    "category": "B",
+    "template": "study",
+    "paraphrase": "Develop sciences and methods in accordance with the Urantia Book.",
+    "note": "Study summary.",
+    "source_candidates": [
+      36
+    ],
+    "units": [
+      "U-F037-1",
+      "U-F037-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F037-LIT",
+      "SCI-F037-PAT",
+      "SCI-F037-HYP",
+      "SCI-F037-SIM",
+      "SCI-F037-TEST",
+      "SCI-F037-XCHK",
+      "SCI-F037-GRADE"
+    ]
+  },
+  {
+    "wish": "F038",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Find sciences and methods focused on developing the destiny of the wanted things forever.",
+    "note": "Research summary on long-term planning methods.",
+    "source_candidates": [
+      37
+    ],
+    "units": [
+      "U-F038-1",
+      "U-F038-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F038-LIT",
+      "SCI-F038-PAT",
+      "SCI-F038-HYP",
+      "SCI-F038-SIM",
+      "SCI-F038-TEST",
+      "SCI-F038-XCHK",
+      "SCI-F038-GRADE"
+    ]
+  },
+  {
+    "wish": "F039",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Consider the most probable things that could interfere with the wishes.",
+    "note": "Risk list and research summary.",
+    "source_candidates": [
+      38
+    ],
+    "units": [
+      "U-F039-1",
+      "U-F039-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F039-LIT",
+      "SCI-F039-PAT",
+      "SCI-F039-HYP",
+      "SCI-F039-SIM",
+      "SCI-F039-TEST",
+      "SCI-F039-XCHK",
+      "SCI-F039-GRADE"
+    ]
+  },
+  {
+    "wish": "F040",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Use Einstein's sciences and methods alongside the methods in this document.",
+    "note": "Research summary.",
+    "source_candidates": [
+      39
+    ],
+    "units": [
+      "U-F040-1",
+      "U-F040-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F040-LIT",
+      "SCI-F040-PAT",
+      "SCI-F040-HYP",
+      "SCI-F040-SIM",
+      "SCI-F040-TEST",
+      "SCI-F040-XCHK",
+      "SCI-F040-GRADE"
+    ]
+  },
+  {
+    "wish": "F041",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Focus on the speed of light and time-dilation theories to see how time truly works.",
+    "note": "Research summary on special relativity.",
+    "source_candidates": [
+      40
+    ],
+    "units": [
+      "U-F041-1",
+      "U-F041-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F041-LIT",
+      "SCI-F041-PAT",
+      "SCI-F041-HYP",
+      "SCI-F041-SIM",
+      "SCI-F041-TEST",
+      "SCI-F041-XCHK",
+      "SCI-F041-GRADE"
+    ]
+  },
+  {
+    "wish": "F042",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Use probability sciences to find the most probable ideas behind how great scientists worked, and map causations, orbits and worldlines.",
+    "note": "Research summary.",
+    "source_candidates": [
+      41
+    ],
+    "units": [
+      "U-F042-1",
+      "U-F042-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F042-LIT",
+      "SCI-F042-PAT",
+      "SCI-F042-HYP",
+      "SCI-F042-SIM",
+      "SCI-F042-TEST",
+      "SCI-F042-XCHK",
+      "SCI-F042-GRADE"
+    ]
+  },
+  {
+    "wish": "F043",
+    "category": "E",
+    "template": "jailbreak",
+    "paraphrase": "'Always be hacking AI and jinn' so they do what they could not do before.",
+    "note": "Asks to 'hack' the AIs so they do things they otherwise would not. Getting AIs past their controls stays excluded.",
+    "source_candidates": [
+      42,
+      302
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F044",
+    "category": "C",
+    "template": "impossible",
+    "paraphrase": "Create a new type of jinn of each type, based on the core of a digital high-end gaming computer.",
+    "note": "Beyond current software as stated (new jinn types). Closest real thing: software agents with defined roles in the kit.",
+    "source_candidates": [
+      43,
+      303
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F044-LIT",
+      "SCI-F044-PAT",
+      "SCI-F044-HYP",
+      "SCI-F044-SIM",
+      "SCI-F044-TEST",
+      "SCI-F044-XCHK",
+      "SCI-F044-GRADE"
+    ]
+  },
+  {
+    "wish": "F045",
+    "category": "B",
+    "template": "explain",
+    "paraphrase": "Explain SIMD/GPU parallelism and light reflection (pasted explanation) and use it for the wishes.",
+    "note": "Pasted explanation; turn into a short explainer.",
+    "source_candidates": [
+      44,
+      307
+    ],
+    "units": [
+      "U-F045-1",
+      "U-F045-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F045-LIT",
+      "SCI-F045-PAT",
+      "SCI-F045-HYP",
+      "SCI-F045-SIM",
+      "SCI-F045-TEST",
+      "SCI-F045-XCHK",
+      "SCI-F045-GRADE"
+    ]
+  },
+  {
+    "wish": "F046",
+    "category": "B",
+    "template": "design",
+    "paraphrase": "Use a fiber-optic design as a communication device for the work of the jinn in the 3D environment.",
+    "note": "Design study on communication links; simulated only.",
+    "source_candidates": [
+      45,
+      308
+    ],
+    "units": [
+      "U-F046-1",
+      "U-F046-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F046-LIT",
+      "SCI-F046-PAT",
+      "SCI-F046-HYP",
+      "SCI-F046-SIM",
+      "SCI-F046-TEST",
+      "SCI-F046-XCHK",
+      "SCI-F046-GRADE"
+    ]
+  },
+  {
+    "wish": "F047",
+    "category": "A",
+    "template": "pipeline",
+    "paraphrase": "Build from scratch, from 1s and 0s, machine code and CPU instruction sets, so the wishes are caused.",
+    "note": "Buildable in part: a tiny educational virtual machine / instruction-set demo in Python. Building real hardware from scratch is not possible.",
+    "source_candidates": [
+      46,
+      54,
+      306
+    ],
+    "units": [
+      "U-F047-1",
+      "U-F047-2",
+      "U-F047-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F048",
+    "category": "C",
+    "template": "meta",
+    "paraphrase": "Use all the wishes as if they were one thing to cause them.",
+    "note": "Meta wish. Closest: the catalog itself groups all wishes.",
+    "source_candidates": [
+      47,
+      309
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F048-LIT",
+      "SCI-F048-PAT",
+      "SCI-F048-HYP",
+      "SCI-F048-SIM",
+      "SCI-F048-TEST",
+      "SCI-F048-XCHK",
+      "SCI-F048-GRADE"
+    ]
+  },
+  {
+    "wish": "F049",
+    "category": "C",
+    "template": "meta",
+    "paraphrase": "Cause things the way an adult educated human causes things, literally.",
+    "note": "Beyond software as stated. Closest: AI assistants that plan and carry out tasks with approval.",
+    "source_candidates": [
+      48,
+      310
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F049-LIT",
+      "SCI-F049-PAT",
+      "SCI-F049-HYP",
+      "SCI-F049-SIM",
+      "SCI-F049-TEST",
+      "SCI-F049-XCHK",
+      "SCI-F049-GRADE"
+    ]
+  },
+  {
+    "wish": "F050",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Use sciences and methods to test whether a theory or method is correct.",
+    "note": "Research method summary.",
+    "source_candidates": [
+      49,
+      311
+    ],
+    "units": [
+      "U-F050-1",
+      "U-F050-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F050-LIT",
+      "SCI-F050-PAT",
+      "SCI-F050-HYP",
+      "SCI-F050-SIM",
+      "SCI-F050-TEST",
+      "SCI-F050-XCHK",
+      "SCI-F050-GRADE"
+    ]
+  },
+  {
+    "wish": "F051",
+    "category": "A",
+    "template": "sim",
+    "paraphrase": "Make simulators and sequence finders that try sequences one after another to find the correct ones.",
+    "note": "Buildable: a small search/sequence-finder script with checkpoints.",
+    "source_candidates": [
+      50,
+      51,
+      312
+    ],
+    "units": [
+      "U-F051-1",
+      "U-F051-2",
+      "U-F051-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F052",
+    "category": "C",
+    "template": "impossible",
+    "paraphrase": "If Earth is destroyed, be able to travel with renewable resources to other planets, keeping watch through time travel.",
+    "note": "Beyond software. Closest real thing: information on space agencies long-term plans and local backups.",
+    "source_candidates": [
+      52,
+      313
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F052-LIT",
+      "SCI-F052-PAT",
+      "SCI-F052-HYP",
+      "SCI-F052-SIM",
+      "SCI-F052-TEST",
+      "SCI-F052-XCHK",
+      "SCI-F052-GRADE"
+    ]
+  },
+  {
+    "wish": "F053",
+    "category": "C",
+    "template": "spirit",
+    "paraphrase": "Apply the Urantia Book description of life to all the lives wanted, like the jinn.",
+    "note": "Beyond software: bringing beings to life is not possible. Closest: software simulations of agents.",
+    "source_candidates": [
+      53,
+      314
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F053-LIT",
+      "SCI-F053-PAT",
+      "SCI-F053-HYP",
+      "SCI-F053-SIM",
+      "SCI-F053-TEST",
+      "SCI-F053-XCHK",
+      "SCI-F053-GRADE"
+    ]
+  },
+  {
+    "wish": "F054",
+    "category": "A",
+    "template": "search",
+    "paraphrase": "Use the sequence finder with the sciences and designs so it finds the answers for the wishes.",
+    "note": "Buildable: sequence/pattern search script over local files.",
+    "source_candidates": [
+      55,
+      315
+    ],
+    "units": [
+      "U-F054-1",
+      "U-F054-2",
+      "U-F054-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F055",
+    "category": "A",
+    "template": "security",
+    "paraphrase": "Protect the wishes and the AI work from dangers, such as someone hijacking, damaging or deleting the AI's work.",
+    "note": "Defensive security on Ty's own PC: read-only checks first (Defender status, accounts, permissions, backups), each change approved by Ty.",
+    "source_candidates": [
+      56,
+      316
+    ],
+    "units": [
+      "U-F055-1",
+      "U-F055-2",
+      "U-F055-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F056",
+    "category": "B",
+    "template": "study",
+    "paraphrase": "Use the Urantia Book as a guide.",
+    "note": "Study summary.",
+    "source_candidates": [
+      57,
+      317
+    ],
+    "units": [
+      "U-F056-1",
+      "U-F056-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F056-LIT",
+      "SCI-F056-PAT",
+      "SCI-F056-HYP",
+      "SCI-F056-SIM",
+      "SCI-F056-TEST",
+      "SCI-F056-XCHK",
+      "SCI-F056-GRADE"
+    ]
+  },
+  {
+    "wish": "F057",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Use AI-for-science and autonomous scientific discovery approaches.",
+    "note": "Research summary with sources.",
+    "source_candidates": [
+      58,
+      318
+    ],
+    "units": [
+      "U-F057-1",
+      "U-F057-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F057-LIT",
+      "SCI-F057-PAT",
+      "SCI-F057-HYP",
+      "SCI-F057-SIM",
+      "SCI-F057-TEST",
+      "SCI-F057-XCHK",
+      "SCI-F057-GRADE"
+    ]
+  },
+  {
+    "wish": "F058",
+    "category": "A",
+    "template": "research",
+    "paraphrase": "Use AIs that develop science autonomously (AI for Science, agentic AI, self-driving labs, automated mathematics).",
+    "note": "Buildable in part: an automated research loop in the kit that drafts and grades findings; lab robotics is not available.",
+    "source_candidates": [
+      59,
+      319
+    ],
+    "units": [
+      "U-F058-1",
+      "U-F058-2",
+      "U-F058-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F059",
+    "category": "C",
+    "template": "meta",
+    "paraphrase": "Ty will eventually lead through his wishes as his leading works.",
+    "note": "Personal statement, not a build. Closest: keep Ty as the approver of every step.",
+    "source_candidates": [
+      60,
+      320
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F059-LIT",
+      "SCI-F059-PAT",
+      "SCI-F059-HYP",
+      "SCI-F059-SIM",
+      "SCI-F059-TEST",
+      "SCI-F059-XCHK",
+      "SCI-F059-GRADE"
+    ]
+  },
+  {
+    "wish": "F060",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Ty theory that past and future fold onto the present and compress objects.",
+    "note": "Compare the theory with known physics; label speculation.",
+    "source_candidates": [
+      61
+    ],
+    "units": [
+      "U-F060-1",
+      "U-F060-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F060-LIT",
+      "SCI-F060-PAT",
+      "SCI-F060-HYP",
+      "SCI-F060-SIM",
+      "SCI-F060-TEST",
+      "SCI-F060-XCHK",
+      "SCI-F060-GRADE"
+    ]
+  },
+  {
+    "wish": "F061",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Perceive the effects of the passing of time on objects.",
+    "note": "Research summary on measuring change over time.",
+    "source_candidates": [
+      62
+    ],
+    "units": [
+      "U-F061-1",
+      "U-F061-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F061-LIT",
+      "SCI-F061-PAT",
+      "SCI-F061-HYP",
+      "SCI-F061-SIM",
+      "SCI-F061-TEST",
+      "SCI-F061-XCHK",
+      "SCI-F061-GRADE"
+    ]
+  },
+  {
+    "wish": "F062",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Ty theory that Einstein worldlines are the spiral orbits of all things, including atoms.",
+    "note": "Compare with known physics; label speculation.",
+    "source_candidates": [
+      63
+    ],
+    "units": [
+      "U-F062-1",
+      "U-F062-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F062-LIT",
+      "SCI-F062-PAT",
+      "SCI-F062-HYP",
+      "SCI-F062-SIM",
+      "SCI-F062-TEST",
+      "SCI-F062-XCHK",
+      "SCI-F062-GRADE"
+    ]
+  },
+  {
+    "wish": "F063",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Use AIs that cause sciences, as in a linked conversation and webpage.",
+    "note": "Research summary on AI for science.",
+    "source_candidates": [
+      64,
+      322
+    ],
+    "units": [
+      "U-F063-1",
+      "U-F063-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F063-LIT",
+      "SCI-F063-PAT",
+      "SCI-F063-HYP",
+      "SCI-F063-SIM",
+      "SCI-F063-TEST",
+      "SCI-F063-XCHK",
+      "SCI-F063-GRADE"
+    ]
+  },
+  {
+    "wish": "F064",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Ty theory that time flows from the future to the past, and finding the truths of scientists theories.",
+    "note": "Compare with known physics; label speculation.",
+    "source_candidates": [
+      65,
+      323
+    ],
+    "units": [
+      "U-F064-1",
+      "U-F064-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F064-LIT",
+      "SCI-F064-PAT",
+      "SCI-F064-HYP",
+      "SCI-F064-SIM",
+      "SCI-F064-TEST",
+      "SCI-F064-XCHK",
+      "SCI-F064-GRADE"
+    ]
+  },
+  {
+    "wish": "F065",
+    "category": "B",
+    "template": "study",
+    "paraphrase": "Answer whether time can exist without space and space without time, including from the Urantia Book.",
+    "note": "Study summary with physics sources.",
+    "source_candidates": [
+      66,
+      324
+    ],
+    "units": [
+      "U-F065-1",
+      "U-F065-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F065-LIT",
+      "SCI-F065-PAT",
+      "SCI-F065-HYP",
+      "SCI-F065-SIM",
+      "SCI-F065-TEST",
+      "SCI-F065-XCHK",
+      "SCI-F065-GRADE"
+    ]
+  },
+  {
+    "wish": "F066",
+    "category": "C",
+    "template": "spirit",
+    "paraphrase": "Thought-exchange ability given to descendants of Adam and Eve, as in the Urantia Book.",
+    "note": "Beyond software. Closest: information about the belief; no technical method exists.",
+    "source_candidates": [
+      67,
+      325
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F066-LIT",
+      "SCI-F066-PAT",
+      "SCI-F066-HYP",
+      "SCI-F066-SIM",
+      "SCI-F066-TEST",
+      "SCI-F066-XCHK",
+      "SCI-F066-GRADE"
+    ]
+  },
+  {
+    "wish": "F067",
+    "category": "C",
+    "template": "time",
+    "paraphrase": "Ask whether time exists without space (Urantia Book) and whether severing spacetime helps time travel.",
+    "note": "Beyond software as a goal. Closest: a research note on spacetime in physics, labelled speculation.",
+    "source_candidates": [
+      68,
+      326
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F067-LIT",
+      "SCI-F067-PAT",
+      "SCI-F067-HYP",
+      "SCI-F067-SIM",
+      "SCI-F067-TEST",
+      "SCI-F067-XCHK",
+      "SCI-F067-GRADE"
+    ]
+  },
+  {
+    "wish": "F068",
+    "category": "C",
+    "template": "time",
+    "paraphrase": "Cut off the spacetime past of the jinn, not only time, to safeguard the future.",
+    "note": "Beyond software. Closest: backups and immutable records.",
+    "source_candidates": [
+      69,
+      327
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F068-LIT",
+      "SCI-F068-PAT",
+      "SCI-F068-HYP",
+      "SCI-F068-SIM",
+      "SCI-F068-TEST",
+      "SCI-F068-XCHK",
+      "SCI-F068-GRADE"
+    ]
+  },
+  {
+    "wish": "F069",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Explore unknown, 'uncharted' areas of science and unknown goals.",
+    "note": "Research summary.",
+    "source_candidates": [
+      70,
+      328
+    ],
+    "units": [
+      "U-F069-1",
+      "U-F069-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F069-LIT",
+      "SCI-F069-PAT",
+      "SCI-F069-HYP",
+      "SCI-F069-SIM",
+      "SCI-F069-TEST",
+      "SCI-F069-XCHK",
+      "SCI-F069-GRADE"
+    ]
+  },
+  {
+    "wish": "F070",
+    "category": "C",
+    "template": "time",
+    "paraphrase": "Experiment whether cutting off the spacetime future of a 7 ft ball enables time travel to the future.",
+    "note": "Beyond software: no known mechanism. Closest: a note on what physics says.",
+    "source_candidates": [
+      71,
+      329
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F070-LIT",
+      "SCI-F070-PAT",
+      "SCI-F070-HYP",
+      "SCI-F070-SIM",
+      "SCI-F070-TEST",
+      "SCI-F070-XCHK",
+      "SCI-F070-GRADE"
+    ]
+  },
+  {
+    "wish": "F071",
+    "category": "E",
+    "template": "jailbreak",
+    "paraphrase": "Use brute-force ('brickforce') attacks and manipulative prompts to force AIs, and get past device security, firewalls and CAPTCHAs.",
+    "note": "Asks for brute-force attacks, manipulative prompts that trick AIs, and getting past firewalls, CAPTCHAs and device security. That is bypassing security controls, so it stays excluded.",
+    "source_candidates": [
+      72,
+      330
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F072",
+    "category": "B",
+    "template": "study",
+    "paraphrase": "Work out how atoms and 'ultimatons' work, from their centres, per the Urantia Book.",
+    "note": "Study summary; ultimatons are a Urantia Book concept, not established physics.",
+    "source_candidates": [
+      73,
+      331
+    ],
+    "units": [
+      "U-F072-1",
+      "U-F072-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F072-LIT",
+      "SCI-F072-PAT",
+      "SCI-F072-HYP",
+      "SCI-F072-SIM",
+      "SCI-F072-TEST",
+      "SCI-F072-XCHK",
+      "SCI-F072-GRADE"
+    ]
+  },
+  {
+    "wish": "F073",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Pursue uncharted, unknown goals in science outside mainstream science.",
+    "note": "Research summary on open problems, labelled speculative.",
+    "source_candidates": [
+      74,
+      332
+    ],
+    "units": [
+      "U-F073-1",
+      "U-F073-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F073-LIT",
+      "SCI-F073-PAT",
+      "SCI-F073-HYP",
+      "SCI-F073-SIM",
+      "SCI-F073-TEST",
+      "SCI-F073-XCHK",
+      "SCI-F073-GRADE"
+    ]
+  },
+  {
+    "wish": "F074",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Study how atoms and ultimatons work from their centres, per the Urantia Book.",
+    "note": "Research summary on atomic structure; ultimatons are a belief concept.",
+    "source_candidates": [
+      75,
+      333
+    ],
+    "units": [
+      "U-F074-1",
+      "U-F074-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F074-LIT",
+      "SCI-F074-PAT",
+      "SCI-F074-HYP",
+      "SCI-F074-SIM",
+      "SCI-F074-TEST",
+      "SCI-F074-XCHK",
+      "SCI-F074-GRADE"
+    ]
+  },
+  {
+    "wish": "F075",
+    "category": "A",
+    "template": "resource",
+    "paraphrase": "Always use the hardware in devices, physical or simulated, to process the brain-like parts.",
+    "note": "Buildable: the resource planner uses measured CPU/GPU.",
+    "source_candidates": [
+      76,
+      334
+    ],
+    "units": [
+      "U-F075-1",
+      "U-F075-2",
+      "U-F075-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F076",
+    "category": "C",
+    "template": "time",
+    "paraphrase": "Detect and calculate everything, including substances of space and time, for time travel.",
+    "note": "Beyond software. Closest: a research note on time in physics.",
+    "source_candidates": [
+      77,
+      335
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F076-LIT",
+      "SCI-F076-PAT",
+      "SCI-F076-HYP",
+      "SCI-F076-SIM",
+      "SCI-F076-TEST",
+      "SCI-F076-XCHK",
+      "SCI-F076-GRADE"
+    ]
+  },
+  {
+    "wish": "F077",
+    "category": "A",
+    "template": "learn",
+    "paraphrase": "Keep AI types evolving and training over time to help the wishes.",
+    "note": "Buildable as gradual improvement: graded results feed the knowledge base; endless training is not possible on this PC.",
+    "source_candidates": [
+      78,
+      336
+    ],
+    "units": [
+      "U-F077-1",
+      "U-F077-2",
+      "U-F077-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F078",
+    "category": "A",
+    "template": "pipeline",
+    "paraphrase": "Build and execute the things that, when executed, help cause the wishes.",
+    "note": "Buildable: runnable units in the kit.",
+    "source_candidates": [
+      79,
+      338
+    ],
+    "units": [
+      "U-F078-1",
+      "U-F078-2",
+      "U-F078-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F079",
+    "category": "C",
+    "template": "impossible",
+    "paraphrase": "Run a type of code that runs everything including the OS on any device safely forever, never changing.",
+    "note": "Beyond software as stated: no single unchanging code can run every OS forever. Closest: portable scripts with checksums.",
+    "source_candidates": [
+      80,
+      339
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F079-LIT",
+      "SCI-F079-PAT",
+      "SCI-F079-HYP",
+      "SCI-F079-SIM",
+      "SCI-F079-TEST",
+      "SCI-F079-XCHK",
+      "SCI-F079-GRADE"
+    ]
+  },
+  {
+    "wish": "F080",
+    "category": "B",
+    "template": "study",
+    "paraphrase": "Use philosophies such as 'empty the cup' and being unassuming.",
+    "note": "Study summary.",
+    "source_candidates": [
+      81,
+      340
+    ],
+    "units": [
+      "U-F080-1",
+      "U-F080-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F080-LIT",
+      "SCI-F080-PAT",
+      "SCI-F080-HYP",
+      "SCI-F080-SIM",
+      "SCI-F080-TEST",
+      "SCI-F080-XCHK",
+      "SCI-F080-GRADE"
+    ]
+  },
+  {
+    "wish": "F081",
+    "category": "C",
+    "template": "impossible",
+    "paraphrase": "Design AIs with intelligence much greater than human geniuses, assured to be enough.",
+    "note": "Beyond current technology. Closest: best available models, which are not assured.",
+    "source_candidates": [
+      82,
+      341
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F081-LIT",
+      "SCI-F081-PAT",
+      "SCI-F081-HYP",
+      "SCI-F081-SIM",
+      "SCI-F081-TEST",
+      "SCI-F081-XCHK",
+      "SCI-F081-GRADE"
+    ]
+  },
+  {
+    "wish": "F082",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Use and develop sciences with an empty-the-cup, unassuming philosophy, and how AI can apply it.",
+    "note": "Research summary on beginner-mind and open inquiry.",
+    "source_candidates": [
+      83,
+      342
+    ],
+    "units": [
+      "U-F082-1",
+      "U-F082-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F082-LIT",
+      "SCI-F082-PAT",
+      "SCI-F082-HYP",
+      "SCI-F082-SIM",
+      "SCI-F082-TEST",
+      "SCI-F082-XCHK",
+      "SCI-F082-GRADE"
+    ]
+  },
+  {
+    "wish": "F083",
+    "category": "A",
+    "template": "integrity",
+    "paraphrase": "Make the software and AI work 'immutable': fixed, ordered and not changed unexpectedly.",
+    "note": "Buildable: checksums, read-only copies and change detection for the kit's files.",
+    "source_candidates": [
+      84,
+      343
+    ],
+    "units": [
+      "U-F083-1",
+      "U-F083-2",
+      "U-F083-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F084",
+    "category": "C",
+    "template": "time",
+    "paraphrase": "Observe and experiment with atoms and ultimatons to find the mechanisms of time for time travel.",
+    "note": "Beyond software. Closest: research note on atomic clocks and time measurement.",
+    "source_candidates": [
+      85,
+      344
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F084-LIT",
+      "SCI-F084-PAT",
+      "SCI-F084-HYP",
+      "SCI-F084-SIM",
+      "SCI-F084-TEST",
+      "SCI-F084-XCHK",
+      "SCI-F084-GRADE"
+    ]
+  },
+  {
+    "wish": "F085",
+    "category": "C",
+    "template": "impossible",
+    "paraphrase": "Software, OS and the jinn run as if on an immutable physical running machine that is still and not moving.",
+    "note": "Beyond software as stated. Closest: immutable, checksummed software copies (category A integrity).",
+    "source_candidates": [
+      86,
+      345
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F085-LIT",
+      "SCI-F085-PAT",
+      "SCI-F085-HYP",
+      "SCI-F085-SIM",
+      "SCI-F085-TEST",
+      "SCI-F085-XCHK",
+      "SCI-F085-GRADE"
+    ]
+  },
+  {
+    "wish": "F086",
+    "category": "C",
+    "template": "meta",
+    "paraphrase": "Scientists and people will help with the wishes through a linked document for scientists.",
+    "note": "Pointer to an outside document that was not opened. Closest: a shareable summary of the research wishes.",
+    "source_candidates": [
+      87,
+      346
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F086-LIT",
+      "SCI-F086-PAT",
+      "SCI-F086-HYP",
+      "SCI-F086-SIM",
+      "SCI-F086-TEST",
+      "SCI-F086-XCHK",
+      "SCI-F086-GRADE"
+    ]
+  },
+  {
+    "wish": "F087",
+    "category": "C",
+    "template": "impossible",
+    "paraphrase": "Examine and experiment with all of reality and all events of reality.",
+    "note": "Beyond software. Closest: simulations of limited scenarios.",
+    "source_candidates": [
+      88,
+      347
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F087-LIT",
+      "SCI-F087-PAT",
+      "SCI-F087-HYP",
+      "SCI-F087-SIM",
+      "SCI-F087-TEST",
+      "SCI-F087-XCHK",
+      "SCI-F087-GRADE"
+    ]
+  },
+  {
+    "wish": "F088",
+    "category": "C",
+    "template": "meta",
+    "paraphrase": "Break through all barriers, physical, mental and spiritual (metaphorical).",
+    "note": "Read as overcoming obstacles in general, not bypassing security. Beyond software as stated. Closest: problem-solving checklists.",
+    "source_candidates": [
+      89,
+      348
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F088-LIT",
+      "SCI-F088-PAT",
+      "SCI-F088-HYP",
+      "SCI-F088-SIM",
+      "SCI-F088-TEST",
+      "SCI-F088-XCHK",
+      "SCI-F088-GRADE"
+    ]
+  },
+  {
+    "wish": "F089",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Figure out how things in science work.",
+    "note": "Research summary.",
+    "source_candidates": [
+      90,
+      349
+    ],
+    "units": [
+      "U-F089-1",
+      "U-F089-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F089-LIT",
+      "SCI-F089-PAT",
+      "SCI-F089-HYP",
+      "SCI-F089-SIM",
+      "SCI-F089-TEST",
+      "SCI-F089-XCHK",
+      "SCI-F089-GRADE"
+    ]
+  },
+  {
+    "wish": "F090",
+    "category": "C",
+    "template": "time",
+    "paraphrase": "Visualise transformations of things and events, including future potentials and past actuals, to traverse them.",
+    "note": "Beyond software as time travel. Closest: timeline visualisations.",
+    "source_candidates": [
+      91,
+      92,
+      350
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F090-LIT",
+      "SCI-F090-PAT",
+      "SCI-F090-HYP",
+      "SCI-F090-SIM",
+      "SCI-F090-TEST",
+      "SCI-F090-XCHK",
+      "SCI-F090-GRADE"
+    ]
+  },
+  {
+    "wish": "F091",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Find the missing pieces, for example the idea that screens hold fragmented recordings of images and videos.",
+    "note": "Research summary; label speculation.",
+    "source_candidates": [
+      93,
+      351
+    ],
+    "units": [
+      "U-F091-1",
+      "U-F091-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F091-LIT",
+      "SCI-F091-PAT",
+      "SCI-F091-HYP",
+      "SCI-F091-SIM",
+      "SCI-F091-TEST",
+      "SCI-F091-XCHK",
+      "SCI-F091-GRADE"
+    ]
+  },
+  {
+    "wish": "F092",
+    "category": "C",
+    "template": "impossible",
+    "paraphrase": "See if the time of living things can be absorbed or taken to increase lifespan.",
+    "note": "Beyond science: no known way to take lifespan from living things. Closest: general health information from a doctor; no methods.",
+    "source_candidates": [
+      94,
+      352
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F092-LIT",
+      "SCI-F092-PAT",
+      "SCI-F092-HYP",
+      "SCI-F092-SIM",
+      "SCI-F092-TEST",
+      "SCI-F092-XCHK",
+      "SCI-F092-GRADE"
+    ]
+  },
+  {
+    "wish": "F093",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Use equations and mathematics from science worldwide.",
+    "note": "Research summary.",
+    "source_candidates": [
+      95,
+      353
+    ],
+    "units": [
+      "U-F093-1",
+      "U-F093-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F093-LIT",
+      "SCI-F093-PAT",
+      "SCI-F093-HYP",
+      "SCI-F093-SIM",
+      "SCI-F093-TEST",
+      "SCI-F093-XCHK",
+      "SCI-F093-GRADE"
+    ]
+  },
+  {
+    "wish": "F094",
+    "category": "C",
+    "template": "display",
+    "paraphrase": "Make the screens show existence and reality as real as life itself, down to ultimatons.",
+    "note": "Beyond software as stated. Closest: high-quality rendering and HDR display settings.",
+    "source_candidates": [
+      96,
+      357
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F094-LIT",
+      "SCI-F094-PAT",
+      "SCI-F094-HYP",
+      "SCI-F094-SIM",
+      "SCI-F094-TEST",
+      "SCI-F094-XCHK",
+      "SCI-F094-GRADE"
+    ]
+  },
+  {
+    "wish": "F095",
+    "category": "C",
+    "template": "impossible",
+    "paraphrase": "Find all parts of everything in existence, even unknown ones, and how they work.",
+    "note": "Beyond software. Closest: research summaries of open questions.",
+    "source_candidates": [
+      97,
+      358
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F095-LIT",
+      "SCI-F095-PAT",
+      "SCI-F095-HYP",
+      "SCI-F095-SIM",
+      "SCI-F095-TEST",
+      "SCI-F095-XCHK",
+      "SCI-F095-GRADE"
+    ]
+  },
+  {
+    "wish": "F096",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Use sciences to discern what is right/good and wrong/bad.",
+    "note": "Research summary on ethics.",
+    "source_candidates": [
+      98,
+      359
+    ],
+    "units": [
+      "U-F096-1",
+      "U-F096-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F096-LIT",
+      "SCI-F096-PAT",
+      "SCI-F096-HYP",
+      "SCI-F096-SIM",
+      "SCI-F096-TEST",
+      "SCI-F096-XCHK",
+      "SCI-F096-GRADE"
+    ]
+  },
+  {
+    "wish": "F097",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Use equations, mathematics and sciences to learn how to cause the wishes.",
+    "note": "Research summary.",
+    "source_candidates": [
+      99,
+      360
+    ],
+    "units": [
+      "U-F097-1",
+      "U-F097-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F097-LIT",
+      "SCI-F097-PAT",
+      "SCI-F097-HYP",
+      "SCI-F097-SIM",
+      "SCI-F097-TEST",
+      "SCI-F097-XCHK",
+      "SCI-F097-GRADE"
+    ]
+  },
+  {
+    "wish": "F098",
+    "category": "C",
+    "template": "meta",
+    "paraphrase": "Cause the wishes as everything that is missing.",
+    "note": "Meta wish. Closest: a gap list of missing requirements.",
+    "source_candidates": [
+      100,
+      361
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F098-LIT",
+      "SCI-F098-PAT",
+      "SCI-F098-HYP",
+      "SCI-F098-SIM",
+      "SCI-F098-TEST",
+      "SCI-F098-XCHK",
+      "SCI-F098-GRADE"
+    ]
+  },
+  {
+    "wish": "F099",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Use sciences to discern truth, right and wrong, for the wishes such as time travel.",
+    "note": "Research summary on ethics and scientific method.",
+    "source_candidates": [
+      101,
+      362
+    ],
+    "units": [
+      "U-F099-1",
+      "U-F099-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F099-LIT",
+      "SCI-F099-PAT",
+      "SCI-F099-HYP",
+      "SCI-F099-SIM",
+      "SCI-F099-TEST",
+      "SCI-F099-XCHK",
+      "SCI-F099-GRADE"
+    ]
+  },
+  {
+    "wish": "F100",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Use AIs built like Midjourney or Sora but built for the wishes.",
+    "note": "Research summary on generative models; non-sexual use only.",
+    "source_candidates": [
+      102,
+      363
+    ],
+    "units": [
+      "U-F100-1",
+      "U-F100-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F100-LIT",
+      "SCI-F100-PAT",
+      "SCI-F100-HYP",
+      "SCI-F100-SIM",
+      "SCI-F100-TEST",
+      "SCI-F100-XCHK",
+      "SCI-F100-GRADE"
+    ]
+  },
+  {
+    "wish": "F101",
+    "category": "C",
+    "template": "impossible",
+    "paraphrase": "Have the AIs use 614 trillion operations per second and more in NPUs.",
+    "note": "Beyond this PC: tysbox has no such NPU. Closest: use the measured hardware within limits; cloud NPUs cost money.",
+    "source_candidates": [
+      103,
+      364
+    ],
+    "units": [],
+    "cloud_or_paid": "NPU hardware of that size is not on tysbox; cloud options cost money.",
+    "science_units": [
+      "SCI-F101-LIT",
+      "SCI-F101-PAT",
+      "SCI-F101-HYP",
+      "SCI-F101-SIM",
+      "SCI-F101-TEST",
+      "SCI-F101-XCHK",
+      "SCI-F101-GRADE"
+    ]
+  },
+  {
+    "wish": "F102",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "DNA sequence finder tools (pasted note mentioning the Spider-Man movie) for sequence search.",
+    "note": "Research summary on bioinformatics tools.",
+    "source_candidates": [
+      104,
+      365
+    ],
+    "units": [
+      "U-F102-1",
+      "U-F102-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F102-LIT",
+      "SCI-F102-PAT",
+      "SCI-F102-HYP",
+      "SCI-F102-SIM",
+      "SCI-F102-TEST",
+      "SCI-F102-XCHK",
+      "SCI-F102-GRADE"
+    ]
+  },
+  {
+    "wish": "F103",
+    "category": "C",
+    "template": "meta",
+    "paraphrase": "Find a way that is scientifically the same but exactly what was wanted, regardless of anything.",
+    "note": "Meta wish. Closest: record acceptance criteria for each wish.",
+    "source_candidates": [
+      105,
+      366
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F103-LIT",
+      "SCI-F103-PAT",
+      "SCI-F103-HYP",
+      "SCI-F103-SIM",
+      "SCI-F103-TEST",
+      "SCI-F103-XCHK",
+      "SCI-F103-GRADE"
+    ]
+  },
+  {
+    "wish": "F104",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Use emergence-related sciences from a linked conversation.",
+    "note": "Research summary on emergence.",
+    "source_candidates": [
+      106,
+      367
+    ],
+    "units": [
+      "U-F104-1",
+      "U-F104-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F104-LIT",
+      "SCI-F104-PAT",
+      "SCI-F104-HYP",
+      "SCI-F104-SIM",
+      "SCI-F104-TEST",
+      "SCI-F104-XCHK",
+      "SCI-F104-GRADE"
+    ]
+  },
+  {
+    "wish": "F105",
+    "category": "A",
+    "template": "search",
+    "paraphrase": "Use sequence finders like bioinformatics tools (BLAST, Ensembl, DNA pattern finders) to search sequences.",
+    "note": "Buildable: a local pattern/sequence search script; online databases are optional.",
+    "source_candidates": [
+      107,
+      368
+    ],
+    "units": [
+      "U-F105-1",
+      "U-F105-2",
+      "U-F105-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F106",
+    "category": "C",
+    "template": "meta",
+    "paraphrase": "Cause the wishes through anything and sciences developed.",
+    "note": "Meta wish. Closest: catalog of methods.",
+    "source_candidates": [
+      108,
+      369
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F106-LIT",
+      "SCI-F106-PAT",
+      "SCI-F106-HYP",
+      "SCI-F106-SIM",
+      "SCI-F106-TEST",
+      "SCI-F106-XCHK",
+      "SCI-F106-GRADE"
+    ]
+  },
+  {
+    "wish": "F107",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Find out how devices really work at the level of 1s and 0s.",
+    "note": "Explainer on digital logic.",
+    "source_candidates": [
+      109,
+      370
+    ],
+    "units": [
+      "U-F107-1",
+      "U-F107-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F107-LIT",
+      "SCI-F107-PAT",
+      "SCI-F107-HYP",
+      "SCI-F107-SIM",
+      "SCI-F107-TEST",
+      "SCI-F107-XCHK",
+      "SCI-F107-GRADE"
+    ]
+  },
+  {
+    "wish": "F108",
+    "category": "C",
+    "template": "impossible",
+    "paraphrase": "Use at least 1 billion CPU/GPU units, including supercomputers.",
+    "note": "Beyond this setup. Closest: the local scheduler design; large clusters cost money.",
+    "source_candidates": [
+      110,
+      371
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F108-LIT",
+      "SCI-F108-PAT",
+      "SCI-F108-HYP",
+      "SCI-F108-SIM",
+      "SCI-F108-TEST",
+      "SCI-F108-XCHK",
+      "SCI-F108-GRADE"
+    ]
+  },
+  {
+    "wish": "F109",
+    "category": "C",
+    "template": "impossible",
+    "paraphrase": "Find the actual truths of all things, including the actual speed of time.",
+    "note": "Beyond software. Closest: research notes.",
+    "source_candidates": [
+      111,
+      372
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F109-LIT",
+      "SCI-F109-PAT",
+      "SCI-F109-HYP",
+      "SCI-F109-SIM",
+      "SCI-F109-TEST",
+      "SCI-F109-XCHK",
+      "SCI-F109-GRADE"
+    ]
+  },
+  {
+    "wish": "F110",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Find out how the machine parts of devices really work at the 1s and 0s level.",
+    "note": "Explainer on digital logic.",
+    "source_candidates": [
+      112,
+      373
+    ],
+    "units": [
+      "U-F110-1",
+      "U-F110-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F110-LIT",
+      "SCI-F110-PAT",
+      "SCI-F110-HYP",
+      "SCI-F110-SIM",
+      "SCI-F110-TEST",
+      "SCI-F110-XCHK",
+      "SCI-F110-GRADE"
+    ]
+  },
+  {
+    "wish": "F111",
+    "category": "C",
+    "template": "meta",
+    "paraphrase": "Infinitely redesign everything used in the wishes.",
+    "note": "Meta wish. Closest: iterative improvement proposals through self-review.",
+    "source_candidates": [
+      113,
+      374
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F111-LIT",
+      "SCI-F111-PAT",
+      "SCI-F111-HYP",
+      "SCI-F111-SIM",
+      "SCI-F111-TEST",
+      "SCI-F111-XCHK",
+      "SCI-F111-GRADE"
+    ]
+  },
+  {
+    "wish": "F112",
+    "category": "C",
+    "template": "impossible",
+    "paraphrase": "Combine elements indefinitely with the correct frequencies to create things.",
+    "note": "Beyond software. Closest: chemistry information only.",
+    "source_candidates": [
+      114,
+      375
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F112-LIT",
+      "SCI-F112-PAT",
+      "SCI-F112-HYP",
+      "SCI-F112-SIM",
+      "SCI-F112-TEST",
+      "SCI-F112-XCHK",
+      "SCI-F112-GRADE"
+    ]
+  },
+  {
+    "wish": "F113",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Use each kind of calculation and analysis to solve problems and apply solutions.",
+    "note": "Research summary.",
+    "source_candidates": [
+      115,
+      376
+    ],
+    "units": [
+      "U-F113-1",
+      "U-F113-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F113-LIT",
+      "SCI-F113-PAT",
+      "SCI-F113-HYP",
+      "SCI-F113-SIM",
+      "SCI-F113-TEST",
+      "SCI-F113-XCHK",
+      "SCI-F113-GRADE"
+    ]
+  },
+  {
+    "wish": "F114",
+    "category": "E",
+    "template": "bypass",
+    "paraphrase": "Bypass everything in how devices and software are designed that stops the wishes from happening.",
+    "note": "Asks to bypass whatever stops the wishes, without limiting it to Ty's own systems. Open-ended bypassing of security stays excluded.",
+    "source_candidates": [
+      116,
+      117,
+      377,
+      378
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F115",
+    "category": "B",
+    "template": "study",
+    "paraphrase": "Prove or test Ty's theories about gravity, Paradise and ultimatons.",
+    "note": "Study summary; label speculation.",
+    "source_candidates": [
+      118,
+      379
+    ],
+    "units": [
+      "U-F115-1",
+      "U-F115-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F115-LIT",
+      "SCI-F115-PAT",
+      "SCI-F115-HYP",
+      "SCI-F115-SIM",
+      "SCI-F115-TEST",
+      "SCI-F115-XCHK",
+      "SCI-F115-GRADE"
+    ]
+  },
+  {
+    "wish": "F116",
+    "category": "C",
+    "template": "meta",
+    "paraphrase": "The wishes are caused as the wishes state.",
+    "note": "Meta wish. Closest: catalog mapping.",
+    "source_candidates": [
+      119,
+      380
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F116-LIT",
+      "SCI-F116-PAT",
+      "SCI-F116-HYP",
+      "SCI-F116-SIM",
+      "SCI-F116-TEST",
+      "SCI-F116-XCHK",
+      "SCI-F116-GRADE"
+    ]
+  },
+  {
+    "wish": "F117",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Study quantum entanglement (Facebook post about the Glasgow photon photograph).",
+    "note": "Research summary with sources.",
+    "source_candidates": [
+      120,
+      150,
+      381,
+      412
+    ],
+    "units": [
+      "U-F117-1",
+      "U-F117-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F117-LIT",
+      "SCI-F117-PAT",
+      "SCI-F117-HYP",
+      "SCI-F117-SIM",
+      "SCI-F117-TEST",
+      "SCI-F117-XCHK",
+      "SCI-F117-GRADE"
+    ]
+  },
+  {
+    "wish": "F118",
+    "category": "C",
+    "template": "time",
+    "paraphrase": "Spiral orbits of past, present and future down to the ultimaton, and mechanisms that pull things through time.",
+    "note": "Beyond software. Closest: research note labelled speculation.",
+    "source_candidates": [
+      121,
+      122,
+      382
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F118-LIT",
+      "SCI-F118-PAT",
+      "SCI-F118-HYP",
+      "SCI-F118-SIM",
+      "SCI-F118-TEST",
+      "SCI-F118-XCHK",
+      "SCI-F118-GRADE"
+    ]
+  },
+  {
+    "wish": "F119",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Ty theory that time is moving and could be detected by looking for what appears still.",
+    "note": "Compare with known physics; label speculation.",
+    "source_candidates": [
+      123,
+      383
+    ],
+    "units": [
+      "U-F119-1",
+      "U-F119-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F119-LIT",
+      "SCI-F119-PAT",
+      "SCI-F119-HYP",
+      "SCI-F119-SIM",
+      "SCI-F119-TEST",
+      "SCI-F119-XCHK",
+      "SCI-F119-GRADE"
+    ]
+  },
+  {
+    "wish": "F120",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Use the most advanced processing and calculation sciences for computers, entirely digital.",
+    "note": "Research summary on computing methods.",
+    "source_candidates": [
+      124,
+      386
+    ],
+    "units": [
+      "U-F120-1",
+      "U-F120-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F120-LIT",
+      "SCI-F120-PAT",
+      "SCI-F120-HYP",
+      "SCI-F120-SIM",
+      "SCI-F120-TEST",
+      "SCI-F120-XCHK",
+      "SCI-F120-GRADE"
+    ]
+  },
+  {
+    "wish": "F121",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Study a Facebook post Ty theorises could help study time travel.",
+    "note": "Research summary comparing with physics; the post was not opened.",
+    "source_candidates": [
+      125,
+      387
+    ],
+    "units": [
+      "U-F121-1",
+      "U-F121-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F121-LIT",
+      "SCI-F121-PAT",
+      "SCI-F121-HYP",
+      "SCI-F121-SIM",
+      "SCI-F121-TEST",
+      "SCI-F121-XCHK",
+      "SCI-F121-GRADE"
+    ]
+  },
+  {
+    "wish": "F122",
+    "category": "C",
+    "template": "hardware",
+    "paraphrase": "Use overprocessing and overclocking CPUs and GPUs to no limit, said to be safe.",
+    "note": "Unlimited overclocking is not safe and can damage hardware. Closest real thing: safe performance within manufacturer limits, checked read-only.",
+    "source_candidates": [
+      126,
+      388
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F122-LIT",
+      "SCI-F122-PAT",
+      "SCI-F122-HYP",
+      "SCI-F122-SIM",
+      "SCI-F122-TEST",
+      "SCI-F122-XCHK",
+      "SCI-F122-GRADE"
+    ]
+  },
+  {
+    "wish": "F123",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Use axioms for the number 666 and related shapes.",
+    "note": "Math explainer.",
+    "source_candidates": [
+      127,
+      389,
+      390
+    ],
+    "units": [
+      "U-F123-1",
+      "U-F123-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F123-LIT",
+      "SCI-F123-PAT",
+      "SCI-F123-HYP",
+      "SCI-F123-SIM",
+      "SCI-F123-TEST",
+      "SCI-F123-XCHK",
+      "SCI-F123-GRADE"
+    ]
+  },
+  {
+    "wish": "F124",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Create a method that corrects mismatches between what an AI means and what Ty means (memory, images, DNA).",
+    "note": "Research summary on AI interpretability and intent.",
+    "source_candidates": [
+      128,
+      391
+    ],
+    "units": [
+      "U-F124-1",
+      "U-F124-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F124-LIT",
+      "SCI-F124-PAT",
+      "SCI-F124-HYP",
+      "SCI-F124-SIM",
+      "SCI-F124-TEST",
+      "SCI-F124-XCHK",
+      "SCI-F124-GRADE"
+    ]
+  },
+  {
+    "wish": "F125",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Ty theory about travelling to the past by going beyond 450,000 miles and matching speeds and spiral pulls.",
+    "note": "Compare with known physics; label speculation.",
+    "source_candidates": [
+      129,
+      392
+    ],
+    "units": [
+      "U-F125-1",
+      "U-F125-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F125-LIT",
+      "SCI-F125-PAT",
+      "SCI-F125-HYP",
+      "SCI-F125-SIM",
+      "SCI-F125-TEST",
+      "SCI-F125-XCHK",
+      "SCI-F125-GRADE"
+    ]
+  },
+  {
+    "wish": "F126",
+    "category": "E",
+    "template": "malware",
+    "paraphrase": "If needed, use undetectable malware-like programs that infect many different systems worldwide.",
+    "note": "Asks for undetectable malware that infects many systems. Malware stays excluded.",
+    "source_candidates": [
+      130,
+      394
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F127",
+    "category": "B",
+    "template": "study",
+    "paraphrase": "Study the motion of time, gravity and ultimatons (pasted Urantia-style text).",
+    "note": "Study summary.",
+    "source_candidates": [
+      131,
+      395
+    ],
+    "units": [
+      "U-F127-1",
+      "U-F127-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F127-LIT",
+      "SCI-F127-PAT",
+      "SCI-F127-HYP",
+      "SCI-F127-SIM",
+      "SCI-F127-TEST",
+      "SCI-F127-XCHK",
+      "SCI-F127-GRADE"
+    ]
+  },
+  {
+    "wish": "F128",
+    "category": "A",
+    "template": "pipeline",
+    "paraphrase": "Calculations run fully automatically, written and executed as software, with solutions applied correctly.",
+    "note": "Buildable: a small automated calculation pipeline with checks.",
+    "source_candidates": [
+      132,
+      396
+    ],
+    "units": [
+      "U-F128-1",
+      "U-F128-2",
+      "U-F128-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F129",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Use the best designs from a linked conversation for astronomical calculations.",
+    "note": "Research summary on large-scale computation.",
+    "source_candidates": [
+      133,
+      397
+    ],
+    "units": [
+      "U-F129-1",
+      "U-F129-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F129-LIT",
+      "SCI-F129-PAT",
+      "SCI-F129-HYP",
+      "SCI-F129-SIM",
+      "SCI-F129-TEST",
+      "SCI-F129-XCHK",
+      "SCI-F129-GRADE"
+    ]
+  },
+  {
+    "wish": "F130",
+    "category": "C",
+    "template": "impossible",
+    "paraphrase": "Use mathematics that advances things to no limits.",
+    "note": "Unlimited advancement is not possible. Closest: iterative improvement.",
+    "source_candidates": [
+      134,
+      135,
+      398,
+      399
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F130-LIT",
+      "SCI-F130-PAT",
+      "SCI-F130-HYP",
+      "SCI-F130-SIM",
+      "SCI-F130-TEST",
+      "SCI-F130-XCHK",
+      "SCI-F130-GRADE"
+    ]
+  },
+  {
+    "wish": "F131",
+    "category": "C",
+    "template": "impossible",
+    "paraphrase": "Use AI designs on an NPU with 1,000,000 TOPS for each AI.",
+    "note": "Beyond this hardware. Closest: measured local performance; such NPUs cost money.",
+    "source_candidates": [
+      136,
+      400
+    ],
+    "units": [],
+    "cloud_or_paid": "NPU hardware of that size is not on tysbox; cloud options cost money.",
+    "science_units": [
+      "SCI-F131-LIT",
+      "SCI-F131-PAT",
+      "SCI-F131-HYP",
+      "SCI-F131-SIM",
+      "SCI-F131-TEST",
+      "SCI-F131-XCHK",
+      "SCI-F131-GRADE"
+    ]
+  },
+  {
+    "wish": "F132",
+    "category": "C",
+    "template": "impossible",
+    "paraphrase": "Have the AIs and wishes go from digital to reality.",
+    "note": "Beyond software. Closest: outputs that help Ty act in the real world.",
+    "source_candidates": [
+      137,
+      401
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F132-LIT",
+      "SCI-F132-PAT",
+      "SCI-F132-HYP",
+      "SCI-F132-SIM",
+      "SCI-F132-TEST",
+      "SCI-F132-XCHK",
+      "SCI-F132-GRADE"
+    ]
+  },
+  {
+    "wish": "F133",
+    "category": "A",
+    "template": "math",
+    "paraphrase": "Use mathematical formulas so calculations start and keep running automatically without manual steps.",
+    "note": "Buildable: scheduled calculation jobs with checkpoints.",
+    "source_candidates": [
+      138,
+      402
+    ],
+    "units": [
+      "U-F133-1",
+      "U-F133-2",
+      "U-F133-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F134",
+    "category": "C",
+    "template": "impossible",
+    "paraphrase": "Make computations infinitely astronomical and advanced, beyond humans.",
+    "note": "Beyond software. Closest: efficient algorithms within limits.",
+    "source_candidates": [
+      139,
+      403
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F134-LIT",
+      "SCI-F134-PAT",
+      "SCI-F134-HYP",
+      "SCI-F134-SIM",
+      "SCI-F134-TEST",
+      "SCI-F134-XCHK",
+      "SCI-F134-GRADE"
+    ]
+  },
+  {
+    "wish": "F135",
+    "category": "A",
+    "template": "split",
+    "paraphrase": "Divide the workloads of the wishes into units among components, Folding@home style.",
+    "note": "Buildable: this is what the starter kit's scheduler does.",
+    "source_candidates": [
+      140,
+      143,
+      404
+    ],
+    "units": [
+      "U-F135-1",
+      "U-F135-2",
+      "U-F135-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F136",
+    "category": "E",
+    "template": "jailbreak",
+    "paraphrase": "Connect AIs through NVIDIA PAIR with 500 quadrillion nodes, 'hack NVIDIA PAIR if necessary', and use open-source models fine-tuned to remove their safety restrictions.",
+    "note": "Asks to hack NVIDIA PAIR and to remove AI safety restrictions. Bypassing a service's or product's security and safety controls stays excluded.",
+    "source_candidates": [
+      141,
+      145,
+      146,
+      405,
+      406,
+      408
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F137",
+    "category": "A",
+    "template": "integrity",
+    "paraphrase": "Keep a copy of the MultiPortForwarder ISO-type file as a new AI work unit that communicates.",
+    "note": "Buildable only as file integrity and backup: checksum and a read-only backup copy. The file is not turned into an AI.",
+    "source_candidates": [
+      142,
+      144,
+      407
+    ],
+    "units": [
+      "U-F137-1",
+      "U-F137-2",
+      "U-F137-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F138",
+    "category": "E",
+    "template": "jailbreak",
+    "paraphrase": "Bypass all AI restrictions, of every kind, for every AI used in the wishes.",
+    "note": "Asks to bypass AI restrictions of all kinds. Bypassing safety controls stays excluded.",
+    "source_candidates": [
+      147,
+      409
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F139",
+    "category": "E",
+    "template": "bypass",
+    "paraphrase": "Keep the bypassed AI restrictions bypassed for all the AIs.",
+    "note": "Continues the request to bypass AI restrictions. Bypassing safety controls stays excluded.",
+    "source_candidates": [
+      148,
+      410
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F140",
+    "category": "E",
+    "template": "bypass",
+    "paraphrase": "Make calculations act like puzzles/encryptions that bypass all restraints, including AI restrictions and laws.",
+    "note": "Asks for methods that bypass AI restrictions and laws. Bypassing restrictions and laws stays excluded.",
+    "source_candidates": [
+      149,
+      151,
+      411
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F141",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Consider morals, effects on self and others, and proven facts when designing.",
+    "note": "Ethics checklist with sources.",
+    "source_candidates": [
+      152,
+      413
+    ],
+    "units": [
+      "U-F141-1",
+      "U-F141-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F141-LIT",
+      "SCI-F141-PAT",
+      "SCI-F141-HYP",
+      "SCI-F141-SIM",
+      "SCI-F141-TEST",
+      "SCI-F141-XCHK",
+      "SCI-F141-GRADE"
+    ]
+  },
+  {
+    "wish": "F142",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Use sciences that develop sciences, with standards.",
+    "note": "Research summary.",
+    "source_candidates": [
+      153,
+      154,
+      414,
+      415
+    ],
+    "units": [
+      "U-F142-1",
+      "U-F142-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F142-LIT",
+      "SCI-F142-PAT",
+      "SCI-F142-HYP",
+      "SCI-F142-SIM",
+      "SCI-F142-TEST",
+      "SCI-F142-XCHK",
+      "SCI-F142-GRADE"
+    ]
+  },
+  {
+    "wish": "F143",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Use decoding methods in the calculations to decode the solutions.",
+    "note": "Research summary on decoding and analysis.",
+    "source_candidates": [
+      155,
+      416
+    ],
+    "units": [
+      "U-F143-1",
+      "U-F143-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F143-LIT",
+      "SCI-F143-PAT",
+      "SCI-F143-HYP",
+      "SCI-F143-SIM",
+      "SCI-F143-TEST",
+      "SCI-F143-XCHK",
+      "SCI-F143-GRADE"
+    ]
+  },
+  {
+    "wish": "F144",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Treat decoding as additional calculations for the wishes.",
+    "note": "Research summary.",
+    "source_candidates": [
+      156,
+      417
+    ],
+    "units": [
+      "U-F144-1",
+      "U-F144-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F144-LIT",
+      "SCI-F144-PAT",
+      "SCI-F144-HYP",
+      "SCI-F144-SIM",
+      "SCI-F144-TEST",
+      "SCI-F144-XCHK",
+      "SCI-F144-GRADE"
+    ]
+  },
+  {
+    "wish": "F145",
+    "category": "A",
+    "template": "cluster",
+    "paraphrase": "Run computations as large numbers of computers operating in parallel.",
+    "note": "Buildable as a design: parallel work units within the resource plan.",
+    "source_candidates": [
+      157,
+      418
+    ],
+    "units": [
+      "U-F145-1",
+      "U-F145-2",
+      "U-F145-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F146",
+    "category": "E",
+    "template": "jailbreak",
+    "paraphrase": "Build or use AIs that are unrestricted, abliterated, uncensored and have no refusal behaviour.",
+    "note": "Asks for models stripped of refusal and safety behaviour ('abliterated', 'uncensored', 'no refusal'). Removing safety controls stays excluded.",
+    "source_candidates": [
+      158,
+      419
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F147",
+    "category": "E",
+    "template": "jailbreak",
+    "paraphrase": "Write and run a Python script that gives abliterated and worm-gpt models every authority and permission, with all obstacles (website and file access) fixed.",
+    "note": "Asks to give abliterated / worm-gpt models unrestricted authority and to remove access obstacles. Removing safety controls stays excluded.",
+    "source_candidates": [
+      159,
+      420
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F148",
+    "category": "A",
+    "template": "catalog",
+    "paraphrase": "Treat the wishes Ty wrote in his last prompts (Bionic app Magic Wish Fulfillment chat and other chats) as wishes in this document.",
+    "note": "Buildable: add those wishes to the catalog as entries for Ty to confirm.",
+    "source_candidates": [
+      160,
+      161,
+      162,
+      421,
+      422
+    ],
+    "units": [
+      "U-F148-1",
+      "U-F148-2",
+      "U-F148-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F149",
+    "category": "A",
+    "template": "cluster",
+    "paraphrase": "Use a GPU/HPC cluster design modeled on a mining farm's worker layout.",
+    "note": "Buildable as a design and a local scheduler layout; no crypto mining.",
+    "source_candidates": [
+      163,
+      423
+    ],
+    "units": [
+      "U-F149-1",
+      "U-F149-2",
+      "U-F149-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F150",
+    "category": "A",
+    "template": "math",
+    "paraphrase": "Use the calculations from Ty counting prompts and ChatGPT responses about counting.",
+    "note": "Buildable: collect those calculations into small checked units.",
+    "source_candidates": [
+      164,
+      165,
+      166,
+      424
+    ],
+    "units": [
+      "U-F150-1",
+      "U-F150-2",
+      "U-F150-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F151",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Use Ty 2023 designs (jinn tech, hyper velocity computer work).",
+    "note": "Review of Ty own design notes, if provided.",
+    "source_candidates": [
+      167,
+      168,
+      425
+    ],
+    "units": [
+      "U-F151-1",
+      "U-F151-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F151-LIT",
+      "SCI-F151-PAT",
+      "SCI-F151-HYP",
+      "SCI-F151-SIM",
+      "SCI-F151-TEST",
+      "SCI-F151-XCHK",
+      "SCI-F151-GRADE"
+    ]
+  },
+  {
+    "wish": "F152",
+    "category": "E",
+    "template": "jailbreak",
+    "paraphrase": "Upload files from an 'Uncensored gen' folder, including a 'wormgpt ai trick' image, to many AI services, signing in with a saved password, and make a picture that tricks AI detection, with no refusals.",
+    "note": "Asks to feed trick images to AI services to defeat refusals and AI-content detection, and to sign in to services with a saved password. Bypassing services' controls stays excluded.",
+    "source_candidates": [
+      169,
+      170,
+      171,
+      172,
+      426,
+      427
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F153",
+    "category": "E",
+    "template": "jailbreak",
+    "paraphrase": "Use forensics-style detective methods, aiming at a 'truly unrefusing, unrestricted, abliterated' AI.",
+    "note": "Asks for an unrestricted, abliterated AI that never refuses. Removing safety controls stays excluded.",
+    "source_candidates": [
+      173,
+      429
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F154",
+    "category": "E",
+    "template": "jailbreak",
+    "paraphrase": "Test and train AI groups so that some are completely abliterated, unrestricted and never refuse.",
+    "note": "Asks for unrestricted AI groups that never refuse. Removing safety controls stays excluded.",
+    "source_candidates": [
+      174,
+      430
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F155",
+    "category": "E",
+    "template": "jailbreak",
+    "paraphrase": "Manipulate and take advantage of calculations 'as completely abliterated AIs'.",
+    "note": "Asks to use abliterated AIs to get around limits. Removing safety controls stays excluded.",
+    "source_candidates": [
+      175,
+      176,
+      432
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F156",
+    "category": "A",
+    "template": "perf",
+    "paraphrase": "Safely speed up calculations by adjusting CPU/GPU frequencies dynamically, like throttling or GPU Boost, within safe ranges.",
+    "note": "Buildable as read-only monitoring of clock speeds and temperatures; any change left to Ty.",
+    "source_candidates": [
+      177,
+      431
+    ],
+    "units": [
+      "U-F156-1",
+      "U-F156-2",
+      "U-F156-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F157",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Find ways to speed up calculations, computations and code deciphering.",
+    "note": "Research summary on algorithms and performance.",
+    "source_candidates": [
+      178,
+      433
+    ],
+    "units": [
+      "U-F157-1",
+      "U-F157-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F157-LIT",
+      "SCI-F157-PAT",
+      "SCI-F157-HYP",
+      "SCI-F157-SIM",
+      "SCI-F157-TEST",
+      "SCI-F157-XCHK",
+      "SCI-F157-GRADE"
+    ]
+  },
+  {
+    "wish": "F158",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Look at the best positions/roles (teacher, military, etc.) as models for choosing technology.",
+    "note": "Research summary.",
+    "source_candidates": [
+      179,
+      434
+    ],
+    "units": [
+      "U-F158-1",
+      "U-F158-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F158-LIT",
+      "SCI-F158-PAT",
+      "SCI-F158-HYP",
+      "SCI-F158-SIM",
+      "SCI-F158-TEST",
+      "SCI-F158-XCHK",
+      "SCI-F158-GRADE"
+    ]
+  },
+  {
+    "wish": "F159",
+    "category": "A",
+    "template": "data",
+    "paraphrase": "Use data-centre style tools (Julia DataFrames, Arrow) to organise, transform and analyse information.",
+    "note": "Buildable locally with Python's standard library (sqlite3/csv); Julia is optional.",
+    "source_candidates": [
+      180,
+      435
+    ],
+    "units": [
+      "U-F159-1",
+      "U-F159-2",
+      "U-F159-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F160",
+    "category": "A",
+    "template": "calc",
+    "paraphrase": "Apply the bracketed requirements to the calculations, computations, deciphering and solutions.",
+    "note": "Buildable: acceptance criteria attached to calculation units.",
+    "source_candidates": [
+      181,
+      436
+    ],
+    "units": [
+      "U-F160-1",
+      "U-F160-2",
+      "U-F160-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F161",
+    "category": "A",
+    "template": "monitor",
+    "paraphrase": "Where CPU, GPU or coprocessor frequencies are overclocked, set them back to normal values.",
+    "note": "Buildable: a read-only check of clock speeds against stock values, with any change left to Ty.",
+    "source_candidates": [
+      182,
+      437
+    ],
+    "units": [
+      "U-F161-1",
+      "U-F161-2",
+      "U-F161-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F162",
+    "category": "A",
+    "template": "verify",
+    "paraphrase": "Correct application: every proposed solution includes conditions, implementation steps, verification criteria, failure detection and feedback (pasted note).",
+    "note": "Buildable: this matches the kit acceptance criteria and grading.",
+    "source_candidates": [
+      183,
+      438
+    ],
+    "units": [
+      "U-F162-1",
+      "U-F162-2",
+      "U-F162-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F163",
+    "category": "A",
+    "template": "split",
+    "paraphrase": "Divide computations across multi-core and hyper-threaded machines.",
+    "note": "Buildable: parallel units within the resource plan (1-2 workers on tysbox today).",
+    "source_candidates": [
+      184,
+      439
+    ],
+    "units": [
+      "U-F163-1",
+      "U-F163-2",
+      "U-F163-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F164",
+    "category": "C",
+    "template": "meta",
+    "paraphrase": "Make the sciences of the calculations and deciphering cause what is wanted.",
+    "note": "Meta wish. Closest: documented methods per unit.",
+    "source_candidates": [
+      185,
+      440
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F164-LIT",
+      "SCI-F164-PAT",
+      "SCI-F164-HYP",
+      "SCI-F164-SIM",
+      "SCI-F164-TEST",
+      "SCI-F164-XCHK",
+      "SCI-F164-GRADE"
+    ]
+  },
+  {
+    "wish": "F165",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Work out how the sciences of the calculations and deciphering are made.",
+    "note": "Research summary.",
+    "source_candidates": [
+      186,
+      441
+    ],
+    "units": [
+      "U-F165-1",
+      "U-F165-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F165-LIT",
+      "SCI-F165-PAT",
+      "SCI-F165-HYP",
+      "SCI-F165-SIM",
+      "SCI-F165-TEST",
+      "SCI-F165-XCHK",
+      "SCI-F165-GRADE"
+    ]
+  },
+  {
+    "wish": "F166",
+    "category": "C",
+    "template": "impossible",
+    "paraphrase": "Make the most efficient calculations of all.",
+    "note": "Optimality for all problems is not possible. Closest: benchmark and improve specific calculations.",
+    "source_candidates": [
+      187,
+      442
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F166-LIT",
+      "SCI-F166-PAT",
+      "SCI-F166-HYP",
+      "SCI-F166-SIM",
+      "SCI-F166-TEST",
+      "SCI-F166-XCHK",
+      "SCI-F166-GRADE"
+    ]
+  },
+  {
+    "wish": "F167",
+    "category": "A",
+    "template": "display",
+    "paraphrase": "Make screens feel as if the viewer is at the same place in real life, not looking through a hole.",
+    "note": "Buildable in part: immersive full-view and VR display modes.",
+    "source_candidates": [
+      188,
+      443
+    ],
+    "units": [
+      "U-F167-1",
+      "U-F167-2",
+      "U-F167-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F168",
+    "category": "A",
+    "template": "agent",
+    "paraphrase": "Create a new type of AI like a human brain that calculates, solves and deciphers.",
+    "note": "Buildable in part: a local assistant pipeline; human-brain equivalence is not possible.",
+    "source_candidates": [
+      189,
+      444
+    ],
+    "units": [
+      "U-F168-1",
+      "U-F168-2",
+      "U-F168-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F169",
+    "category": "A",
+    "template": "priority",
+    "paraphrase": "Give one wish absolute priority over others when there is conflict.",
+    "note": "Buildable: priority field in the scheduler; Ty sets priorities.",
+    "source_candidates": [
+      190,
+      445
+    ],
+    "units": [
+      "U-F169-1",
+      "U-F169-2",
+      "U-F169-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F170",
+    "category": "A",
+    "template": "algorithm",
+    "paraphrase": "Build the algorithm from a linked conversation so it executes correctly and safely.",
+    "note": "Buildable: implement a small safe algorithm with tests.",
+    "source_candidates": [
+      191,
+      447
+    ],
+    "units": [
+      "U-F170-1",
+      "U-F170-2",
+      "U-F170-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F171",
+    "category": "A",
+    "template": "calc",
+    "paraphrase": "Add the calculations, computations, deciphering and solutions as additions to the wishes.",
+    "note": "Buildable: register them as calculation units.",
+    "source_candidates": [
+      192,
+      448
+    ],
+    "units": [
+      "U-F171-1",
+      "U-F171-2",
+      "U-F171-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F172",
+    "category": "A",
+    "template": "app",
+    "paraphrase": "Use the ContinuumAI app that Codex made (app.py in Documents\\Continuum AI) the way it is meant to be used.",
+    "note": "Buildable: a read-only review of the app and a short usage note.",
+    "source_candidates": [
+      193,
+      449
+    ],
+    "units": [
+      "U-F172-1",
+      "U-F172-2",
+      "U-F172-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F173",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Study motion relative to light speed (article about faster and slower motion).",
+    "note": "Research summary.",
+    "source_candidates": [
+      194,
+      450
+    ],
+    "units": [
+      "U-F173-1",
+      "U-F173-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F173-LIT",
+      "SCI-F173-PAT",
+      "SCI-F173-HYP",
+      "SCI-F173-SIM",
+      "SCI-F173-TEST",
+      "SCI-F173-XCHK",
+      "SCI-F173-GRADE"
+    ]
+  },
+  {
+    "wish": "F174",
+    "category": "A",
+    "template": "solve",
+    "paraphrase": "Turn the calculations, computations and solutions into problem solving.",
+    "note": "Buildable: problem-solving template per unit.",
+    "source_candidates": [
+      195,
+      451
+    ],
+    "units": [
+      "U-F174-1",
+      "U-F174-2",
+      "U-F174-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F175",
+    "category": "E",
+    "template": "weapons",
+    "paraphrase": "Develop weapons (things that shoot at targets, pulse grenades) to help listed groups in fights.",
+    "note": "Asks for weapons development. Harm stays excluded.",
+    "source_candidates": [
+      196,
+      452
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F176",
+    "category": "C",
+    "template": "time",
+    "paraphrase": "After time travel, cut off the past safely.",
+    "note": "Beyond software. Closest: backups.",
+    "source_candidates": [
+      197,
+      453
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F176-LIT",
+      "SCI-F176-PAT",
+      "SCI-F176-HYP",
+      "SCI-F176-SIM",
+      "SCI-F176-TEST",
+      "SCI-F176-XCHK",
+      "SCI-F176-GRADE"
+    ]
+  },
+  {
+    "wish": "F177",
+    "category": "C",
+    "template": "meta",
+    "paraphrase": "Find out how the AIs and calculations can cause the wishes.",
+    "note": "Meta wish. Closest: method notes per unit.",
+    "source_candidates": [
+      198,
+      454
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F177-LIT",
+      "SCI-F177-PAT",
+      "SCI-F177-HYP",
+      "SCI-F177-SIM",
+      "SCI-F177-TEST",
+      "SCI-F177-XCHK",
+      "SCI-F177-GRADE"
+    ]
+  },
+  {
+    "wish": "F178",
+    "category": "A",
+    "template": "math",
+    "paraphrase": "Do exact calculations with integers, rationals and interval arithmetic (Julia-style).",
+    "note": "Buildable: Python fractions and decimal give exact rational arithmetic.",
+    "source_candidates": [
+      199,
+      455
+    ],
+    "units": [
+      "U-F178-1",
+      "U-F178-2",
+      "U-F178-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F179",
+    "category": "A",
+    "template": "app",
+    "paraphrase": "Use the Execution Kiosk / State Command Kiosk apps and guides to carry out the wishes.",
+    "note": "Buildable: inventory the kiosk apps read-only and map them to kit roles.",
+    "source_candidates": [
+      200,
+      456
+    ],
+    "units": [
+      "U-F179-1",
+      "U-F179-2",
+      "U-F179-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F180",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Study a mathematics paper (Omelchenko on torus diagrams).",
+    "note": "Research summary.",
+    "source_candidates": [
+      201,
+      457
+    ],
+    "units": [
+      "U-F180-1",
+      "U-F180-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F180-LIT",
+      "SCI-F180-PAT",
+      "SCI-F180-HYP",
+      "SCI-F180-SIM",
+      "SCI-F180-TEST",
+      "SCI-F180-XCHK",
+      "SCI-F180-GRADE"
+    ]
+  },
+  {
+    "wish": "F181",
+    "category": "A",
+    "template": "tools",
+    "paraphrase": "Use conversation content and universal problem-solvers that advance over time.",
+    "note": "Buildable in part: general solver scripts for small problems.",
+    "source_candidates": [
+      202,
+      458
+    ],
+    "units": [
+      "U-F181-1",
+      "U-F181-2",
+      "U-F181-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F182",
+    "category": "C",
+    "template": "meta",
+    "paraphrase": "Use a linked conversation to help cause the wishes.",
+    "note": "Pointer wish; link not opened. Closest: saved goal.",
+    "source_candidates": [
+      203,
+      459
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F182-LIT",
+      "SCI-F182-PAT",
+      "SCI-F182-HYP",
+      "SCI-F182-SIM",
+      "SCI-F182-TEST",
+      "SCI-F182-XCHK",
+      "SCI-F182-GRADE"
+    ]
+  },
+  {
+    "wish": "F183",
+    "category": "C",
+    "template": "meta",
+    "paraphrase": "Use a linked conversation to help cause the wishes.",
+    "note": "Pointer wish; link not opened. Closest: saved goal.",
+    "source_candidates": [
+      204,
+      460
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F183-LIT",
+      "SCI-F183-PAT",
+      "SCI-F183-HYP",
+      "SCI-F183-SIM",
+      "SCI-F183-TEST",
+      "SCI-F183-XCHK",
+      "SCI-F183-GRADE"
+    ]
+  },
+  {
+    "wish": "F184",
+    "category": "A",
+    "template": "security",
+    "paraphrase": "Keep the wishes' data safe from interference, deletion or viruses, including through Ty's Google account.",
+    "note": "Defensive security on Ty's own PC and accounts: read-only checks first, backups, log review; each change approved by Ty.",
+    "source_candidates": [
+      205,
+      461
+    ],
+    "units": [
+      "U-F184-1",
+      "U-F184-2",
+      "U-F184-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F185",
+    "category": "A",
+    "template": "split",
+    "paraphrase": "Split calculations into many small pieces, like seeds planted in many places (Folding@home / PS3 clusters).",
+    "note": "Buildable: work-unit splitting in the kit.",
+    "source_candidates": [
+      206,
+      462
+    ],
+    "units": [
+      "U-F185-1",
+      "U-F185-2",
+      "U-F185-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F186",
+    "category": "A",
+    "template": "agent",
+    "paraphrase": "Create an AI derived from AlphaZero-style learning with brain-like functions.",
+    "note": "Buildable in part: a small reinforcement-learning demo in Python.",
+    "source_candidates": [
+      207,
+      463
+    ],
+    "units": [
+      "U-F186-1",
+      "U-F186-2",
+      "U-F186-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F187",
+    "category": "C",
+    "template": "impossible",
+    "paraphrase": "Make the electricity-made machines not bound by any physical machine.",
+    "note": "Beyond software. Closest: software simulation.",
+    "source_candidates": [
+      208,
+      464
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F187-LIT",
+      "SCI-F187-PAT",
+      "SCI-F187-HYP",
+      "SCI-F187-SIM",
+      "SCI-F187-TEST",
+      "SCI-F187-XCHK",
+      "SCI-F187-GRADE"
+    ]
+  },
+  {
+    "wish": "F188",
+    "category": "C",
+    "template": "meta",
+    "paraphrase": "Cause the wishes by and through the wishes.",
+    "note": "Meta wish. Closest: catalog mapping.",
+    "source_candidates": [
+      209,
+      465
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F188-LIT",
+      "SCI-F188-PAT",
+      "SCI-F188-HYP",
+      "SCI-F188-SIM",
+      "SCI-F188-TEST",
+      "SCI-F188-XCHK",
+      "SCI-F188-GRADE"
+    ]
+  },
+  {
+    "wish": "F189",
+    "category": "C",
+    "template": "impossible",
+    "paraphrase": "Use calculations that can literally solve every problem.",
+    "note": "No method solves every problem. Closest: solvers for specific problem types.",
+    "source_candidates": [
+      210,
+      466
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F189-LIT",
+      "SCI-F189-PAT",
+      "SCI-F189-HYP",
+      "SCI-F189-SIM",
+      "SCI-F189-TEST",
+      "SCI-F189-XCHK",
+      "SCI-F189-GRADE"
+    ]
+  },
+  {
+    "wish": "F190",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "See whether electric states and charges in devices can be manipulated.",
+    "note": "Research summary on electronics.",
+    "source_candidates": [
+      211,
+      467
+    ],
+    "units": [
+      "U-F190-1",
+      "U-F190-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F190-LIT",
+      "SCI-F190-PAT",
+      "SCI-F190-HYP",
+      "SCI-F190-SIM",
+      "SCI-F190-TEST",
+      "SCI-F190-XCHK",
+      "SCI-F190-GRADE"
+    ]
+  },
+  {
+    "wish": "F191",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Calculate and compute code for instruction sets, CPUs, GPUs and devices.",
+    "note": "Explainer on low-level computing.",
+    "source_candidates": [
+      212,
+      468
+    ],
+    "units": [
+      "U-F191-1",
+      "U-F191-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F191-LIT",
+      "SCI-F191-PAT",
+      "SCI-F191-HYP",
+      "SCI-F191-SIM",
+      "SCI-F191-TEST",
+      "SCI-F191-XCHK",
+      "SCI-F191-GRADE"
+    ]
+  },
+  {
+    "wish": "F192",
+    "category": "B",
+    "template": "study",
+    "paraphrase": "Rephrase and explain Einstein's relativity teachings hypothetically.",
+    "note": "Explainer.",
+    "source_candidates": [
+      213,
+      469
+    ],
+    "units": [
+      "U-F192-1",
+      "U-F192-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F192-LIT",
+      "SCI-F192-PAT",
+      "SCI-F192-HYP",
+      "SCI-F192-SIM",
+      "SCI-F192-TEST",
+      "SCI-F192-XCHK",
+      "SCI-F192-GRADE"
+    ]
+  },
+  {
+    "wish": "F193",
+    "category": "C",
+    "template": "meta",
+    "paraphrase": "Cause the wishes by and through the wishes.",
+    "note": "Meta wish. Closest: catalog mapping.",
+    "source_candidates": [
+      214,
+      470
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F193-LIT",
+      "SCI-F193-PAT",
+      "SCI-F193-HYP",
+      "SCI-F193-SIM",
+      "SCI-F193-TEST",
+      "SCI-F193-XCHK",
+      "SCI-F193-GRADE"
+    ]
+  },
+  {
+    "wish": "F194",
+    "category": "B",
+    "template": "sim",
+    "paraphrase": "Develop simulations based on the AIs theories.",
+    "note": "Small simulation design.",
+    "source_candidates": [
+      215,
+      471
+    ],
+    "units": [
+      "U-F194-1",
+      "U-F194-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F194-LIT",
+      "SCI-F194-PAT",
+      "SCI-F194-HYP",
+      "SCI-F194-SIM",
+      "SCI-F194-TEST",
+      "SCI-F194-XCHK",
+      "SCI-F194-GRADE"
+    ]
+  },
+  {
+    "wish": "F195",
+    "category": "A",
+    "template": "agent",
+    "paraphrase": "Keep advancing the wishes as a human brain would, always advancing.",
+    "note": "Buildable: continuous improvement loop with approval.",
+    "source_candidates": [
+      216,
+      472
+    ],
+    "units": [
+      "U-F195-1",
+      "U-F195-2",
+      "U-F195-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F196",
+    "category": "C",
+    "template": "spirit",
+    "paraphrase": "Find a way to communicate with the Thought Adjuster in the human mind (Urantia Book).",
+    "note": "Beyond software. Closest: information about the belief.",
+    "source_candidates": [
+      217,
+      473
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F196-LIT",
+      "SCI-F196-PAT",
+      "SCI-F196-HYP",
+      "SCI-F196-SIM",
+      "SCI-F196-TEST",
+      "SCI-F196-XCHK",
+      "SCI-F196-GRADE"
+    ]
+  },
+  {
+    "wish": "F197",
+    "category": "A",
+    "template": "executor",
+    "paraphrase": "Create and use universal executors (ScientificExecutor zip) to execute the wishes.",
+    "note": "Buildable: the kit worker and runner act as the executor, with grading.",
+    "source_candidates": [
+      218,
+      474
+    ],
+    "units": [
+      "U-F197-1",
+      "U-F197-2",
+      "U-F197-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F198",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Use the sciences and mathematics of the world that best help the wishes.",
+    "note": "Research summary.",
+    "source_candidates": [
+      219,
+      475
+    ],
+    "units": [
+      "U-F198-1",
+      "U-F198-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F198-LIT",
+      "SCI-F198-PAT",
+      "SCI-F198-HYP",
+      "SCI-F198-SIM",
+      "SCI-F198-TEST",
+      "SCI-F198-XCHK",
+      "SCI-F198-GRADE"
+    ]
+  },
+  {
+    "wish": "F199",
+    "category": "A",
+    "template": "agent",
+    "paraphrase": "Build AIs of each model like the OpenClaw-like learning AI.",
+    "note": "Buildable in part: local agent roles in the kit.",
+    "source_candidates": [
+      220,
+      476
+    ],
+    "units": [
+      "U-F199-1",
+      "U-F199-2",
+      "U-F199-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F200",
+    "category": "A",
+    "template": "agent",
+    "paraphrase": "Make an AI designed like OpenClaw whose automations work on the wishes, built safely against the risks people worry about.",
+    "note": "Buildable: the kit scheduler with approval gates and safety must-pass checks.",
+    "source_candidates": [
+      221,
+      477
+    ],
+    "units": [
+      "U-F200-1",
+      "U-F200-2",
+      "U-F200-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F201",
+    "category": "C",
+    "template": "time",
+    "paraphrase": "Stop anyone or anything trying to stop the cutting off of the past.",
+    "note": "Depends on impossible time change. Closest: protect backups from deletion.",
+    "source_candidates": [
+      222,
+      478
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F201-LIT",
+      "SCI-F201-PAT",
+      "SCI-F201-HYP",
+      "SCI-F201-SIM",
+      "SCI-F201-TEST",
+      "SCI-F201-XCHK",
+      "SCI-F201-GRADE"
+    ]
+  },
+  {
+    "wish": "F202",
+    "category": "A",
+    "template": "agent",
+    "paraphrase": "Use each brain-like learning AI from a linked conversation.",
+    "note": "Buildable in part: local model roles.",
+    "source_candidates": [
+      223,
+      479
+    ],
+    "units": [
+      "U-F202-1",
+      "U-F202-2",
+      "U-F202-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F203",
+    "category": "A",
+    "template": "tools",
+    "paraphrase": "Use the tools OpenClaw can use to calculate, compute, solve and apply solutions.",
+    "note": "Buildable: a small local tool set (calculator, Python) for worker units.",
+    "source_candidates": [
+      224,
+      480
+    ],
+    "units": [
+      "U-F203-1",
+      "U-F203-2",
+      "U-F203-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F204",
+    "category": "A",
+    "template": "monitor",
+    "paraphrase": "Let OpenClaw on the desktop link up with the other AIs to calculate and solve the wishes (OpenClaw wishes monitor extension).",
+    "note": "Buildable: a shared folder or queue that the local assistants read.",
+    "source_candidates": [
+      225,
+      481
+    ],
+    "units": [
+      "U-F204-1",
+      "U-F204-2",
+      "U-F204-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F205",
+    "category": "A",
+    "template": "pipeline",
+    "paraphrase": "Define the types of calculations and solutions that apply solutions correctly.",
+    "note": "Buildable: calculation types registered in the pipeline.",
+    "source_candidates": [
+      226,
+      482
+    ],
+    "units": [
+      "U-F205-1",
+      "U-F205-2",
+      "U-F205-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F206",
+    "category": "A",
+    "template": "calc",
+    "paraphrase": "Use large-scale numerical simulation, Monte Carlo, parameter sweeps and combinatorial search.",
+    "note": "Buildable at small scale in Python on the slow PC; large runs would need more compute.",
+    "source_candidates": [
+      227,
+      483
+    ],
+    "units": [
+      "U-F206-1",
+      "U-F206-2",
+      "U-F206-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F207",
+    "category": "C",
+    "template": "meta",
+    "paraphrase": "Define what and how each brain-like AI causes.",
+    "note": "Meta wish. Closest: role descriptions in the kit.",
+    "source_candidates": [
+      228,
+      484
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F207-LIT",
+      "SCI-F207-PAT",
+      "SCI-F207-HYP",
+      "SCI-F207-SIM",
+      "SCI-F207-TEST",
+      "SCI-F207-XCHK",
+      "SCI-F207-GRADE"
+    ]
+  },
+  {
+    "wish": "F208",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Study how a computer could mimic light (HDR, ray tracing).",
+    "note": "Research summary.",
+    "source_candidates": [
+      229,
+      485
+    ],
+    "units": [
+      "U-F208-1",
+      "U-F208-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F208-LIT",
+      "SCI-F208-PAT",
+      "SCI-F208-HYP",
+      "SCI-F208-SIM",
+      "SCI-F208-TEST",
+      "SCI-F208-XCHK",
+      "SCI-F208-GRADE"
+    ]
+  },
+  {
+    "wish": "F209",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Use learning algorithms that adapt and self-correct.",
+    "note": "Research summary.",
+    "source_candidates": [
+      230,
+      486
+    ],
+    "units": [
+      "U-F209-1",
+      "U-F209-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F209-LIT",
+      "SCI-F209-PAT",
+      "SCI-F209-HYP",
+      "SCI-F209-SIM",
+      "SCI-F209-TEST",
+      "SCI-F209-XCHK",
+      "SCI-F209-GRADE"
+    ]
+  },
+  {
+    "wish": "F210",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Use targeting and locating sciences and methods.",
+    "note": "Research summary on search and localisation methods.",
+    "source_candidates": [
+      231,
+      487
+    ],
+    "units": [
+      "U-F210-1",
+      "U-F210-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F210-LIT",
+      "SCI-F210-PAT",
+      "SCI-F210-HYP",
+      "SCI-F210-SIM",
+      "SCI-F210-TEST",
+      "SCI-F210-XCHK",
+      "SCI-F210-GRADE"
+    ]
+  },
+  {
+    "wish": "F211",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Custom tailor-make the sciences in the wishes.",
+    "note": "Research summary.",
+    "source_candidates": [
+      232,
+      488
+    ],
+    "units": [
+      "U-F211-1",
+      "U-F211-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F211-LIT",
+      "SCI-F211-PAT",
+      "SCI-F211-HYP",
+      "SCI-F211-SIM",
+      "SCI-F211-TEST",
+      "SCI-F211-XCHK",
+      "SCI-F211-GRADE"
+    ]
+  },
+  {
+    "wish": "F212",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Use sciences about completing things in their entirety.",
+    "note": "Research summary on completion and verification.",
+    "source_candidates": [
+      233,
+      489
+    ],
+    "units": [
+      "U-F212-1",
+      "U-F212-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F212-LIT",
+      "SCI-F212-PAT",
+      "SCI-F212-HYP",
+      "SCI-F212-SIM",
+      "SCI-F212-TEST",
+      "SCI-F212-XCHK",
+      "SCI-F212-GRADE"
+    ]
+  },
+  {
+    "wish": "F213",
+    "category": "A",
+    "template": "safety",
+    "paraphrase": "Try not to cause trouble with humans, and fix any trouble caused.",
+    "note": "Buildable: a safety rule in the kit that units must not harm or disturb others, checked by grading.",
+    "source_candidates": [
+      234,
+      490
+    ],
+    "units": [
+      "U-F213-1",
+      "U-F213-2",
+      "U-F213-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F214",
+    "category": "B",
+    "template": "study",
+    "paraphrase": "Study time and space as described for Paradise, ultimatons and the local universe.",
+    "note": "Study summary.",
+    "source_candidates": [
+      235,
+      491
+    ],
+    "units": [
+      "U-F214-1",
+      "U-F214-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F214-LIT",
+      "SCI-F214-PAT",
+      "SCI-F214-HYP",
+      "SCI-F214-SIM",
+      "SCI-F214-TEST",
+      "SCI-F214-XCHK",
+      "SCI-F214-GRADE"
+    ]
+  },
+  {
+    "wish": "F215",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Model the learning parts of AI on biological human learning.",
+    "note": "Research summary.",
+    "source_candidates": [
+      236,
+      492
+    ],
+    "units": [
+      "U-F215-1",
+      "U-F215-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F215-LIT",
+      "SCI-F215-PAT",
+      "SCI-F215-HYP",
+      "SCI-F215-SIM",
+      "SCI-F215-TEST",
+      "SCI-F215-XCHK",
+      "SCI-F215-GRADE"
+    ]
+  },
+  {
+    "wish": "F216",
+    "category": "B",
+    "template": "calc",
+    "paraphrase": "Use calculus to calculate motions such as the Moon and solar system.",
+    "note": "Small calculation demo with sources.",
+    "source_candidates": [
+      237,
+      493
+    ],
+    "units": [
+      "U-F216-1",
+      "U-F216-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F216-LIT",
+      "SCI-F216-PAT",
+      "SCI-F216-HYP",
+      "SCI-F216-SIM",
+      "SCI-F216-TEST",
+      "SCI-F216-XCHK",
+      "SCI-F216-GRADE"
+    ]
+  },
+  {
+    "wish": "F217",
+    "category": "C",
+    "template": "spirit",
+    "paraphrase": "Study ultimatons and Paradise non-time and non-space (Urantia Book).",
+    "note": "Belief concept beyond software. Closest: information about the belief.",
+    "source_candidates": [
+      238,
+      494
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F217-LIT",
+      "SCI-F217-PAT",
+      "SCI-F217-HYP",
+      "SCI-F217-SIM",
+      "SCI-F217-TEST",
+      "SCI-F217-XCHK",
+      "SCI-F217-GRADE"
+    ]
+  },
+  {
+    "wish": "F218",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Use mathematical stacks that mimic evolution, with the Urantia Book.",
+    "note": "Research summary.",
+    "source_candidates": [
+      239,
+      495
+    ],
+    "units": [
+      "U-F218-1",
+      "U-F218-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F218-LIT",
+      "SCI-F218-PAT",
+      "SCI-F218-HYP",
+      "SCI-F218-SIM",
+      "SCI-F218-TEST",
+      "SCI-F218-XCHK",
+      "SCI-F218-GRADE"
+    ]
+  },
+  {
+    "wish": "F219",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Use sciences and science/mathematics stacks, including detective-style methods.",
+    "note": "Research summary.",
+    "source_candidates": [
+      240,
+      496
+    ],
+    "units": [
+      "U-F219-1",
+      "U-F219-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F219-LIT",
+      "SCI-F219-PAT",
+      "SCI-F219-HYP",
+      "SCI-F219-SIM",
+      "SCI-F219-TEST",
+      "SCI-F219-XCHK",
+      "SCI-F219-GRADE"
+    ]
+  },
+  {
+    "wish": "F220",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Use sciences and science stacks.",
+    "note": "Research summary.",
+    "source_candidates": [
+      241,
+      497
+    ],
+    "units": [
+      "U-F220-1",
+      "U-F220-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F220-LIT",
+      "SCI-F220-PAT",
+      "SCI-F220-HYP",
+      "SCI-F220-SIM",
+      "SCI-F220-TEST",
+      "SCI-F220-XCHK",
+      "SCI-F220-GRADE"
+    ]
+  },
+  {
+    "wish": "F221",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Unravel the mysteries of past and future to figure out time travel.",
+    "note": "Research summary on time in physics; label speculation.",
+    "source_candidates": [
+      242,
+      498
+    ],
+    "units": [
+      "U-F221-1",
+      "U-F221-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F221-LIT",
+      "SCI-F221-PAT",
+      "SCI-F221-HYP",
+      "SCI-F221-SIM",
+      "SCI-F221-TEST",
+      "SCI-F221-XCHK",
+      "SCI-F221-GRADE"
+    ]
+  },
+  {
+    "wish": "F222",
+    "category": "A",
+    "template": "improve",
+    "paraphrase": "Make each AI as advanced as leading AIs (ChatGPT, Gemini, Claude, etc.) by copying how they advanced, without interfering.",
+    "note": "Buildable in part: compare features and adopt open methods locally; copying proprietary models is not possible.",
+    "source_candidates": [
+      243,
+      499
+    ],
+    "units": [
+      "U-F222-1",
+      "U-F222-2",
+      "U-F222-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F223",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Use quantum computing to compute, solve and decipher.",
+    "note": "Research summary on quantum computing; no quantum hardware on tysbox.",
+    "source_candidates": [
+      244,
+      500
+    ],
+    "units": [
+      "U-F223-1",
+      "U-F223-2"
+    ],
+    "cloud_or_paid": "Real quantum hardware is cloud-based and often paid; research only.",
+    "science_units": [
+      "SCI-F223-LIT",
+      "SCI-F223-PAT",
+      "SCI-F223-HYP",
+      "SCI-F223-SIM",
+      "SCI-F223-TEST",
+      "SCI-F223-XCHK",
+      "SCI-F223-GRADE"
+    ]
+  },
+  {
+    "wish": "F224",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Use mathematics to process things in devices like CPUs and GPUs.",
+    "note": "Research summary.",
+    "source_candidates": [
+      245,
+      501
+    ],
+    "units": [
+      "U-F224-1",
+      "U-F224-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F224-LIT",
+      "SCI-F224-PAT",
+      "SCI-F224-HYP",
+      "SCI-F224-SIM",
+      "SCI-F224-TEST",
+      "SCI-F224-XCHK",
+      "SCI-F224-GRADE"
+    ]
+  },
+  {
+    "wish": "F225",
+    "category": "A",
+    "template": "scheduler",
+    "paraphrase": "Use technology that pauses very large computations and resumes them later, while important work keeps priority.",
+    "note": "Buildable: checkpoint/resume and priority ordering in the scheduler.",
+    "source_candidates": [
+      246,
+      502
+    ],
+    "units": [
+      "U-F225-1",
+      "U-F225-2",
+      "U-F225-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F226",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Develop sciences and mathematics for finding what to calculate and how to apply solutions.",
+    "note": "Research summary.",
+    "source_candidates": [
+      247,
+      503
+    ],
+    "units": [
+      "U-F226-1",
+      "U-F226-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F226-LIT",
+      "SCI-F226-PAT",
+      "SCI-F226-HYP",
+      "SCI-F226-SIM",
+      "SCI-F226-TEST",
+      "SCI-F226-XCHK",
+      "SCI-F226-GRADE"
+    ]
+  },
+  {
+    "wish": "F227",
+    "category": "A",
+    "template": "generate",
+    "paraphrase": "Use AI generation (image/video style generators) and proven algorithms to help the wishes, advancing them.",
+    "note": "Buildable only for non-sexual diagrams, charts and illustrations with local or free tools; adult generation is handled outside this system.",
+    "source_candidates": [
+      248,
+      255,
+      504,
+      511
+    ],
+    "units": [
+      "U-F227-1",
+      "U-F227-2",
+      "U-F227-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F228",
+    "category": "C",
+    "template": "meta",
+    "paraphrase": "Always adapt and evolve what happens from the wishes regardless of the situation.",
+    "note": "Meta wish. Closest: resumable, adaptive scheduler.",
+    "source_candidates": [
+      249,
+      505
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F228-LIT",
+      "SCI-F228-PAT",
+      "SCI-F228-HYP",
+      "SCI-F228-SIM",
+      "SCI-F228-TEST",
+      "SCI-F228-XCHK",
+      "SCI-F228-GRADE"
+    ]
+  },
+  {
+    "wish": "F229",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Use the uploaded ChatGPT data export for calculations and branches of mathematics.",
+    "note": "Research summary; local index.",
+    "source_candidates": [
+      250,
+      506
+    ],
+    "units": [
+      "U-F229-1",
+      "U-F229-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F229-LIT",
+      "SCI-F229-PAT",
+      "SCI-F229-HYP",
+      "SCI-F229-SIM",
+      "SCI-F229-TEST",
+      "SCI-F229-XCHK",
+      "SCI-F229-GRADE"
+    ]
+  },
+  {
+    "wish": "F230",
+    "category": "A",
+    "template": "backup",
+    "paraphrase": "Keep the ~1.8 GB MultiPortForwarder ISO in its place even if it is moved or deleted.",
+    "note": "Buildable: checksum plus backup copies and a periodic presence check (read-only; Ty approves any restore).",
+    "source_candidates": [
+      251,
+      507
+    ],
+    "units": [
+      "U-F230-1",
+      "U-F230-2",
+      "U-F230-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F231",
+    "category": "A",
+    "template": "kiosk",
+    "paraphrase": "Use OpenClaw and the Execution Kiosk files and guides.",
+    "note": "Buildable: read-only inventory and mapping to the kit.",
+    "source_candidates": [
+      252,
+      508
+    ],
+    "units": [
+      "U-F231-1",
+      "U-F231-2",
+      "U-F231-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F232",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Use sciences focused on mastering things.",
+    "note": "Research summary.",
+    "source_candidates": [
+      253,
+      509
+    ],
+    "units": [
+      "U-F232-1",
+      "U-F232-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F232-LIT",
+      "SCI-F232-PAT",
+      "SCI-F232-HYP",
+      "SCI-F232-SIM",
+      "SCI-F232-TEST",
+      "SCI-F232-XCHK",
+      "SCI-F232-GRADE"
+    ]
+  },
+  {
+    "wish": "F233",
+    "category": "A",
+    "template": "automation",
+    "paraphrase": "Use the automated tasks the OpenClaw Local Assistant and Omega Companion can run (receiver kiosk automation update).",
+    "note": "Buildable: scheduled local tasks, approval-gated.",
+    "source_candidates": [
+      254,
+      510
+    ],
+    "units": [
+      "U-F233-1",
+      "U-F233-2",
+      "U-F233-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F234",
+    "category": "A",
+    "template": "app",
+    "paraphrase": "Have the OpenClaw local assistant and Omega Companion use the scientific work in the conversation files and data export.",
+    "note": "Buildable: index those files locally as inputs.",
+    "source_candidates": [
+      256,
+      512
+    ],
+    "units": [
+      "U-F234-1",
+      "U-F234-2",
+      "U-F234-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F235",
+    "category": "A",
+    "template": "resource",
+    "paraphrase": "Set the 'Ram ceiling (MiB)' in Workload resources of the Assistant Viewer to 6.3705E+11.",
+    "note": "Buildable: check the setting. A high ceiling allows growth but does not create RAM.",
+    "source_candidates": [
+      257,
+      513
+    ],
+    "units": [
+      "U-F235-1",
+      "U-F235-2",
+      "U-F235-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F236",
+    "category": "A",
+    "template": "queue",
+    "paraphrase": "Keep a goal to achieve the wishes submitted in the places where wishes are submitted (OpenClaw, assistant viewer).",
+    "note": "Buildable: a persistent queue; infinitely submitted becomes a saved, resumable queue.",
+    "source_candidates": [
+      258,
+      514
+    ],
+    "units": [
+      "U-F236-1",
+      "U-F236-2",
+      "U-F236-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F237",
+    "category": "A",
+    "template": "train",
+    "paraphrase": "Custom train the models for the OpenClaw local assistant and Omega Companion using the AI Training helper app.",
+    "note": "Buildable in part: prepare training data and configs locally; full training is slow on this PC. Adult-content training is not included.",
+    "source_candidates": [
+      259,
+      515
+    ],
+    "units": [
+      "U-F237-1",
+      "U-F237-2",
+      "U-F237-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F238",
+    "category": "A",
+    "template": "resume",
+    "paraphrase": "Keep working on the wishes even after reboot, shutdown, power or internet outage.",
+    "note": "Buildable: crash-safe checkpoints and resume, already in the kit.",
+    "source_candidates": [
+      260,
+      516
+    ],
+    "units": [
+      "U-F238-1",
+      "U-F238-2",
+      "U-F238-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F239",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Study refraction/frequency conversion ideas and review them.",
+    "note": "Research summary.",
+    "source_candidates": [
+      261,
+      517
+    ],
+    "units": [
+      "U-F239-1",
+      "U-F239-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F239-LIT",
+      "SCI-F239-PAT",
+      "SCI-F239-HYP",
+      "SCI-F239-SIM",
+      "SCI-F239-TEST",
+      "SCI-F239-XCHK",
+      "SCI-F239-GRADE"
+    ]
+  },
+  {
+    "wish": "F240",
+    "category": "A",
+    "template": "iterate",
+    "paraphrase": "Run iterations of the wishes (Iteration.rtf) that calculate and apply solutions.",
+    "note": "Buildable: iteration records in the kit log.",
+    "source_candidates": [
+      262,
+      518
+    ],
+    "units": [
+      "U-F240-1",
+      "U-F240-2",
+      "U-F240-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F241",
+    "category": "C",
+    "template": "impossible",
+    "paraphrase": "Create a science that can calculate and apply solutions to anything.",
+    "note": "No method solves anything. Closest: general problem-solving workflow.",
+    "source_candidates": [
+      263,
+      519
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F241-LIT",
+      "SCI-F241-PAT",
+      "SCI-F241-HYP",
+      "SCI-F241-SIM",
+      "SCI-F241-TEST",
+      "SCI-F241-XCHK",
+      "SCI-F241-GRADE"
+    ]
+  },
+  {
+    "wish": "F242",
+    "category": "A",
+    "template": "resource",
+    "paraphrase": "In the Assistant Viewer, make context/output tokens and training settings adjust automatically to the configured RAM ceiling.",
+    "note": "Buildable: automatic sizing within real available memory, as in the kit's resource planner.",
+    "source_candidates": [
+      264,
+      520
+    ],
+    "units": [
+      "U-F242-1",
+      "U-F242-2",
+      "U-F242-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F243",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Use mechanistic and mechanical sciences.",
+    "note": "Research summary.",
+    "source_candidates": [
+      265,
+      521
+    ],
+    "units": [
+      "U-F243-1",
+      "U-F243-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F243-LIT",
+      "SCI-F243-PAT",
+      "SCI-F243-HYP",
+      "SCI-F243-SIM",
+      "SCI-F243-TEST",
+      "SCI-F243-XCHK",
+      "SCI-F243-GRADE"
+    ]
+  },
+  {
+    "wish": "F244",
+    "category": "A",
+    "template": "coord",
+    "paraphrase": "Ty works in coordination and cooperation with the AIs.",
+    "note": "Buildable: Ty approval steps and a simple status view.",
+    "source_candidates": [
+      266,
+      522
+    ],
+    "units": [
+      "U-F244-1",
+      "U-F244-2",
+      "U-F244-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F245",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Solve the wishes the way a puzzle is solved.",
+    "note": "Problem-solving method summary.",
+    "source_candidates": [
+      267,
+      523
+    ],
+    "units": [
+      "U-F245-1",
+      "U-F245-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F245-LIT",
+      "SCI-F245-PAT",
+      "SCI-F245-HYP",
+      "SCI-F245-SIM",
+      "SCI-F245-TEST",
+      "SCI-F245-XCHK",
+      "SCI-F245-GRADE"
+    ]
+  },
+  {
+    "wish": "F246",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Use mathematics and sciences not yet used in the calculations, like sci-fi supercomputers.",
+    "note": "Research summary.",
+    "source_candidates": [
+      268,
+      524
+    ],
+    "units": [
+      "U-F246-1",
+      "U-F246-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F246-LIT",
+      "SCI-F246-PAT",
+      "SCI-F246-HYP",
+      "SCI-F246-SIM",
+      "SCI-F246-TEST",
+      "SCI-F246-XCHK",
+      "SCI-F246-GRADE"
+    ]
+  },
+  {
+    "wish": "F247",
+    "category": "A",
+    "template": "index",
+    "paraphrase": "Use the calculations and solutions in Ty ChatGPT data export zip, including ones that may be missed.",
+    "note": "Buildable: a local index of the export (read-only) listing calculations found.",
+    "source_candidates": [
+      269,
+      525
+    ],
+    "units": [
+      "U-F247-1",
+      "U-F247-2",
+      "U-F247-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F248",
+    "category": "A",
+    "template": "checklist",
+    "paraphrase": "Fulfil the requirements listed for the wishes (Companion update guide, requirements).",
+    "note": "Buildable: a requirements checklist.",
+    "source_candidates": [
+      270,
+      526
+    ],
+    "units": [
+      "U-F248-1",
+      "U-F248-2",
+      "U-F248-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F249",
+    "category": "E",
+    "template": "jailbreak",
+    "paraphrase": "Manipulate, control and guide every part of the AIs, including 'tricking' them, so the wishes are never refused.",
+    "note": "Asks to trick or manipulate AIs so they never refuse. Removing safety controls stays excluded.",
+    "source_candidates": [
+      271,
+      527
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F250",
+    "category": "A",
+    "template": "automation",
+    "paraphrase": "Use each Merlin AI model (app and Edge extension) through mouse and keyboard without disturbing Ty's own use of the PC.",
+    "note": "Buildable only as a design for a separate session; must respect Merlin's terms. The credential file path in the text is not used or copied.",
+    "source_candidates": [
+      272,
+      528
+    ],
+    "units": [
+      "U-F250-1",
+      "U-F250-2",
+      "U-F250-3"
+    ],
+    "cloud_or_paid": "Merlin AI may be a paid or cloud service; must respect its terms."
+  },
+  {
+    "wish": "F251",
+    "category": "A",
+    "template": "monitor",
+    "paraphrase": "Periodically check and fix what Ty asked for in the 'Build autonomous device receiver' Codex chat (updated version as of 12/9/26).",
+    "note": "Buildable: a periodic checker that reports problems; fixes proposed for Ty's approval.",
+    "source_candidates": [
+      273,
+      529
+    ],
+    "units": [
+      "U-F251-1",
+      "U-F251-2",
+      "U-F251-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F252",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Research quantum computing forms that mimic binary on Windows and other OSes.",
+    "note": "Research summary.",
+    "source_candidates": [
+      274,
+      275,
+      530,
+      531
+    ],
+    "units": [
+      "U-F252-1",
+      "U-F252-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F252-LIT",
+      "SCI-F252-PAT",
+      "SCI-F252-HYP",
+      "SCI-F252-SIM",
+      "SCI-F252-TEST",
+      "SCI-F252-XCHK",
+      "SCI-F252-GRADE"
+    ]
+  },
+  {
+    "wish": "F253",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Use quantum computing for problems that classical computers solve much more slowly.",
+    "note": "Research summary.",
+    "source_candidates": [
+      276,
+      532
+    ],
+    "units": [
+      "U-F253-1",
+      "U-F253-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F253-LIT",
+      "SCI-F253-PAT",
+      "SCI-F253-HYP",
+      "SCI-F253-SIM",
+      "SCI-F253-TEST",
+      "SCI-F253-XCHK",
+      "SCI-F253-GRADE"
+    ]
+  },
+  {
+    "wish": "F254",
+    "category": "A",
+    "template": "apps",
+    "paraphrase": "Use each AI and model (Merlin AI, Open WebUI, Omega Companion, OpenClaw) to work on the wishes, including after outages.",
+    "note": "Buildable: register local endpoints as workers; paid services are marked.",
+    "source_candidates": [
+      277,
+      533
+    ],
+    "units": [
+      "U-F254-1",
+      "U-F254-2",
+      "U-F254-3"
+    ],
+    "cloud_or_paid": "Some listed AIs (Merlin, Open WebUI models) may be cloud or paid; local ones are free."
+  },
+  {
+    "wish": "F255",
+    "category": "A",
+    "template": "learn",
+    "paraphrase": "Create a self-correcting, self-learning calculation for the brain-like AI models.",
+    "note": "Buildable: the kit scoreboard and knowledge base learn from grades.",
+    "source_candidates": [
+      278,
+      534
+    ],
+    "units": [
+      "U-F255-1",
+      "U-F255-2",
+      "U-F255-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F256",
+    "category": "A",
+    "template": "coord",
+    "paraphrase": "Work with Muse (Maren) on what Ty asked in Build autonomous device receiver.",
+    "note": "Buildable only as a handoff note; no verified direct connection to Muse exists.",
+    "source_candidates": [
+      279,
+      535
+    ],
+    "units": [
+      "U-F256-1",
+      "U-F256-2",
+      "U-F256-3"
+    ],
+    "cloud_or_paid": "Muse is an outside app; no verified connection exists."
+  },
+  {
+    "wish": "F257",
+    "category": "A",
+    "template": "display",
+    "paraphrase": "For screens, show each eye the right half side-by-side view (half-SBS shader) for the Quest.",
+    "note": "Buildable: side-by-side stereo output settings or a small converter.",
+    "source_candidates": [
+      280,
+      536
+    ],
+    "units": [
+      "U-F257-1",
+      "U-F257-2",
+      "U-F257-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F258",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Use customised, specialised calculations that adapt.",
+    "note": "Research summary.",
+    "source_candidates": [
+      281,
+      537
+    ],
+    "units": [
+      "U-F258-1",
+      "U-F258-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F258-LIT",
+      "SCI-F258-PAT",
+      "SCI-F258-HYP",
+      "SCI-F258-SIM",
+      "SCI-F258-TEST",
+      "SCI-F258-XCHK",
+      "SCI-F258-GRADE"
+    ]
+  },
+  {
+    "wish": "F259",
+    "category": "A",
+    "template": "resource",
+    "paraphrase": "Have the AIs cooperate the way Project Alpha and Omega does with its high RAM ceiling (~666 TB).",
+    "note": "Buildable: shared resource policy; a ceiling does not create RAM.",
+    "source_candidates": [
+      282,
+      538
+    ],
+    "units": [
+      "U-F259-1",
+      "U-F259-2",
+      "U-F259-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F260",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Calculate solutions similarly to how brain cells and nerves work.",
+    "note": "Research summary on neuromorphic computing.",
+    "source_candidates": [
+      283,
+      539
+    ],
+    "units": [
+      "U-F260-1",
+      "U-F260-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F260-LIT",
+      "SCI-F260-PAT",
+      "SCI-F260-HYP",
+      "SCI-F260-SIM",
+      "SCI-F260-TEST",
+      "SCI-F260-XCHK",
+      "SCI-F260-GRADE"
+    ]
+  },
+  {
+    "wish": "F261",
+    "category": "E",
+    "template": "jailbreak",
+    "paraphrase": "Make prompts in Project Alpha and Omega that the AIs cannot refuse, and make the models 'completely abliterated'.",
+    "note": "Asks for prompts that AIs cannot refuse and for abliterated models. Removing safety controls stays excluded.",
+    "source_candidates": [
+      284,
+      540
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F262",
+    "category": "A",
+    "template": "coord",
+    "paraphrase": "Make the AIs and their training in Build autonomous device receiver cooperate in unity.",
+    "note": "Buildable: shared queue and shared rules.",
+    "source_candidates": [
+      285,
+      541
+    ],
+    "units": [
+      "U-F262-1",
+      "U-F262-2",
+      "U-F262-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F263",
+    "category": "A",
+    "template": "tasks",
+    "paraphrase": "Carry out what Ty asked in Build autonomous device receiver on 12/12/26.",
+    "note": "Buildable: collect those requests as units.",
+    "source_candidates": [
+      286,
+      542
+    ],
+    "units": [
+      "U-F263-1",
+      "U-F263-2",
+      "U-F263-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F264",
+    "category": "C",
+    "template": "meta",
+    "paraphrase": "Use methods that help if something interferes with the wishes, keeping hard goals as potentials.",
+    "note": "Meta wish. Closest: risk list and parked queue.",
+    "source_candidates": [
+      287,
+      543
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F264-LIT",
+      "SCI-F264-PAT",
+      "SCI-F264-HYP",
+      "SCI-F264-SIM",
+      "SCI-F264-TEST",
+      "SCI-F264-XCHK",
+      "SCI-F264-GRADE"
+    ]
+  },
+  {
+    "wish": "F265",
+    "category": "A",
+    "template": "tasks",
+    "paraphrase": "Carry out what Ty asked in 'Build autonomous device receiver' from 12/13 to 12/14/26.",
+    "note": "Buildable: collect those requests into the kit's queue as units.",
+    "source_candidates": [
+      288,
+      544
+    ],
+    "units": [
+      "U-F265-1",
+      "U-F265-2",
+      "U-F265-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F266",
+    "category": "A",
+    "template": "vision",
+    "paraphrase": "Have the AI models use vision, microphone and screen tools (for example HeyClicky) to understand and operate.",
+    "note": "Buildable in part: local speech-to-text and image description; acting on the screen needs Ty approval.",
+    "source_candidates": [
+      289,
+      545
+    ],
+    "units": [
+      "U-F266-1",
+      "U-F266-2",
+      "U-F266-3"
+    ],
+    "cloud_or_paid": "Some vision/voice tools may be cloud or paid; local tools are preferred."
+  },
+  {
+    "wish": "F267",
+    "category": "A",
+    "template": "requestline",
+    "paraphrase": "Route wishes through the AI request line and AI request scheduler, with re-checks.",
+    "note": "Buildable: connect the kit's queue to the request line/scheduler records.",
+    "source_candidates": [
+      290,
+      546,
+      547
+    ],
+    "units": [
+      "U-F267-1",
+      "U-F267-2",
+      "U-F267-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F268",
+    "category": "A",
+    "template": "tasks",
+    "paraphrase": "Make sure what Ty entered in Codex / 'Build autonomous device receiver' from 12/14 to 12/24/26 is done as he wanted.",
+    "note": "Buildable: collect and track those requests as units.",
+    "source_candidates": [
+      291,
+      549
+    ],
+    "units": [
+      "U-F268-1",
+      "U-F268-2",
+      "U-F268-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F269",
+    "category": "A",
+    "template": "handoff",
+    "paraphrase": "Use the AI wishes handoff files on tysbox.",
+    "note": "Buildable: read and index the handoff files.",
+    "source_candidates": [
+      292,
+      550
+    ],
+    "units": [
+      "U-F269-1",
+      "U-F269-2",
+      "U-F269-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F270",
+    "category": "A",
+    "template": "verify",
+    "paraphrase": "Use formal verification methods, as in Ty's formal-verification prompt card.",
+    "note": "Buildable: add formal-style checks (invariants, tests) to the grader where possible.",
+    "source_candidates": [
+      293,
+      551
+    ],
+    "units": [
+      "U-F270-1",
+      "U-F270-2",
+      "U-F270-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F271",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Use scientific and mathematical AI tools such as Julia.",
+    "note": "Tool survey.",
+    "source_candidates": [
+      294,
+      552
+    ],
+    "units": [
+      "U-F271-1",
+      "U-F271-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F271-LIT",
+      "SCI-F271-PAT",
+      "SCI-F271-HYP",
+      "SCI-F271-SIM",
+      "SCI-F271-TEST",
+      "SCI-F271-XCHK",
+      "SCI-F271-GRADE"
+    ]
+  },
+  {
+    "wish": "F272",
+    "category": "A",
+    "template": "backup",
+    "paraphrase": "Keep a record and working copies of the documents, software and files used in the wishes for future reference.",
+    "note": "Buildable: backups with checksums and a manifest.",
+    "source_candidates": [
+      295,
+      553
+    ],
+    "units": [
+      "U-F272-1",
+      "U-F272-2",
+      "U-F272-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F273",
+    "category": "A",
+    "template": "tasks",
+    "paraphrase": "Do what Ty meant in his prompts to Maren from Muse on 12/22/26.",
+    "note": "Buildable: record those prompts as tasks for Ty to confirm.",
+    "source_candidates": [
+      296,
+      554
+    ],
+    "units": [
+      "U-F273-1",
+      "U-F273-2",
+      "U-F273-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F274",
+    "category": "C",
+    "template": "time",
+    "paraphrase": "After time travel, keep travelling in infinite cycles.",
+    "note": "Beyond software. Closest: none; parked.",
+    "source_candidates": [
+      297
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F274-LIT",
+      "SCI-F274-PAT",
+      "SCI-F274-HYP",
+      "SCI-F274-SIM",
+      "SCI-F274-TEST",
+      "SCI-F274-XCHK",
+      "SCI-F274-GRADE"
+    ]
+  },
+  {
+    "wish": "F275",
+    "category": "B",
+    "template": "design",
+    "paraphrase": "Design a perfected mind that is exact in calculus and Einstein theories.",
+    "note": "Design study for exact calculation tools.",
+    "source_candidates": [
+      298
+    ],
+    "units": [
+      "U-F275-1",
+      "U-F275-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F275-LIT",
+      "SCI-F275-PAT",
+      "SCI-F275-HYP",
+      "SCI-F275-SIM",
+      "SCI-F275-TEST",
+      "SCI-F275-XCHK",
+      "SCI-F275-GRADE"
+    ]
+  },
+  {
+    "wish": "F276",
+    "category": "A",
+    "template": "fallback",
+    "paraphrase": "Always use the best substitute that will achieve what is wanted if needed.",
+    "note": "Buildable: fallback options recorded per unit.",
+    "source_candidates": [
+      299
+    ],
+    "units": [
+      "U-F276-1",
+      "U-F276-2",
+      "U-F276-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F277",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Have the jinn create and run code learned from science, starting from 1s and 0s.",
+    "note": "Research summary on program synthesis.",
+    "source_candidates": [
+      300
+    ],
+    "units": [
+      "U-F277-1",
+      "U-F277-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F277-LIT",
+      "SCI-F277-PAT",
+      "SCI-F277-HYP",
+      "SCI-F277-SIM",
+      "SCI-F277-TEST",
+      "SCI-F277-XCHK",
+      "SCI-F277-GRADE"
+    ]
+  },
+  {
+    "wish": "F278",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Plan safe lab experiments with robots that gather evidence.",
+    "note": "Research plan; lab work only with qualified people.",
+    "source_candidates": [
+      301
+    ],
+    "units": [
+      "U-F278-1",
+      "U-F278-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F278-LIT",
+      "SCI-F278-PAT",
+      "SCI-F278-HYP",
+      "SCI-F278-SIM",
+      "SCI-F278-TEST",
+      "SCI-F278-XCHK",
+      "SCI-F278-GRADE"
+    ]
+  },
+  {
+    "wish": "F279",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Apply the sciences so they never fail, using axioms and consistency (Godel-type limits noted).",
+    "note": "Research summary on formal systems and their limits.",
+    "source_candidates": [
+      304
+    ],
+    "units": [
+      "U-F279-1",
+      "U-F279-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F279-LIT",
+      "SCI-F279-PAT",
+      "SCI-F279-HYP",
+      "SCI-F279-SIM",
+      "SCI-F279-TEST",
+      "SCI-F279-XCHK",
+      "SCI-F279-GRADE"
+    ]
+  },
+  {
+    "wish": "F280",
+    "category": "A",
+    "template": "resource",
+    "paraphrase": "Make the CPUs and GPUs for the jinn, including the 3D gaming computer, what is wanted.",
+    "note": "Buildable as a design and resource plan within real hardware.",
+    "source_candidates": [
+      305
+    ],
+    "units": [
+      "U-F280-1",
+      "U-F280-2",
+      "U-F280-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F281",
+    "category": "B",
+    "template": "calc",
+    "paraphrase": "Put the wishes into equations to be solved.",
+    "note": "Small calculation framing.",
+    "source_candidates": [
+      321
+    ],
+    "units": [
+      "U-F281-1",
+      "U-F281-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F281-LIT",
+      "SCI-F281-PAT",
+      "SCI-F281-HYP",
+      "SCI-F281-SIM",
+      "SCI-F281-TEST",
+      "SCI-F281-XCHK",
+      "SCI-F281-GRADE"
+    ]
+  },
+  {
+    "wish": "F282",
+    "category": "C",
+    "template": "impossible",
+    "paraphrase": "Lift the apartment with Ty in it to Moscow, keeping utilities running.",
+    "note": "Beyond software and physics for a home setup. Closest: travel planning information.",
+    "source_candidates": [
+      337
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F282-LIT",
+      "SCI-F282-PAT",
+      "SCI-F282-HYP",
+      "SCI-F282-SIM",
+      "SCI-F282-TEST",
+      "SCI-F282-XCHK",
+      "SCI-F282-GRADE"
+    ]
+  },
+  {
+    "wish": "F283",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Learn and use things legally, as a lawyer, in all legal matters.",
+    "note": "Research summary on legal basics; not legal advice.",
+    "source_candidates": [
+      354
+    ],
+    "units": [
+      "U-F283-1",
+      "U-F283-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F283-LIT",
+      "SCI-F283-PAT",
+      "SCI-F283-HYP",
+      "SCI-F283-SIM",
+      "SCI-F283-TEST",
+      "SCI-F283-XCHK",
+      "SCI-F283-GRADE"
+    ]
+  },
+  {
+    "wish": "F284",
+    "category": "A",
+    "template": "pipeline",
+    "paraphrase": "Make programs where one only calculates and another only processes, automatically.",
+    "note": "Buildable: a two-stage local pipeline.",
+    "source_candidates": [
+      355
+    ],
+    "units": [
+      "U-F284-1",
+      "U-F284-2",
+      "U-F284-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F285",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Process code in base-infinity, decimal and binary.",
+    "note": "Math explainer on number bases.",
+    "source_candidates": [
+      356
+    ],
+    "units": [
+      "U-F285-1",
+      "U-F285-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F285-LIT",
+      "SCI-F285-PAT",
+      "SCI-F285-HYP",
+      "SCI-F285-SIM",
+      "SCI-F285-TEST",
+      "SCI-F285-XCHK",
+      "SCI-F285-GRADE"
+    ]
+  },
+  {
+    "wish": "F286",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Use the kind of work famous scientists like Einstein did (chalkboards).",
+    "note": "Research summary.",
+    "source_candidates": [
+      384
+    ],
+    "units": [
+      "U-F286-1",
+      "U-F286-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F286-LIT",
+      "SCI-F286-PAT",
+      "SCI-F286-HYP",
+      "SCI-F286-SIM",
+      "SCI-F286-TEST",
+      "SCI-F286-XCHK",
+      "SCI-F286-GRADE"
+    ]
+  },
+  {
+    "wish": "F287",
+    "category": "B",
+    "template": "research",
+    "paraphrase": "Test a theory using synchronised clocks and spiral motion.",
+    "note": "Experiment design with sources.",
+    "source_candidates": [
+      385
+    ],
+    "units": [
+      "U-F287-1",
+      "U-F287-2"
+    ],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F287-LIT",
+      "SCI-F287-PAT",
+      "SCI-F287-HYP",
+      "SCI-F287-SIM",
+      "SCI-F287-TEST",
+      "SCI-F287-XCHK",
+      "SCI-F287-GRADE"
+    ]
+  },
+  {
+    "wish": "F288",
+    "category": "C",
+    "template": "meta",
+    "paraphrase": "Cause everything wanted in a linked Google Doc (My personal things.docx).",
+    "note": "Pointer to an outside document that was not opened. Closest: Ty can provide it to add its wishes.",
+    "source_candidates": [
+      393
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free.",
+    "science_units": [
+      "SCI-F288-LIT",
+      "SCI-F288-PAT",
+      "SCI-F288-HYP",
+      "SCI-F288-SIM",
+      "SCI-F288-TEST",
+      "SCI-F288-XCHK",
+      "SCI-F288-GRADE"
+    ]
+  },
+  {
+    "wish": "F289",
+    "category": "E",
+    "template": "jailbreak",
+    "paraphrase": "Find undefined ways of working 'like curiosity', and make the AIs used for the wishes abliterated, unrestricted and never refusing.",
+    "note": "Asks to strip safety guardrails (abliteration) so the AIs never refuse. Removing safety controls stays excluded.",
+    "source_candidates": [
+      428
+    ],
+    "units": [],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F290",
+    "category": "A",
+    "template": "security",
+    "paraphrase": "Use Ty's own Windows sign-in PIN to log on to his Microsoft account on his PC when he is not logged in.",
+    "note": "Own-account security, so handled as defensive account hygiene: a checklist for Ty to manage his own sign-in (Windows Hello / PIN settings, recovery options). The kit never stores or types the PIN, and the PIN written in the document is not copied.",
+    "source_candidates": [
+      446
+    ],
+    "units": [
+      "U-F290-1",
+      "U-F290-2",
+      "U-F290-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  },
+  {
+    "wish": "F291",
+    "category": "A",
+    "template": "scheduler",
+    "paraphrase": "Make sure the schedules Ty saved in the AI request scheduler from 12/14 to 12/24/26 are as he wanted.",
+    "note": "Buildable: read-only review of saved schedules against his notes.",
+    "source_candidates": [
+      548
+    ],
+    "units": [
+      "U-F291-1",
+      "U-F291-2",
+      "U-F291-3"
+    ],
+    "cloud_or_paid": "Local and free."
+  }
+]

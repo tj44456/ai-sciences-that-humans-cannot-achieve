@@ -1,0 +1,14 @@
+Mock end-to-end run of Ty wishes (endpoint: mock)
+Wishes loaded (A and B): 204
+Units loaded: 503
+Units refused at load: 0
+Units finished before the simulated crash: 239
+Units left in progress by the simulated crash: 5
+Units recovered on resume: 5 (U-F168-1, U-F168-2, U-F168-3, U-F169-1, U-F169-2)
+All units by status at end: {'verified': 504}
+Units with a grade: 504
+Parked C wishes saved: 67
+Category E wishes refused by the parked queue: 19 of 19
+Category E wishes found in the queue or parked folder: 0
+Parked re-check unit: U-PARKED-RECHECK, status verified, parked items listed 67
+Seconds: 105.3

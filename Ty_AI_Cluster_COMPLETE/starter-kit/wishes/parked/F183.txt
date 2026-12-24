@@ -1,0 +1,14 @@
+Wish: F183
+Status: parked
+Category: C (beyond what software can do today)
+
+Wish (paraphrase):
+Use a linked conversation to help cause the wishes.
+
+Reason it cannot be done today:
+Pointer wish; link not opened. Closest: saved goal.
+
+What would have to become possible first:
+A concrete, specific goal that can be checked. As written this is a general statement, so it is kept until Ty gives a specific target.
+
+Re-check: looked at by the periodic parked re-check; moving it to A or B needs grading and Ty's approval.

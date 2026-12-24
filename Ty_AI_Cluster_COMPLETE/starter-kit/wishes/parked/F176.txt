@@ -1,0 +1,14 @@
+Wish: F176
+Status: parked
+Category: C (beyond what software can do today)
+
+Wish (paraphrase):
+After time travel, cut off the past safely.
+
+Reason it cannot be done today:
+Beyond software. Closest: backups.
+
+What would have to become possible first:
+A verified, reproducible way to travel through or change time, confirmed by mainstream physics experiments. No such method is known today.
+
+Re-check: looked at by the periodic parked re-check; moving it to A or B needs grading and Ty's approval.

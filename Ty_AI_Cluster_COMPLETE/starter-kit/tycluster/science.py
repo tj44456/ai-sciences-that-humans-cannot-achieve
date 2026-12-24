@@ -1,0 +1,351 @@
+"""'AI sciences that humans cannot achieve' track: science work units and the evidence ladder.
+
+The track treats every claim in Ty's wishes as real in potential until it is tested,
+and keeps an open mind to unconventional ideas. Openness does not override evidence:
+each claim carries an evidence-ladder status, moves up only one step at a time with
+recorded evidence, and is never marked established without replicated evidence.
+
+Rules enforced here:
+- Category E wishes are rejected (never loaded, never given science units).
+- Only category B and C wishes get the science pipeline; category D gets one
+  information-only literature unit.
+- Real-world experiment units need Ty's approval before they can be worked on.
+- Status changes are logged; claims stay open and are re-checked over time.
+"""
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+from .schema import read_json, validate_unit, utc_now, atomic_write_json
+from .wishes import WISHES_DIR, load_catalog, is_excluded, ExcludedWishError
+
+SCIENCE_DIR = WISHES_DIR / 'science'
+SCIENCE_CATEGORIES = ('B', 'C')
+INFO_ONLY_CATEGORIES = ('D',)
+SCIENCE_ID = re.compile(r'^SCI-(F\d{3})-([A-Z]+)$')
+
+UNIT_TYPES = (
+    'literature_synthesis',
+    'hidden_pattern_discovery',
+    'hypothesis_generation',
+    'simulation_modeling',
+    'safe_test_design',
+    'independent_cross_check',
+    'evidence_grading',
+)
+
+# The evidence ladder, lowest to highest. Side statuses are not on the ladder.
+LADDER = (
+    'speculative',
+    'consistent-with-known-physics',
+    'simulated',
+    'predicted',
+    'tested',
+    'replicated',
+    'established',
+)
+SIDE_STATUSES = ('disproven', 'blocked-by-known-law')
+ALL_STATUSES = LADDER + SIDE_STATUSES
+
+# Evidence kinds that count for reaching each ladder step.
+EVIDENCE_FOR_STEP = {
+    'consistent-with-known-physics': {'literature', 'derivation', 'consistency_check'},
+    'simulated': {'simulation'},
+    'predicted': {'prediction'},
+    'tested': {'experiment', 'observation', 'measurement'},
+    'replicated': {'replication'},
+    'established': {'replication', 'independent_replication', 'consensus_review'},
+}
+
+
+class ScienceRuleError(ValueError):
+    """A requested change breaks an evidence or safety rule."""
+
+
+def ladder_index(status: str) -> int:
+    return LADDER.index(status)
+
+
+def check_transition(current: str, new: str, evidence: list[dict] | None = None, reason: str = '') -> tuple[bool, str]:
+    """Return (allowed, why). evidence is a list of {kind, source, independent?, replicated_by?}.
+
+    Rules:
+    - Up the ladder: exactly one step at a time, and only with evidence of the right kind.
+    - 'established' additionally needs replicated evidence from an independent team.
+    - Down the ladder: allowed (evidence weakened), with a reason.
+    - To 'disproven': needs contrary evidence (kind 'contrary' or 'failed_prediction').
+    - To 'blocked-by-known-law': needs a reason naming the law or limit.
+    - From a side status back to 'speculative': allowed only with a reason (new evidence, re-check).
+    - Side statuses never jump onto the ladder above 'speculative'.
+    """
+    evidence = evidence or []
+    kinds = {str(e.get('kind', '')) for e in evidence if isinstance(e, dict)}
+    if current not in ALL_STATUSES:
+        return False, f'unknown current status {current!r}'
+    if new not in ALL_STATUSES:
+        return False, f'unknown new status {new!r}'
+    if new == current:
+        return False, 'status unchanged'
+    if new == 'disproven':
+        if kinds & {'contrary', 'failed_prediction', 'failed_replication'}:
+            return True, 'contrary evidence recorded'
+        return False, 'marking disproven needs contrary evidence (kind contrary, failed_prediction or failed_replication)'
+    if new == 'blocked-by-known-law':
+        if reason.strip():
+            return True, 'blocked with reason'
+        return False, 'blocked-by-known-law needs a reason naming the law or limit'
+    if current in SIDE_STATUSES:
+        if new == 'speculative' and reason.strip():
+            return True, 'reopened as speculative after re-check'
+        return False, 'a disproven or blocked claim can only be reopened as speculative, with a reason'
+    ci, ni = ladder_index(current), ladder_index(new)
+    if ni < ci:
+        if reason.strip():
+            return True, 'downgraded with reason'
+        return False, 'downgrading needs a reason'
+    if ni > ci + 1:
+        return False, f'no skipping steps: {current} -> {new} skips {ni - ci - 1} step(s)'
+    needed = EVIDENCE_FOR_STEP[new]
+    if not (kinds & needed):
+        return False, f'moving to {new} needs evidence of kind: ' + ', '.join(sorted(needed))
+    if new == 'established':
+        independent = [e for e in evidence if isinstance(e, dict)
+                       and e.get('kind') in ('replication', 'independent_replication') and e.get('independent') is True]
+        if len(independent) < 1 or not any(e.get('kind') == 'replication' or e.get('kind') == 'independent_replication' for e in evidence):
+            return False, 'established needs replicated evidence from an independent team (independent: true)'
+        if not ({'replication', 'independent_replication'} & kinds):
+            return False, 'established needs replicated evidence'
+    return True, 'ok'
+
+
+def set_evidence_status(unit: dict, new: str, evidence: list[dict] | None = None, reason: str = '',
+                        by: str = 'worker', log=None) -> dict:
+    """Change a science unit's evidence status if the rules allow it; record history."""
+    _reject_if_excluded_unit(unit)
+    current = unit.get('evidence_status', 'speculative')
+    ok, why = check_transition(current, new, evidence, reason)
+    if not ok:
+        if log:
+            log.write('science_status_refused', unit_id=unit.get('id'), current=current, requested=new, reason=why)
+        raise ScienceRuleError(f"{unit.get('id')}: {current} -> {new} refused: {why}")
+    unit['evidence_status'] = new
+    unit.setdefault('evidence_history', []).append({
+        'at': utc_now(), 'from': current, 'to': new, 'by': by, 'reason': reason or why,
+        'evidence': evidence or [],
+    })
+    unit['updated_at'] = utc_now()
+    if log:
+        log.write('science_status_changed', unit_id=unit.get('id'), previous=current, new=new, by=by)
+    return unit
+
+
+# ---- exclusions and loading -------------------------------------------------
+
+def _catalog_index(catalog=None) -> dict:
+    catalog = catalog if catalog is not None else load_catalog()
+    return {c['wish']: c for c in catalog}
+
+
+def _reject_if_excluded_unit(unit: dict, by_id: dict | None = None) -> None:
+    by_id = by_id if by_id is not None else _catalog_index()
+    excluded, why = is_excluded(unit, by_id)
+    if excluded:
+        raise ExcludedWishError(f"{unit.get('id')} is excluded ({why}); excluded wishes never enter the science track")
+
+
+def check_wish_allowed(wish_id: str, catalog=None) -> dict:
+    """Return the catalog entry if the wish may have science units; raise otherwise."""
+    by_id = _catalog_index(catalog)
+    entry = by_id.get(wish_id)
+    if entry is None:
+        raise ScienceRuleError(f'unknown wish {wish_id}')
+    excluded, why = is_excluded(entry, by_id)
+    if excluded:
+        raise ExcludedWishError(f'{wish_id} is excluded ({why}); excluded wishes never enter the science track')
+    if entry['category'] not in SCIENCE_CATEGORIES + INFO_ONLY_CATEGORIES:
+        raise ScienceRuleError(f"{wish_id} is category {entry['category']}; the science track covers B and C (D: info only)")
+    return entry
+
+
+def validate_science_unit(unit: dict, by_id: dict | None = None) -> list[str]:
+    problems = list(validate_unit(unit))
+    m = SCIENCE_ID.match(str(unit.get('id', '')))
+    if not m:
+        problems.append('id must look like SCI-F000-LIT')
+    elif m.group(1) != (unit.get('parent_wish') or {}).get('id'):
+        problems.append('id and parent_wish id differ')
+    for f in ('hypothesis', 'science_fields', 'evidence_status', 'falsification_test', 'science_unit_type'):
+        if f not in unit:
+            problems.append(f'missing science field: {f}')
+    if unit.get('evidence_status') not in ALL_STATUSES:
+        problems.append(f"unknown evidence_status {unit.get('evidence_status')!r}")
+    if unit.get('science_unit_type') not in UNIT_TYPES:
+        problems.append(f"unknown science_unit_type {unit.get('science_unit_type')!r}")
+    if not isinstance(unit.get('science_fields'), list) or not unit.get('science_fields'):
+        problems.append('science_fields must be a non-empty list')
+    by_id = by_id if by_id is not None else _catalog_index()
+    wid = (unit.get('parent_wish') or {}).get('id')
+    entry = by_id.get(wid)
+    excluded, why = is_excluded(unit, by_id)
+    if excluded:
+        problems.append('excluded: ' + why)
+    elif entry is None or entry['category'] not in SCIENCE_CATEGORIES + INFO_ONLY_CATEGORIES:
+        problems.append('wish category not allowed in science track')
+    elif entry['category'] == 'D' and unit.get('science_unit_type') != 'literature_synthesis':
+        problems.append('category D gets literature-synthesis information units only')
+    return problems
+
+
+def load_science_units_into_queue(store, log, science_dir: Path | None = None, catalog=None) -> dict:
+    """Copy prepared science units into the shared queue. E (and A) wishes are refused.
+    Real-world experiment units are placed in 'awaiting_approval' until Ty approves.
+    Each wish's science units are queued under the wish id "SCIENCE-<wish>"
+    (for example SCIENCE-F018), separate from the normal wish F018."""
+    science_dir = Path(science_dir) if science_dir else SCIENCE_DIR
+    by_id = _catalog_index(catalog)
+    loaded, refused, held_for_approval = [], [], []
+    wishes: dict[str, dict] = {}
+    for p in sorted(science_dir.glob('SCI-*.json')):
+        u = read_json(p)
+        wid = (u.get('parent_wish') or {}).get('id')
+        problems = validate_science_unit(u, by_id)
+        if problems:
+            refused.append({'unit': u.get('id'), 'wish': wid, 'reason': '; '.join(problems)})
+            continue
+        if is_real_world_experiment(u) and not u.get('ty_approved'):
+            u['status'] = 'awaiting_approval'
+            u['requires_ty_approval'] = True
+            held_for_approval.append(u['id'])
+        if not store.unit_path(u['id']).exists():
+            store.save_unit(u)
+        loaded.append(u['id'])
+        key = 'SCIENCE-' + wid
+        w = wishes.setdefault(key, {'id': key, 'text': '[science track] ' + u['parent_wish']['text'],
+                                    'created_at': utc_now(), 'status': 'planned',
+                                    'category': by_id[wid]['category'], 'track': 'science', 'units': []})
+        if u['id'] not in w['units']:
+            w['units'].append(u['id'])
+    for w in wishes.values():
+        store.save_wish(w)
+    log.write('science_units_loaded', loaded=len(loaded), refused=len(refused),
+              awaiting_approval=len(held_for_approval), wishes=len(wishes))
+    return {'loaded': loaded, 'refused': refused, 'awaiting_approval': held_for_approval, 'wishes': sorted(wishes)}
+
+
+# ---- real-world experiments ---------------------------------------------------
+
+def is_real_world_experiment(unit: dict) -> bool:
+    return bool(unit.get('real_world_experiment') or (unit.get('inputs') or {}).get('real_world_experiment'))
+
+
+def mark_real_world_experiment(unit: dict, description: str, safety_notes: str, log=None) -> dict:
+    """Turn a test-design unit into a proposed real-world experiment. It waits for Ty."""
+    _reject_if_excluded_unit(unit)
+    if not safety_notes.strip():
+        raise ScienceRuleError('a real-world experiment proposal needs safety notes')
+    unit['real_world_experiment'] = True
+    unit.setdefault('inputs', {})['real_world_experiment'] = True
+    unit['requires_ty_approval'] = True
+    unit['ty_approved'] = False
+    unit['experiment_proposal'] = {'description': description, 'safety_notes': safety_notes,
+                                   'proposed_at': utc_now(), 'status': 'awaiting_approval'}
+    unit['status'] = 'awaiting_approval'
+    unit['updated_at'] = utc_now()
+    if log:
+        log.write('science_experiment_proposed', unit_id=unit.get('id'))
+    return unit
+
+
+def approve_real_world_experiment(unit: dict, approved_by: str, log=None) -> dict:
+    """Record Ty's approval. Only Ty approves; the kit itself never runs the experiment."""
+    if approved_by != 'Ty':
+        raise ScienceRuleError('only Ty can approve a real-world experiment')
+    if not is_real_world_experiment(unit):
+        raise ScienceRuleError('unit is not a real-world experiment')
+    unit['ty_approved'] = True
+    unit['status'] = 'ready'
+    if 'experiment_proposal' in unit:
+        unit['experiment_proposal']['status'] = 'approved'
+        unit['experiment_proposal']['approved_at'] = utc_now()
+    unit['updated_at'] = utc_now()
+    if log:
+        log.write('science_experiment_approved', unit_id=unit.get('id'), approved_by=approved_by)
+    return unit
+
+
+def can_start(unit: dict) -> tuple[bool, str]:
+    """A worker may start a science unit only if it is not waiting for Ty."""
+    if is_real_world_experiment(unit) and not unit.get('ty_approved'):
+        return False, 'real-world experiment needs Ty\'s approval'
+    if unit.get('status') == 'awaiting_approval':
+        return False, 'awaiting approval'
+    return True, ''
+
+
+# ---- new sciences log ---------------------------------------------------------
+
+def new_sciences_log_path(store) -> Path:
+    d = store.home / 'science'
+    d.mkdir(parents=True, exist_ok=True)
+    return d / 'new_sciences_log.jsonl'
+
+
+def log_new_science(store, log, name: str, description: str, source_units: list[str],
+                    evidence_status: str = 'speculative', catalog=None) -> dict:
+    """Append a proposed new science/method developed from the track. Always starts as a
+    proposal with an evidence status; it is never recorded as established on entry."""
+    if not name.strip() or not description.strip():
+        raise ScienceRuleError('a new-science entry needs a name and a description')
+    if evidence_status not in ALL_STATUSES or evidence_status in ('established',):
+        raise ScienceRuleError('a new science is logged as a proposal, never as established')
+    by_id = _catalog_index(catalog)
+    for uid in source_units:
+        m = SCIENCE_ID.match(uid) or re.match(r'^U-(F\d{3})-', uid)
+        wid = m.group(1) if m else None
+        if wid and wid in by_id:
+            excluded, why = is_excluded(by_id[wid], by_id)
+            if excluded:
+                raise ExcludedWishError(f'{uid} belongs to an excluded wish ({why})')
+    entry = {'at': utc_now(), 'name': name, 'description': description, 'source_units': list(source_units),
+             'evidence_status': evidence_status, 'status': 'proposed', 'open_and_rechecked': True}
+    with open(new_sciences_log_path(store), 'a', encoding='utf-8') as f:
+        f.write(json.dumps(entry, ensure_ascii=False) + '\n')
+    log.write('new_science_logged', name=name, sources=len(source_units))
+    return entry
+
+
+def read_new_sciences(store) -> list[dict]:
+    p = new_sciences_log_path(store)
+    if not p.exists():
+        return []
+    return [json.loads(line) for line in p.read_text(encoding='utf-8').splitlines() if line.strip()]
+
+
+# ---- re-check -----------------------------------------------------------------
+
+def create_science_recheck(store, log, science_dir: Path | None = None) -> dict:
+    """Periodic re-check: revisit science claims as science advances. It proposes status
+    changes only; changes still follow the ladder rules, and real-world steps need Ty."""
+    from .schema import new_unit
+    from .grader import default_rubric
+    science_dir = Path(science_dir) if science_dir else SCIENCE_DIR
+    ids = sorted(p.stem for p in science_dir.glob('SCI-*-GRADE.json'))
+    u = new_unit('SCIENCE', 'Periodic re-check of the AI sciences track',
+                 goal='Re-check the evidence status of science-track claims against new published results; propose status changes with evidence. Never mark anything established without replicated evidence.',
+                 role='reviewer', kind='task', difficulty='easy',
+                 inputs={'grade_units': ids, 'expected_contains': ['MOCK OUTPUT']})
+    u['id'] = 'SCI-RECHECK'
+    u['rubric'] = default_rubric('task')
+    u['acceptance'] = ['lists claims re-checked', 'proposes only status changes allowed by the evidence ladder',
+                       'never includes excluded (category E) wishes']
+    u['evidence_status'] = 'speculative'
+    if store.unit_path(u['id']).exists():
+        old = store.load_unit(u['id'])
+        old['inputs']['grade_units'] = ids
+        store.save_unit(old)
+        return old
+    store.save_unit(u)
+    log.write('science_recheck_created', unit_id=u['id'], claims=len(ids))
+    return u

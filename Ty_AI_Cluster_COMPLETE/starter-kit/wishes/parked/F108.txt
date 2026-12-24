@@ -1,0 +1,14 @@
+Wish: F108
+Status: parked
+Category: C (beyond what software can do today)
+
+Wish (paraphrase):
+Use at least 1 billion CPU/GPU units, including supercomputers.
+
+Reason it cannot be done today:
+Beyond this setup. Closest: the local scheduler design; large clusters cost money.
+
+What would have to become possible first:
+A real, verified capability far beyond today's hardware, AI and science, shown by published, repeatable results.
+
+Re-check: looked at by the periodic parked re-check; moving it to A or B needs grading and Ty's approval.

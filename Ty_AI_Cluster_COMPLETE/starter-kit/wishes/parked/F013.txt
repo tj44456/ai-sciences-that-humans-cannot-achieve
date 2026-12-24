@@ -1,0 +1,14 @@
+Wish: F013
+Status: parked
+Category: C (beyond what software can do today)
+
+Wish (paraphrase):
+Add another type of jinn with 50,000 times more brain matter than humans.
+
+Reason it cannot be done today:
+Beyond software: no system can have 50,000 times a human brain. Closest real thing: larger models and more compute, which still fall far short and cost money.
+
+What would have to become possible first:
+A real, verified capability far beyond today's hardware, AI and science, shown by published, repeatable results.
+
+Re-check: looked at by the periodic parked re-check; moving it to A or B needs grading and Ty's approval.

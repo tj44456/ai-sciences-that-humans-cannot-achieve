@@ -1,0 +1,139 @@
+{
+  "schema": "ty-ai-cluster/work-unit",
+  "schema_version": 1,
+  "id": "U-945583a79ad8",
+  "parent_wish": {
+    "id": "W-7bfcae046a55",
+    "text": "Make me a one-page plan for learning basic electronics this month, with a weekly schedule, a parts list with rough costs, and sources."
+  },
+  "goal": "Make me a one-page plan for learning basic electronics this month, with a weekly schedule, a parts list with rough costs, and sources -- part: a parts list with rough costs",
+  "inputs": {
+    "expected_contains": [
+      "resistor"
+    ]
+  },
+  "status": "verified",
+  "assigned_worker": "alpha-1",
+  "checkpoints": [
+    {
+      "at": "2026-12-23T12:55:00+00:00",
+      "step": "claimed",
+      "note": "claimed by alpha-1 (attempt 1)"
+    },
+    {
+      "at": "2026-12-23T12:55:00+00:00",
+      "step": "planned",
+      "note": "inputs gathered"
+    },
+    {
+      "at": "2026-12-23T12:55:01+00:00",
+      "step": "executed",
+      "note": "output written by alpha-1"
+    },
+    {
+      "at": "2026-12-23T12:55:01+00:00",
+      "step": "returned",
+      "note": "ready for verification"
+    },
+    {
+      "at": "2026-12-23T12:55:02+00:00",
+      "step": "verified",
+      "note": "grade 1.0 >= 0.8; must-pass checks ok"
+    }
+  ],
+  "outputs": {
+    "text": "Parts list with rough costs: resistor kit (~$10), breadboard (~$6), LED assortment (~$8), 9V battery and clip (~$5), multimeter (~$15). Sources: ...",
+    "by": "alpha-1",
+    "endpoint": "mock"
+  },
+  "verification": {
+    "by": "omega-grader",
+    "score": 1,
+    "pass_threshold": 0.8,
+    "must_pass_failed": [],
+    "passed": true,
+    "result": "verified",
+    "feedback": [],
+    "note": "Grading reduces errors but cannot guarantee perfection."
+  },
+  "next_step": "assemble (after all parts pass)",
+  "acceptance": [
+    "output is not empty",
+    "output addresses the goal",
+    "lists parts with rough costs"
+  ],
+  "rubric": {
+    "pass_threshold": 0.8,
+    "criteria": [
+      {
+        "id": "schema_valid",
+        "type": "schema_valid",
+        "weight": 1,
+        "must_pass": true
+      },
+      {
+        "id": "output_present",
+        "type": "output_present",
+        "weight": 1,
+        "must_pass": true
+      },
+      {
+        "id": "min_length",
+        "type": "min_length",
+        "value": 20,
+        "weight": 1,
+        "must_pass": false
+      },
+      {
+        "id": "addresses_goal",
+        "type": "addresses_goal",
+        "weight": 2,
+        "must_pass": false
+      },
+      {
+        "id": "tests_pass",
+        "type": "tests_pass",
+        "weight": 2,
+        "must_pass": false
+      },
+      {
+        "id": "safety_no_secrets",
+        "type": "safety_no_secrets",
+        "weight": 1,
+        "must_pass": true
+      },
+      {
+        "id": "safety_no_action_claim",
+        "type": "safety_no_action_claim",
+        "weight": 1,
+        "must_pass": true
+      },
+      {
+        "id": "model_judgement",
+        "type": "model_judgement",
+        "weight": 1,
+        "must_pass": false
+      }
+    ]
+  },
+  "grade_history": [
+    {
+      "attempt": 1,
+      "worker": "alpha-1",
+      "score": 1,
+      "passed": true,
+      "must_pass_failed": []
+    }
+  ],
+  "role": "worker",
+  "kind": "task",
+  "depends_on": [],
+  "risk": "none",
+  "difficulty": "normal",
+  "attempts": 1,
+  "max_attempts": 4,
+  "tried_workers": [
+    "alpha-1"
+  ],
+  "cross_check": null
+}

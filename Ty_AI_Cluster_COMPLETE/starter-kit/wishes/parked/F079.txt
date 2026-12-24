@@ -1,0 +1,14 @@
+Wish: F079
+Status: parked
+Category: C (beyond what software can do today)
+
+Wish (paraphrase):
+Run a type of code that runs everything including the OS on any device safely forever, never changing.
+
+Reason it cannot be done today:
+Beyond software as stated: no single unchanging code can run every OS forever. Closest: portable scripts with checksums.
+
+What would have to become possible first:
+A real, verified capability far beyond today's hardware, AI and science, shown by published, repeatable results.
+
+Re-check: looked at by the periodic parked re-check; moving it to A or B needs grading and Ty's approval.
