@@ -13,6 +13,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from .approval import ApprovalGate
+from .endpoints import resolve_worker_endpoint
 from .resources import compact
 from .scheduler import Scheduler
 from .scoreboard import Scoreboard
@@ -21,7 +22,7 @@ from .worker import Worker
 
 
 class Runner:
-    def __init__(self, store, log, worker_endpoint, checker_endpoint=None, max_parallel: int | None = 1, measured: dict | None = None):
+    def __init__(self, store, log, worker_endpoint, checker_endpoint=None, max_parallel: int | None = 1, measured: dict | None = None, worker_endpoints: dict | None = None):
         self.store = store
         self.log = log
         from .resources import current_plan
@@ -33,9 +34,21 @@ class Runner:
             max_parallel = 0 if self.resource_plan["effective"]["deferred"] else max(1, w)
         self.scheduler = Scheduler(store, log, max_parallel=max_parallel)
         self.worker_endpoint = worker_endpoint
-        self.checker_endpoint = checker_endpoint or worker_endpoint
-        self.verifier = Verifier(store, log, self.checker_endpoint)
+        self.worker_endpoints = worker_endpoints or {}
+        checker_name = "omega-checker"
+        self.checker_endpoint = checker_endpoint or resolve_worker_endpoint(
+            store, checker_name, worker_endpoint, self.worker_endpoints
+        )
+        self.verifier = Verifier(
+            store, log, self.checker_endpoint, endpoint_for=self.endpoint_for
+        )
         self.gate = ApprovalGate(store, log)
+
+    def endpoint_for(self, worker_name: str):
+        """Each worker uses its recorded endpoint; mock/shared fallback stays available."""
+        return resolve_worker_endpoint(
+            self.store, worker_name, self.worker_endpoint, self.worker_endpoints
+        )
 
     def run(self, wish_id: str, max_steps: int = 500) -> dict:
         """Process units until nothing more can run. max_steps is only a loop guard
@@ -65,7 +78,8 @@ class Runner:
             assignment = self.scheduler.assign_next(wish_id)
             if assignment:
                 unit, worker_name = assignment
-                Worker(self.store, self.log, self.worker_endpoint, worker_name or "alpha-1",
+                name = worker_name or "alpha-1"
+                Worker(self.store, self.log, self.endpoint_for(name), name,
                        resource_summary=compact(self.resource_plan)).run_unit(unit["id"])
                 continue
             break  # nothing left that can run now
