@@ -23,6 +23,8 @@ The starter kit is stdlib Python (no extra installs). Unzip `starter-kit.zip` (o
 python3 -m unittest discover -s tests -v
 ```
 
+The earlier conversation already installed the cluster kit on tysbox at `F:\TyAICluster\` and ran its tests there (72 passed). Safe category A and B wishes already ran on the real local model. Do not reinstall or undo that folder. Category C stays parked. Category E stays excluded. Physical wishes are not claimed to work.
+
 ## For AI agents
 
 Read [AGENTS.md](AGENTS.md) and [MOCKS.md](MOCKS.md) before changing this project.
