@@ -76,6 +76,8 @@ class Verifier:
             unit["status"] = "assembled" if unit["kind"] == "assemble" else "verified"
             unit["next_step"] = "report to Ty" if unit["kind"] == "assemble" else "assemble (after all parts pass)"
             add_checkpoint(unit, "verified", f"grade {grade['score']} >= {grade['pass_threshold']}; must-pass checks ok")
+            from .science import apply_cited_grade_evidence
+            apply_cited_grade_evidence(unit, self.log)
             self.store.save_unit(unit)
             self.log.write("unit_graded", unit_id=unit_id, worker=worker, score=grade["score"], passed=True,
                            status=unit["status"])
