@@ -384,14 +384,14 @@ A filled-in example unit file is in the build blueprint (Ty_AI_Cluster_Build_Blu
 
 ### Starter kit
 
-A small Python standard-library starter kit demonstrates the unit schema, scheduler, lock-file worker with checkpoints, Omega grader/verifier with rubrics and a failure ladder, scoreboard, approval gate, append-only log and crash-safe resume. It was built and tested on the assistant's box only, in mock mode; nothing was installed or run on tysbox. See starter-kit\README.md and starter-kit.zip.
+A small Python standard-library starter kit demonstrates the unit schema, scheduler, lock-file worker with checkpoints, Omega grader/verifier with rubrics and a failure ladder, scoreboard, approval gate, append-only log and crash-safe resume. The earlier conversation already installed that kit on tysbox at F:\TyAICluster\ and ran its tests there (72 passed). Safe category A and B wishes already ran on the real local model. Do not reinstall or undo that folder. See starter-kit\README.md and starter-kit.zip.
 
 ### Concrete next steps
 
-1. Create F:\TyAICluster\ (on F: or D:, not C:) with the folder layout in 3.5, and agree the unit schema.
-2. Copy the starter kit to tysbox only when Ty chooses, and run it in mock mode first.
+1. F:\TyAICluster\ already exists on F:. Do not recreate it, and do not put new cluster data on C:.
+2. The starter kit is already on tysbox. Do not recopy an older GitHub snapshot over the already-fixed kit.
 3. Run the planner by hand on 3-5 sample wishes and check that the units are small and clear.
-4. Connect one real local endpoint (LM Studio on 127.0.0.1:1235 or the loaded llama-server) and run **one** unit at a time (Slow mode).
+4. The real local endpoint 127.0.0.1:1235 was already used for a sample wish and for safe category A and B wishes. Any new real-model run still waits for Ty. Port 1705 stayed unused.
 5. Strengthen the Omega grader with the existing exact calculator checks and evidence review, and tune rubrics per kind of unit.
 6. Test resume-after-restart by stopping a worker mid-unit.
 7. Return the final report to the original ai request line record.
