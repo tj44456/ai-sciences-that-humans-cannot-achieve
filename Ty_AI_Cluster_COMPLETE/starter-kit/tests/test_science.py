@@ -275,6 +275,9 @@ class TestLoadingAndLogs(ScienceBase):
         self.assertEqual(s['status_counts'], {'verified': 7})
         # the normal wish F018 is not mixed with its science units
         self.assertEqual(self.store.units('F018'), [])
+        for unit in self.store.units('SCIENCE-F018'):
+            self.assertEqual(unit['evidence_status'], 'speculative', unit['id'])
+            self.assertEqual(unit.get('evidence_history') or [], [])
 
     def test_science_wish_runs_through_localhost_fixture(self):
         class Handler(BaseHTTPRequestHandler):
@@ -316,6 +319,44 @@ class TestLoadingAndLogs(ScienceBase):
             server.shutdown()
             server.server_close()
             thread.join(timeout=2)
+
+    def test_mock_run_does_not_change_evidence_status(self):
+        S.load_science_units_into_queue(self.store, self.log)
+        Runner(self.store, self.log, make_endpoint('mock'), max_parallel=1).run('SCIENCE-F018')
+        grade = self.store.load_unit('SCI-F018-GRADE')
+        self.assertEqual(grade['status'], 'verified')
+        self.assertEqual(grade['evidence_status'], 'speculative')
+        self.assertEqual(grade.get('evidence_history') or [], [])
+
+    def test_cited_literature_note_moves_one_step_only(self):
+        u = self.unit('SCI-F018-GRADE')
+        u['depends_on'] = []
+        u['status'] = 'returned'
+        u['outputs'] = {'text': (
+            'MOCK OUTPUT for goal: Evidence grading.\n'
+            'Literature note. Source: Carroll, Spacetime and Geometry.\n'
+            'This stays one step: consistent with known physics. Speculation is labelled.'
+        )}
+        self.store.save_unit(u)
+        from tycluster.verifier import Verifier
+        Verifier(self.store, self.log, make_endpoint('mock')).verify_unit(u['id'])
+        moved = self.store.load_unit(u['id'])
+        self.assertEqual(moved['status'], 'verified')
+        self.assertEqual(moved['evidence_status'], 'consistent-with-known-physics')
+        self.assertEqual(len(moved['evidence_history']), 1)
+        moved['status'] = 'returned'
+        moved['outputs'] = {'text': (
+            'MOCK OUTPUT for goal: Evidence grading.\n'
+            'Literature note. Source: another textbook.\n'
+            'Do not skip to simulated.'
+        )}
+        self.store.save_unit(moved)
+        Verifier(self.store, self.log, make_endpoint('mock')).verify_unit(moved['id'])
+        again = self.store.load_unit(moved['id'])
+        self.assertEqual(again['evidence_status'], 'consistent-with-known-physics')
+        self.assertEqual(len(again['evidence_history']), 1)
+        self.assertNotEqual(again['evidence_status'], 'simulated')
+        self.assertNotEqual(again['evidence_status'], 'established')
 
     def test_existing_wishes_loader_unaffected(self):
         res = W.load_units_into_queue(self.store, self.log)

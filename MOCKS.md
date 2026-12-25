@@ -266,12 +266,12 @@ This GitHub working copy still contains older snapshot files for some of those a
 
 ### M-027 Evidence ladder is unused by the runner
 
-- **file/location:** `tycluster/science.py` (`set_evidence_status`); all 1,233 science units
-- **what it does now:** Ladder rules are implemented and unit-tested. The runner never calls `set_evidence_status`. Every generated science unit is still `speculative` with empty `evidence_history`.
+- **file/location:** `tycluster/science.py` (`set_evidence_status`, `apply_cited_grade_evidence`); `tycluster/verifier.py`
+- **what it does now:** After a GRADE unit passes, a cited literature note may move `speculative` to `consistent-with-known-physics`. Mock verification is not evidence, so a mock run leaves every science unit `speculative`. A later literature note does not skip ahead. Nothing is marked established from this path.
 - **what real means:** After real literature, simulation, or test work, a GRADE unit may request a one-step status change with cited evidence. Mock verification is not evidence.
 - **acceptance tests needed:** Existing ladder tests stay. New test that a mock run does not change status, and that a cited literature note can move one step only.
 - **needs-Ty-approval:** no for desk grading; yes for real-world tests
-- **status:** mock
+- **status:** real
 
 ### M-028 Existing-app integration is not built
 

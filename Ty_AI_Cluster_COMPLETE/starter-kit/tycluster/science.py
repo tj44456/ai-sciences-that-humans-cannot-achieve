@@ -141,6 +141,32 @@ def set_evidence_status(unit: dict, new: str, evidence: list[dict] | None = None
     return unit
 
 
+CITED_SOURCE = re.compile(r'(?i)\b(source|citation)\s*:|\bhttps?://')
+
+
+def apply_cited_grade_evidence(unit: dict, log=None) -> dict:
+    """After a GRADE unit is verified, a cited literature note may move one step.
+
+    Mock verification is not evidence. A literature note never skips a step and
+    never marks a claim established.
+    """
+    kind = (unit.get('inputs') or {}).get('science_unit_type')
+    if kind != 'evidence_grading' and not str(unit.get('id', '')).endswith('-GRADE'):
+        return unit
+    text = ((unit.get('outputs') or {}).get('text') or '')
+    if not text.strip():
+        return unit
+    if not CITED_SOURCE.search(text) or not re.search(r'(?i)\bliterature\b', text):
+        return unit
+    current = unit.get('evidence_status', 'speculative')
+    if current != 'speculative':
+        return unit
+    evidence = [{'kind': 'literature', 'source': 'cited literature note'}]
+    return set_evidence_status(
+        unit, 'consistent-with-known-physics', evidence, by='grader', log=log
+    )
+
+
 # ---- exclusions and loading -------------------------------------------------
 
 def _catalog_index(catalog=None) -> dict:
