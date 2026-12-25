@@ -10,6 +10,9 @@ Rubric criteria have a "type":
   min_length        output has at least "value" characters
   required_content  output mentions each string in "values"
   addresses_goal    output shares meaningful words with the goal
+  required_sections output contains each named section heading
+  cited_sources     output names at least one source
+  calculator_result output includes a labelled computed or simulated result
   json_valid        output is valid JSON
   tests_pass        unit["inputs"]["expected_contains"] strings all appear
   safety_no_secrets output contains nothing that looks like a key/token  (must-pass)
@@ -132,10 +135,26 @@ class Grader:
         if t == "addresses_goal":
             goal_words = _words(unit.get("goal", ""))
             if not goal_words:
-                return True, "goal has no keywords"
-            hit = goal_words & _words(text)
-            need = max(1, min(2, len(goal_words)))
-            return (len(hit) >= need, f"{len(hit)} goal keywords found (need {need})")
+                keyword_ok, keyword_detail = True, "goal has no keywords"
+            else:
+                hit = goal_words & _words(text)
+                need = max(1, min(2, len(goal_words)))
+                keyword_ok, keyword_detail = (len(hit) >= need, f"{len(hit)} goal keywords found (need {need})")
+            if c.get("mode") != "real_work":
+                return keyword_ok, keyword_detail
+            extra_ok, extra_detail = _real_work_check(c, text)
+            if not keyword_ok:
+                return False, keyword_detail
+            return extra_ok, extra_detail
+        if t == "required_sections":
+            missing = [v for v in c.get("values", []) if v.lower() not in low]
+            return (not missing, "all sections present" if not missing else f"missing sections: {missing}")
+        if t == "cited_sources":
+            ok = bool(re.search(r"(?i)\b(source|sources|citation|cited)\b", text) or re.search(r"https?://", text))
+            return (ok, "source named" if ok else "no cited source")
+        if t == "calculator_result":
+            ok = bool(re.search(r"(?i)\b(computed|simulated)\b", text) and re.search(r"\d", text))
+            return (ok, "labelled calculator result present" if ok else "no labelled calculator result")
         if t == "json_valid":
             try:
                 json.loads(text)
@@ -170,6 +189,24 @@ class Grader:
             v = parse_verdict(raw)
             return (v["verdict"] == "verified", "advisory: " + v["notes"])
         return False, f"unknown criterion type {t!r}"
+
+
+def _real_work_check(c: dict, text: str) -> tuple[bool, str]:
+    """Stronger than keyword overlap: sections, a cited source, or a calculator result."""
+    low = text.lower()
+    sections = c.get("required_sections") or c.get("values") or []
+    missing = [v for v in sections if str(v).lower() not in low]
+    if missing:
+        return False, f"missing sections: {missing}"
+    has_source = bool(re.search(r"(?i)\b(source|sources|citation|cited)\b", text) or re.search(r"https?://", text))
+    has_calc = bool(re.search(r"(?i)\b(computed|simulated)\b", text) and re.search(r"\d", text))
+    if c.get("need_source") and not has_source:
+        return False, "no cited source"
+    if c.get("need_calculator") and not has_calc:
+        return False, "no labelled calculator result"
+    if not sections and not has_source and not has_calc:
+        return False, "real-work rubric needs a section, a cited source, or a calculator result"
+    return True, "real-work checks passed"
 
 
 def parse_verdict(raw: str) -> dict:

@@ -78,11 +78,11 @@ Inventory built by reading the starter kit on 24 December 2026: Python sources, 
 ### M-008 addresses_goal is keyword overlap
 
 - **file/location:** `tycluster/grader.py` (`addresses_goal`)
-- **what it does now:** Passes if the output shares a couple of words with the goal. It does not check that the work was actually done.
+- **what it does now:** The default `addresses_goal` check still uses keyword overlap, so mock runs keep working. A real-work rubric can also require sections, a cited source, or a labelled calculator result. Safety must-pass rules are unchanged.
 - **what real means:** Keep the cheap keyword check, and add stronger checks for real outputs (required sections, cited sources, or a calculator result) without weakening safety must-pass rules.
 - **acceptance tests needed:** Existing grader tests still pass. New tests that a keyword-only mock answer can fail a real-work rubric, and that a real answer can pass.
 - **needs-Ty-approval:** no
-- **status:** mock
+- **status:** real
 
 ### M-009 Omega model judgement is mock or skipped
 
