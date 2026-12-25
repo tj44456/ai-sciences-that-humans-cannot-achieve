@@ -192,3 +192,13 @@ Textbook check: Kandel, Schwartz, and Jessell, *Principles of Neural Science*, C
 ```
 python3 -c "from tycluster.nernst import nernst_potential; print(nernst_potential(20, 400, z=1))"
 ```
+
+## Goldman membrane-potential calculator
+
+`tycluster/goldman.py` computes the Goldman-Hodgkin-Katz membrane potential `V_m = (R T / F) * ln((P_K [K]_o + P_Na [Na]_o + P_Cl [Cl]_i) / (P_K [K]_i + P_Na [Na]_i + P_Cl [Cl]_o))` with the same stated CODATA constants as the Nernst calculator. Results are labelled `computed` and are at most `simulated` on the evidence ladder. This is classroom biophysics arithmetic, not medical advice, and it does not design proteins, molecules, pathogens, or organisms.
+
+Textbook check: Kandel, Schwartz, and Jessell, *Principles of Neural Science*, Chapter 7, Table 7-1 squid axon concentrations with resting permeability ratios `P_K : P_Na : P_Cl = 1.0 : 0.04 : 0.45` at `T = 20 °C`. The chapter states that the resting balance point is usually `-60 mV`. The kit test accepts that reference within 1.0 mV.
+
+```
+python3 -c "from tycluster.goldman import goldman_potential; print(goldman_potential(20, 400, 440, 50, 560, 52, p_k=1.0, p_na=0.04, p_cl=0.45))"
+```
