@@ -293,12 +293,12 @@ This GitHub working copy still contains older snapshot files for some of those a
 
 ### M-030 Cross-check agreement is word overlap
 
-- **file/location:** `tycluster/verifier.py` (`_similar`)
-- **what it does now:** Two answers "agree" if Jaccard word overlap is at least 0.5. README lists this as a known simple measure.
+- **file/location:** `tycluster/verifier.py` (`_similar`, `answers_agree`)
+- **what it does now:** Two answers still need Jaccard word overlap of at least 0.5. They also need matching numbers and matching labelled claims. A numeric or claim mismatch fails the cross-check and is never auto-accepted.
 - **what real means:** Keep a deterministic check, and add a stronger agreement test for real answers (shared claims, matching numbers) without auto-accepting disagreement.
 - **acceptance tests needed:** Existing cross-check pass/fail tests stay. New tests for numeric or claim mismatch.
 - **needs-Ty-approval:** no
-- **status:** mock
+- **status:** real
 
 ### M-031 Risk screen is a keyword list
 
