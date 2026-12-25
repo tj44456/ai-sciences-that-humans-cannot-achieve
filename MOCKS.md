@@ -24,7 +24,7 @@ Evidence from the conversation reports (23 December 2026, Alaska time):
 - A/B rubrics on the installed kit dropped the `MOCK OUTPUT` requirement. Empty catalog safety checks were made real. Catalog wishes were made visible to `run`.
 - The 1,233 science units were not started on tysbox. Physical wishes are not claimed to work. Science claims still move one evidence-ladder step at a time.
 
-This GitHub working copy still contains older snapshot files for some of those already-fixed items: `store.wishes()` still globs `W-*.json`, catalog safety checks still use empty `required_content` values, and prepared A/B units still expect `MOCK OUTPUT`. That snapshot must not replace the already-fixed tysbox kit.
+This GitHub working copy still contains older snapshot files for some of those already-fixed items: `store.wishes()` still globs `W-*.json`, and prepared A/B units still expect `MOCK OUTPUT`. Catalog safety checks on this GitHub snapshot now inspect `safety_no_bypass`, `safety_honest`, and `safety_no_real_world_without_approval` even when the prepared units still list empty values. That snapshot must not replace the already-fixed tysbox kit.
 
 ---
 
@@ -114,11 +114,11 @@ This GitHub working copy still contains older snapshot files for some of those a
 ### M-010 Safety must-pass checks with empty values always pass
 
 - **file/location:** prepared units under `wishes/units/` and `wishes/science/`; grader type `required_content`
-- **what it does now:** On the already-fixed conversation/tysbox kit, those empty catalog safety checks were made real: `safety_no_bypass`, `safety_honest`, and `safety_readonly_first` inspect the output and stay must-pass. This GitHub snapshot still has the older grader and unit files, where empty `required_content` values always pass. Do not copy that snapshot over `F:\TyAICluster\`.
+- **what it does now:** `safety_no_bypass`, `safety_honest`, and `safety_no_real_world_without_approval` stay must-pass. The grader inspects those criterion ids even when they are still `required_content` with empty values, so a bypass, dishonest "already done", or unapproved real-world claim fails the matching check. Mock outputs still pass. On the already-fixed conversation/tysbox kit, those empty catalog safety checks were already made real: `safety_no_bypass`, `safety_honest`, and `safety_readonly_first` inspect the output and stay must-pass. Do not copy this GitHub snapshot over `F:\TyAICluster\`.
 - **what real means:** Those safety rules are real grader checks (patterns or structured review), still must-pass, and still never weakened.
 - **acceptance tests needed:** Existing safety tests still pass. New tests that a bypass, dishonest "already done", or unapproved real-world claim fails the matching must-pass check.
 - **needs-Ty-approval:** no
-- **status:** real on the installed tysbox kit — empty catalog safety checks were already made real there. This GitHub snapshot still has the older files.
+- **status:** real
 
 ### M-011 Category A/B units are graded on the string MOCK OUTPUT
 
