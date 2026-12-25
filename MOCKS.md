@@ -78,11 +78,11 @@ This GitHub working copy still contains older snapshot files for some of those a
 ### M-006 OpenAI-compatible chat path is untested against a server
 
 - **file/location:** `tycluster/endpoints.py` (`OpenAICompatibleEndpoint.chat`); `tests/test_kit.py` (`TestEndpoints`)
-- **what it does now:** The class can POST to `/chat/completions` on localhost. Tests only check that a remote URL is refused and that a localhost URL is accepted. No test calls `chat()`.
+- **what it does now:** `chat()` is covered by a stdlib localhost `http.server` fixture: one returns a chat completion, one returns HTTP 500 and `chat()` raises `EndpointError`. Remote URLs are still refused. Live use of Ty's LM Studio still needs Ty.
 - **what real means:** `chat()` is covered by a localhost test server or fixture, including error handling. Live use on tysbox still needs Ty.
 - **acceptance tests needed:** Keep the remote-refuse and localhost-allow tests. Add a stdlib `http.server` fixture that returns a chat completion and one that returns an error.
 - **needs-Ty-approval:** no for the fixture tests; yes to call Ty's LM Studio
-- **status:** mock
+- **status:** real
 
 ### M-007 Rule-based wish splitter stands in for a planner
 

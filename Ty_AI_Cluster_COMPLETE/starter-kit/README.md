@@ -91,6 +91,8 @@ python3 -m tycluster run --home ./cluster_home --endpoint openai_compatible --ba
 
 Only localhost URLs are accepted, unless remote use is enabled on purpose in code. If the local server needs a key, put it in an environment variable and pass the variable's NAME with --api-key-env. Never write keys into files.
 
+Tests cover `OpenAICompatibleEndpoint.chat()` with a stdlib localhost fixture. That fixture is not Ty's LM Studio. Calling a real model on tysbox still waits for Ty.
+
 ## Work-unit schema (short)
 
 Required fields: schema, schema_version, id, parent_wish {id, text}, goal, inputs, status, assigned_worker, checkpoints [{at, step, note}], outputs, verification, next_step, acceptance, rubric {pass_threshold, criteria [{id, type, weight, must_pass}]}.
@@ -172,3 +174,12 @@ Openness does not override evidence: strange ideas get a fair test, and failed t
 ```
 python3 -c "from fractions import Fraction; from tycluster.hardy_weinberg import from_q; print(from_q(Fraction(1,5)))"
 ```
+
+## Exact population-growth calculator
+
+`tycluster/population_growth.py` computes discrete exponential growth and logistic steps with `fractions.Fraction`. Results are labelled `computed`. This is classroom arithmetic, not a field count, and it does not design proteins, molecules, pathogens, or organisms.
+
+```
+python3 -c "from tycluster.population_growth import exponential; print(exponential(100, 2, 3))"
+```
+
