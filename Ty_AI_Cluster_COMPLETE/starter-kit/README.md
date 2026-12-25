@@ -4,7 +4,7 @@ A small starter kit for Ty's multi-AI cluster idea, written in **Python 3 standa
 
 > This is **software** that organizes AI work the way a CPU/GPU or compute cluster organizes jobs (Folding@home work units, a Slurm-style scheduler, a router across model endpoints). It is **not** hardware, and it does not guarantee that every wish is fulfilled.
 
-It was built and tested on the assistant's box only. Nothing was installed or run on tysbox.
+The earlier conversation already installed the cluster kit on tysbox at `F:\TyAICluster\` and ran its tests there (72 passed). Safe category A and B wishes already ran on the real local model `qwen3-4b-instruct-2507` at `127.0.0.1:1235`. Held wishes F004, F023, F151, F229, and F165 stay held. Category C stays parked. Category D stays information-only. Category E stays excluded. Do not reinstall or undo `F:\TyAICluster\`. New cluster data stays on D: or F:, not C:. This GitHub snapshot still includes older mock A/B rubrics and `W-*` only wish loading; catalog safety checks now inspect the empty must-pass ids. Do not copy it over the already-fixed tysbox kit. The 1,233 science units were not started on tysbox.
 
 ## What it does
 
@@ -183,3 +183,12 @@ python3 -c "from fractions import Fraction; from tycluster.hardy_weinberg import
 python3 -c "from tycluster.population_growth import exponential; print(exponential(100, 2, 3))"
 ```
 
+## Nernst potential calculator
+
+`tycluster/nernst.py` computes the Nernst equilibrium potential `E = (R T / z F) * ln([out] / [in])` with stated CODATA constants `R = 8.314462618 J mol^-1 K^-1` and `F = 96485.3321 C mol^-1`. Results are labelled `computed` and are at most `simulated` on the evidence ladder. This is classroom biophysics arithmetic, not medical advice, and it does not design proteins, molecules, pathogens, or organisms.
+
+Textbook check: Kandel, Schwartz, and Jessell, *Principles of Neural Science*, Chapter 7, Table 7-1, squid axon K+ with `[out] = 20 mM`, `[in] = 400 mM`, `z = +1`, `T = 20 °C`, published `E_K = -75 mV`. The kit test accepts that reference within 1.0 mV.
+
+```
+python3 -c "from tycluster.nernst import nernst_potential; print(nernst_potential(20, 400, z=1))"
+```
