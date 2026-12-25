@@ -174,3 +174,12 @@ Openness does not override evidence: strange ideas get a fair test, and failed t
 ```
 python3 -c "from fractions import Fraction; from tycluster.hardy_weinberg import from_q; print(from_q(Fraction(1,5)))"
 ```
+
+## Exact population-growth calculator
+
+`tycluster/population_growth.py` computes discrete exponential growth and logistic steps with `fractions.Fraction`. Results are labelled `computed`. This is classroom arithmetic, not a field count, and it does not design proteins, molecules, pathogens, or organisms.
+
+```
+python3 -c "from tycluster.population_growth import exponential; print(exponential(100, 2, 3))"
+```
+
