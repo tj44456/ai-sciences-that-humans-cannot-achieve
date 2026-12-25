@@ -4,7 +4,7 @@ A small starter kit for Ty's multi-AI cluster idea, written in **Python 3 standa
 
 > This is **software** that organizes AI work the way a CPU/GPU or compute cluster organizes jobs (Folding@home work units, a Slurm-style scheduler, a router across model endpoints). It is **not** hardware, and it does not guarantee that every wish is fulfilled.
 
-It was built and tested on the assistant's box only. Nothing was installed or run on tysbox.
+The earlier conversation already installed the cluster kit on tysbox at `F:\TyAICluster\` and ran its tests there (72 passed). Safe category A and B wishes already ran on the real local model `qwen3-4b-instruct-2507` at `127.0.0.1:1235`. Held wishes F004, F023, F151, F229, and F165 stay held. Category C stays parked. Category D stays information-only. Category E stays excluded. Do not reinstall or undo `F:\TyAICluster\`. New cluster data stays on D: or F:, not C:. This GitHub snapshot still includes older mock A/B rubrics and `W-*` only wish loading; catalog safety checks now inspect the empty must-pass ids. Do not copy it over the already-fixed tysbox kit. The 1,233 science units were not started on tysbox.
 
 ## What it does
 
