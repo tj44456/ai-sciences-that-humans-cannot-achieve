@@ -168,11 +168,11 @@ This GitHub working copy still contains older snapshot files for some of those a
 ### M-016 Kit and science tests run only in mock mode
 
 - **file/location:** `tests/test_kit.py`, `tests/test_wishes.py`, `tests/test_science.py`
-- **what it does now:** Pipeline tests construct `MockEndpoint` / `make_endpoint('mock')`. Science sample `SCIENCE-F018` is verified as 7 mock units.
+- **what it does now:** Mock pipeline tests stay. Additional tests run the wish pipeline and `SCIENCE-F018` against a stdlib localhost OpenAI-compatible fixture. Live use of Ty's LM Studio still needs Ty.
 - **what real means:** Mock tests stay. Additional tests cover real or fixture endpoints. Mock tests are never deleted to make a real path look green.
 - **acceptance tests needed:** Full suite `python3 -m unittest discover -s tests -v` stays green after every change.
 - **needs-Ty-approval:** no
-- **status:** mock
+- **status:** real
 
 ### M-017 SimulatedCrash is a test hook
 

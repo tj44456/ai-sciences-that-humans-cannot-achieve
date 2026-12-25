@@ -138,6 +138,23 @@ class TestEndToEndMock(Base):
         self.assertEqual(run.returncode, 0, run.stderr)
         self.assertIn('"assembled": 1', run.stdout)
 
+    def test_full_pipeline_localhost_fixture(self):
+        server = _LocalChatServer("pipeline")
+        try:
+            ep = OpenAICompatibleEndpoint(server.base_url, "fixture-model")
+            runner = Runner(self.store, self.log, ep, checker_endpoint=ep, max_parallel=1)
+            wish = runner.scheduler.submit_wish(WISH)
+            summary = runner.run(wish["id"])
+            self.assertEqual(summary["status_counts"].get("verified"), 3)
+            self.assertEqual(summary["status_counts"].get("assembled"), 1)
+            report = (self.home / "results" / f"{wish['id']}-result.md").read_text()
+            self.assertIn("Assembled answer", report)
+            unit = self.store.units(wish["id"], status="verified")[0]
+            self.assertIn("openai_compatible", (unit.get("outputs") or {}).get("endpoint", ""))
+            self.assertIn("MOCK OUTPUT", (unit.get("outputs") or {}).get("text", ""))
+        finally:
+            server.close()
+
 
 class TestLocksAndResume(Base):
     def test_lock_is_exclusive(self):
@@ -427,11 +444,20 @@ class _LocalChatHandler(BaseHTTPRequestHandler):
             self.wfile.write(payload)
             return
         user = ""
+        system = ""
         messages = type(self).last_request["body"].get("messages") or []
         if messages:
             user = messages[-1].get("content", "")
+            system = messages[0].get("content", "")
+        if type(self).mode == "pipeline":
+            if "ROLE: checker" in system:
+                content = json.dumps({"verdict": "verified", "notes": "fixture checker"})
+            else:
+                content = "MOCK OUTPUT for goal: " + user + "\n- fixture point one\n- fixture point two"
+        else:
+            content = "FIXTURE REPLY for: " + user
         payload = json.dumps({
-            "choices": [{"message": {"content": "FIXTURE REPLY for: " + user}}],
+            "choices": [{"message": {"content": content}}],
         }).encode("utf-8")
         self.send_response(200)
         self.send_header("Content-Type", "application/json")
