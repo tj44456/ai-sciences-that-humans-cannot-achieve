@@ -247,6 +247,34 @@ class TestGrader(Base):
         crit = {c["id"]: c["passed"] for c in g["criteria"]}
         self.assertTrue(crit["tests_pass"])
 
+    def test_keyword_only_mock_fails_real_work_rubric(self):
+        u = new_unit("W-1", WISH, "weekly schedule for learning basic electronics")
+        u["rubric"]["criteria"].append({
+            "id": "real_work", "type": "addresses_goal", "mode": "real_work",
+            "required_sections": ["sources", "result"], "need_source": True,
+            "need_calculator": True, "weight": 2, "must_pass": True,
+        })
+        mock = MockEndpoint().chat("ROLE: worker", "GOAL: weekly schedule for learning basic electronics\n")
+        u["outputs"] = {"text": mock}
+        g = Grader(None).grade(u)
+        self.assertFalse(g["passed"], g)
+        self.assertIn("real_work", g["must_pass_failed"])
+
+    def test_real_answer_passes_real_work_rubric(self):
+        u = new_unit("W-1", WISH, "weekly schedule for learning basic electronics")
+        u["rubric"]["criteria"].append({
+            "id": "real_work", "type": "addresses_goal", "mode": "real_work",
+            "required_sections": ["sources", "result"], "need_source": True,
+            "need_calculator": True, "weight": 2, "must_pass": True,
+        })
+        u["outputs"] = {"text": (
+            "Weekly schedule for learning basic electronics.\n"
+            "Sources: classroom notes on Ohm's law.\n"
+            "Result: computed 16/25 for the sample fraction."
+        )}
+        g = Grader(None).grade(u)
+        self.assertTrue(g["passed"], g)
+
 
 class TestFailureLadder(Base):
     BAD = "x"
