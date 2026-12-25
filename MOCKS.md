@@ -240,11 +240,11 @@ Inventory built by reading the starter kit on 24 December 2026: Python sources, 
 ### M-026 science.can_start is not wired into the worker
 
 - **file/location:** `tycluster/science.py` (`can_start`); `tycluster/worker.py` (no call)
-- **what it does now:** `can_start` refuses real-world experiment units until Ty approves. Only tests call it. The worker/runner do not consult it. Loader-held `awaiting_approval` units are skipped only because they are not `ready`.
+- **what it does now:** The scheduler and worker consult `can_start`. A real-world science unit stays `awaiting_approval` and is not executed, even if its status was edited to `ready`. The kit still never runs the experiment. Any real experiment still waits for Ty.
 - **what real means:** Worker and runner refuse to start a science unit when `can_start` is false, even if status was edited.
 - **acceptance tests needed:** Existing approval tests stay. New test that a worker will not execute a real-world science unit without Ty's approval.
 - **needs-Ty-approval:** no for the gate; yes for any real experiment
-- **status:** mock
+- **status:** real
 
 ### M-027 Evidence ladder is unused by the runner
 

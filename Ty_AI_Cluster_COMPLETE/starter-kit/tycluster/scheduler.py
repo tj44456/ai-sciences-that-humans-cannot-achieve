@@ -132,7 +132,20 @@ class Scheduler:
     def ready_units(self, wish_id: str | None = None) -> list[dict]:
         units = self.store.units(wish_id)
         by_id = {u["id"]: u for u in self.store.units()}
-        ready = [u for u in units if u["status"] == "ready" and self._deps_settled(u, by_id)]
+        ready = []
+        for u in units:
+            if u["status"] != "ready" or not self._deps_settled(u, by_id):
+                continue
+            if str(u.get("id", "")).startswith("SCI-") or "evidence_status" in u:
+                from .science import can_start
+                ok, reason = can_start(u)
+                if not ok:
+                    u["status"] = "awaiting_approval"
+                    u["next_step"] = reason or "awaiting approval"
+                    self.store.save_unit(u)
+                    self.log.write("unit_blocked_can_start", unit_id=u["id"], reason=u["next_step"])
+                    continue
+            ready.append(u)
         # Easy units first, so a weak worker can be given easier work.
         ready.sort(key=lambda u: (u.get("difficulty") != "easy", u.get("created_at", "")))
         return ready

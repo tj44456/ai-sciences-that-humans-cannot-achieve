@@ -154,7 +154,7 @@ Spec: ../AI_Sciences_That_Humans_Cannot_Achieve.txt (plain text, written for Gro
 - The 7-step pipeline per wish: LIT literature_synthesis, PAT hidden_pattern_discovery, HYP hypothesis_generation, SIM simulation_modeling, TEST safe_test_design, XCHK independent_cross_check, GRADE evidence_grading.
 - Extra fields: hypothesis, science_fields, evidence_status, evidence_history, falsification_test, science_unit_type, ai_contribution, open_and_rechecked, real_world_experiment, requires_ty_approval.
 - Evidence ladder: speculative -> consistent-with-known-physics -> simulated -> predicted -> tested -> replicated -> established; side statuses disproven and blocked-by-known-law (with a reason). Claims move up one step at a time with the right kind of evidence, and "established" needs independent replication. Nothing is marked "proven". Claims stay open and are re-checked (SCI-RECHECK).
-- tycluster/science.py: ladder rules, validation, loader, real-world experiment approval (only Ty), new sciences log (cluster_home/science/new_sciences_log.jsonl), re-check.
+- tycluster/science.py: ladder rules, validation, loader, real-world experiment approval (only Ty), new sciences log (cluster_home/science/new_sciences_log.jsonl), re-check. The scheduler and worker refuse to start a science unit when `can_start` is false, even if status was edited.
 - tests/test_science.py: tests for the science track.
 - Load science units separately (they are not picked up by the normal wishes loader):
 
