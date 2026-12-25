@@ -69,11 +69,11 @@ This GitHub working copy still contains older snapshot files for some of those a
 ### M-005 Runner ignores each worker's endpoint field
 
 - **file/location:** `tycluster/runner.py`, `tycluster/cli.py`
-- **what it does now:** `workers.json` stores an endpoint kind per worker, but `Runner` sends every worker and the checker through the single endpoint object passed in. The CLI builds one endpoint for the whole run.
+- **what it does now:** Each worker and the checker use the endpoint recorded for that worker. A recorded `mock` endpoint uses the run fallback, so mock stays available. A `worker_endpoints` map can give two workers two endpoint objects. Mixed mock/localhost runs stay possible. Using a real model on tysbox still waits for Ty.
 - **what real means:** Each worker uses the endpoint recorded for that worker (mock or a named local server). Mixed mock/real runs stay possible.
 - **acceptance tests needed:** Existing runner tests still pass with one shared mock. New test that two workers can use two endpoint objects.
 - **needs-Ty-approval:** no for the software change; yes before using real endpoints on tysbox
-- **status:** mock
+- **status:** real
 
 ### M-006 OpenAI-compatible chat path is untested against a server
 

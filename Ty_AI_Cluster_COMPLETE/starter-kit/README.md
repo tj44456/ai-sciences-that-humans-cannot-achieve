@@ -114,6 +114,7 @@ See examples/example_unit.json for a filled-in unit.
 
 - The planner is rule-based and simple.
 - Mock mode returns placeholder text; it proves the pipeline, not answer quality.
+- Each worker uses the endpoint recorded for that worker. A recorded `mock` endpoint uses the run fallback (still mock unless a local server is passed). Mixed mock and localhost endpoints are allowed. Mock stays the test fallback.
 - The keyword risk screen is cautious but not complete; Ty's judgement stays the final gate.
 - Cross-check agreement is a simple word-overlap measure.
 
@@ -163,3 +164,11 @@ python3 -m tycluster run --home ./cluster_home --endpoint mock --wish-id SCIENCE
 Each wish's science units are queued as the wish "SCIENCE-<wish>" (for example SCIENCE-F018), separate from the normal wish F018. Store.units() also lists SCI- units.
 
 Openness does not override evidence: strange ideas get a fair test, and failed tests count. Grading reduces errors but cannot guarantee truth.
+
+## Exact Hardy-Weinberg calculator
+
+`tycluster/hardy_weinberg.py` computes allele and genotype frequencies for one autosomal locus with two alleles, using `fractions.Fraction`. Results are labelled `computed`. This is arithmetic, not a lab result, and it does not design proteins, molecules, pathogens, or organisms.
+
+```
+python3 -c "from fractions import Fraction; from tycluster.hardy_weinberg import from_q; print(from_q(Fraction(1,5)))"
+```
