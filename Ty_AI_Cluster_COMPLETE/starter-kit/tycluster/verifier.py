@@ -31,11 +31,12 @@ def _similar(a: str, b: str) -> float:
 
 
 class Verifier:
-    def __init__(self, store, log, endpoint, name: str = "omega-checker", agree_threshold: float = 0.5):
+    def __init__(self, store, log, endpoint, name: str = "omega-checker", agree_threshold: float = 0.5, endpoint_for=None):
         self.store = store
         self.log = log
         self.endpoint = endpoint
         self.name = name
+        self.endpoint_for = endpoint_for
         self.grader = Grader(endpoint, name)
         self.scoreboard = Scoreboard(store.home)
         self.agree_threshold = agree_threshold
@@ -129,8 +130,9 @@ class Verifier:
         for name in pair:
             lock = Lock(self.store.home, unit["id"] + f".crosscheck-{name}", name)
             lock.acquire()
+            endpoint = self.endpoint_for(name) if self.endpoint_for else self.endpoint
             try:
-                text = self.endpoint.chat(WORKER_SYSTEM, prompt)
+                text = endpoint.chat(WORKER_SYSTEM, prompt)
                 err = None
             except Exception as exc:  # endpoint failure counts as a failed answer
                 text, err = "", f"{type(exc).__name__}: {exc}"
@@ -153,7 +155,8 @@ class Verifier:
                        f"two workers: both passed={both_pass}, agreement={agreement:.2f}")
         if unit["cross_check"]["passed"]:
             best = max(answers, key=lambda a: a["grade"]["score"])
-            unit["outputs"] = {"text": best["text"], "by": best["worker"], "endpoint": self.endpoint.name,
+            best_endpoint = self.endpoint_for(best["worker"]) if self.endpoint_for else self.endpoint
+            unit["outputs"] = {"text": best["text"], "by": best["worker"], "endpoint": best_endpoint.name,
                                "cross_checked_by": [a["worker"] for a in answers]}
             unit["verification"] = best["grade"]
             unit["status"] = "assembled" if unit["kind"] == "assemble" else "verified"

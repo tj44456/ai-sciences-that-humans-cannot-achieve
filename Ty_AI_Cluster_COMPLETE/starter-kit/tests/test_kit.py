@@ -331,6 +331,25 @@ class TestScoreboard(Base):
         self.assertIn("alpha-1", data["workers"])
 
 
+class NamedEndpoint:
+    """Test double with a distinct name and tagged output."""
+
+    def __init__(self, name):
+        self.name = name
+        self.calls = 0
+
+    def chat(self, system, user):
+        self.calls += 1
+        if "ROLE: checker" in system:
+            return json.dumps({"verdict": "verified", "notes": "named checker " + self.name})
+        if "ROLE: assembler" in system:
+            return "MOCK ASSEMBLED ANSWER from " + self.name + "\n" + user.strip()
+        goal = ""
+        if "GOAL:" in user:
+            goal = user.split("GOAL:", 1)[1].split("\n", 1)[0].strip()
+        return f"MOCK OUTPUT for goal: {goal}\nFROM {self.name}\n- point one\n- point two\n- point three"
+
+
 class TestEndpoints(unittest.TestCase):
     def test_remote_endpoint_refused_by_default(self):
         with self.assertRaises(EndpointError):
@@ -339,6 +358,37 @@ class TestEndpoints(unittest.TestCase):
     def test_local_endpoint_allowed(self):
         ep = OpenAICompatibleEndpoint("http://127.0.0.1:1235/v1", "m")
         self.assertIn("1235", ep.name)
+
+
+class TestPerWorkerEndpoints(Base):
+    def test_two_workers_can_use_two_endpoint_objects(self):
+        ep1 = NamedEndpoint("endpoint-alpha-1")
+        ep2 = NamedEndpoint("endpoint-alpha-2")
+        shared = MockEndpoint()
+        runner = Runner(
+            self.store, self.log, shared, max_parallel=1,
+            worker_endpoints={"alpha-1": ep1, "alpha-2": ep2},
+        )
+        wish = runner.scheduler.submit_wish("Write a short poem about rain")
+        runner.run(wish["id"])
+        task = [u for u in self.store.units(wish["id"]) if u["kind"] == "task"][0]
+        self.assertEqual(task["status"], "verified")
+        assigned = task["assigned_worker"]
+        expected = {"alpha-1": ep1, "alpha-2": ep2}[assigned]
+        self.assertEqual(task["outputs"]["endpoint"], expected.name)
+        self.assertIn(f"FROM {expected.name}", task["outputs"]["text"])
+        self.assertGreater(expected.calls, 0)
+        other = ep2 if expected is ep1 else ep1
+        self.assertEqual(other.calls, 0)
+
+    def test_shared_mock_endpoint_still_works(self):
+        runner = Runner(self.store, self.log, MockEndpoint(), max_parallel=1)
+        wish = runner.scheduler.submit_wish(WISH)
+        summary = runner.run(wish["id"])
+        self.assertEqual(summary["status_counts"].get("verified"), 3)
+        self.assertEqual(summary["status_counts"].get("assembled"), 1)
+        task = [u for u in self.store.units(wish["id"]) if u["kind"] == "task"][0]
+        self.assertEqual(task["outputs"]["endpoint"], "mock")
 
 
 class TestNoDeletion(unittest.TestCase):

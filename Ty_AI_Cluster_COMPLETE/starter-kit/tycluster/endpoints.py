@@ -102,3 +102,43 @@ def make_endpoint(kind: str, base_url: str | None = None, model: str | None = No
             raise EndpointError("openai_compatible needs --base-url and --model")
         return OpenAICompatibleEndpoint(base_url, model, api_key_env=api_key_env)
     raise EndpointError(f"unknown endpoint kind: {kind}")
+
+
+def _record_kind(record: dict | None) -> str:
+    if not record:
+        return "mock"
+    endpoint = record.get("endpoint", "mock")
+    if isinstance(endpoint, dict):
+        return str(endpoint.get("kind") or endpoint.get("endpoint") or "mock")
+    return str(endpoint or "mock")
+
+
+def resolve_worker_endpoint(store, name: str, fallback, registry: dict | None = None):
+    """Return the endpoint recorded for one worker.
+
+    A test or caller may pass a registry of worker name -> endpoint object.
+    A workers.json record of "mock" (the default) uses the fallback endpoint,
+    so mock stays available and existing shared-endpoint tests keep working.
+    A record of openai_compatible uses that worker's own localhost server.
+    """
+    if registry and name in registry:
+        return registry[name]
+    record = None
+    for worker in store.workers():
+        if worker.get("name") == name:
+            record = worker
+            break
+    kind = _record_kind(record)
+    if kind in ("", "mock"):
+        return fallback
+    if kind == "openai_compatible":
+        spec = record.get("endpoint") if isinstance(record.get("endpoint"), dict) else record
+        base_url = spec.get("base_url") or getattr(fallback, "base_url", None)
+        model = spec.get("model") or getattr(fallback, "model", None)
+        api_key_env = spec.get("api_key_env") or getattr(fallback, "api_key_env", None)
+        if not base_url or not model:
+            raise EndpointError(
+                f"worker {name!r} is recorded as openai_compatible but has no base_url and model"
+            )
+        return OpenAICompatibleEndpoint(base_url, model, api_key_env=api_key_env)
+    raise EndpointError(f"worker {name!r} has unknown endpoint kind: {kind}")
