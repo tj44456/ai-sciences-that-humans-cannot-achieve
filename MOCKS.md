@@ -96,11 +96,11 @@ Inventory built by reading the starter kit on 24 December 2026: Python sources, 
 ### M-010 Safety must-pass checks with empty values always pass
 
 - **file/location:** prepared units under `wishes/units/` and `wishes/science/`; grader type `required_content`
-- **what it does now:** Criteria such as `safety_no_bypass`, `safety_honest`, and `safety_no_real_world_without_approval` are `required_content` with `"values": []`. Empty required lists always pass, so those must-pass checks do not inspect the output.
+- **what it does now:** `safety_no_bypass`, `safety_honest`, and `safety_no_real_world_without_approval` stay must-pass. The grader inspects those criterion ids even when they are still `required_content` with empty values, so a bypass, dishonest "already done", or unapproved real-world claim fails the matching check. Mock outputs still pass.
 - **what real means:** Those safety rules are real grader checks (patterns or structured review), still must-pass, and still never weakened.
 - **acceptance tests needed:** Existing safety tests still pass. New tests that a bypass, dishonest "already done", or unapproved real-world claim fails the matching must-pass check.
 - **needs-Ty-approval:** no
-- **status:** mock
+- **status:** real
 
 ### M-011 Category A/B units are graded on the string MOCK OUTPUT
 
