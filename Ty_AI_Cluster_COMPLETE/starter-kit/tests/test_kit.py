@@ -8,7 +8,9 @@ import os
 import subprocess
 import sys
 import tempfile
+import threading
 import unittest
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
 KIT = Path(__file__).resolve().parents[1]
@@ -350,6 +352,60 @@ class NamedEndpoint:
         return f"MOCK OUTPUT for goal: {goal}\nFROM {self.name}\n- point one\n- point two\n- point three"
 
 
+class _LocalChatHandler(BaseHTTPRequestHandler):
+    """Stdlib fixture for OpenAI-compatible /chat/completions. Localhost only."""
+
+    mode = "ok"
+    last_request = None
+
+    def do_POST(self):
+        length = int(self.headers.get("Content-Length", "0"))
+        raw = self.rfile.read(length)
+        type(self).last_request = {
+            "path": self.path,
+            "body": json.loads(raw.decode("utf-8")) if raw else {},
+        }
+        if type(self).mode == "error":
+            payload = b'{"error":"fixture failure"}'
+            self.send_response(500)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(payload)))
+            self.end_headers()
+            self.wfile.write(payload)
+            return
+        user = ""
+        messages = type(self).last_request["body"].get("messages") or []
+        if messages:
+            user = messages[-1].get("content", "")
+        payload = json.dumps({
+            "choices": [{"message": {"content": "FIXTURE REPLY for: " + user}}],
+        }).encode("utf-8")
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(payload)))
+        self.end_headers()
+        self.wfile.write(payload)
+
+    def log_message(self, format, *args):
+        return
+
+
+class _LocalChatServer:
+    def __init__(self, mode="ok"):
+        handler = type("Handler", (_LocalChatHandler,), {"mode": mode, "last_request": None})
+        self.handler = handler
+        self.server = HTTPServer(("127.0.0.1", 0), handler)
+        self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
+        self.thread.start()
+        host, port = self.server.server_address
+        self.base_url = f"http://{host}:{port}/v1"
+
+    def close(self):
+        self.server.shutdown()
+        self.server.server_close()
+        self.thread.join(timeout=2)
+
+
 class TestEndpoints(unittest.TestCase):
     def test_remote_endpoint_refused_by_default(self):
         with self.assertRaises(EndpointError):
@@ -358,6 +414,28 @@ class TestEndpoints(unittest.TestCase):
     def test_local_endpoint_allowed(self):
         ep = OpenAICompatibleEndpoint("http://127.0.0.1:1235/v1", "m")
         self.assertIn("1235", ep.name)
+
+    def test_chat_reads_localhost_fixture_completion(self):
+        server = _LocalChatServer("ok")
+        try:
+            ep = OpenAICompatibleEndpoint(server.base_url, "fixture-model")
+            reply = ep.chat("ROLE: worker", "GOAL: add two numbers")
+            self.assertEqual(reply, "FIXTURE REPLY for: GOAL: add two numbers")
+            posted = server.handler.last_request
+            self.assertEqual(posted["path"], "/v1/chat/completions")
+            self.assertEqual(posted["body"]["model"], "fixture-model")
+            self.assertEqual(posted["body"]["messages"][0]["content"], "ROLE: worker")
+        finally:
+            server.close()
+
+    def test_chat_raises_on_localhost_fixture_error(self):
+        server = _LocalChatServer("error")
+        try:
+            ep = OpenAICompatibleEndpoint(server.base_url, "fixture-model")
+            with self.assertRaises(EndpointError):
+                ep.chat("ROLE: worker", "GOAL: add two numbers")
+        finally:
+            server.close()
 
 
 class TestPerWorkerEndpoints(Base):
