@@ -26,6 +26,15 @@ def _done_steps(unit: dict) -> set[str]:
     return {c["step"] for c in unit.get("checkpoints", [])}
 
 
+def _science_cannot_start(unit: dict) -> tuple[bool, str]:
+    """Science units consult can_start even if status was edited to ready."""
+    if not (str(unit.get("id", "")).startswith("SCI-") or "evidence_status" in unit):
+        return False, ""
+    from .science import can_start
+    ok, reason = can_start(unit)
+    return (not ok), reason
+
+
 class Worker:
     def __init__(self, store, log, endpoint, name: str = "alpha-1", resource_summary: dict | None = None):
         self.store = store
@@ -44,6 +53,14 @@ class Worker:
         try:
             unit = self.store.load_unit(unit_id)
             if unit["status"] not in ("assigned", "ready"):
+                return unit
+            blocked, reason = _science_cannot_start(unit)
+            if blocked:
+                unit["status"] = "awaiting_approval"
+                unit["next_step"] = reason or "awaiting approval"
+                add_checkpoint(unit, "can_start_blocked", unit["next_step"])
+                self.store.save_unit(unit)
+                self.log.write("unit_blocked_can_start", unit_id=unit_id, worker=self.name, reason=unit["next_step"])
                 return unit
             unit["status"] = "working"
             unit["assigned_worker"] = self.name
