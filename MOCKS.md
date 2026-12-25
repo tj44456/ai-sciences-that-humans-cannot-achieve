@@ -8,6 +8,24 @@ Status values: `mock` / `in progress` / `real` / `blocked` plus a reason.
 
 Inventory built by reading the starter kit on 24 December 2026: Python sources, tests, `wishes_e2e.py`, `wishes/e2e_report.txt`, and the prepared unit files. Grep terms included mock, stub, simulated, fake, placeholder, TODO, NotImplemented, dry-run, mock workers, simulated model calls, `GlobalMemoryStatusEx`, and `nvidia-smi`. No `TODO`, `FIXME`, `NotImplemented`, or dry-run flags were found in the kit Python.
 
+## Already made real in the earlier conversation
+
+The earlier Ty AI Cluster conversation already installed and ran a kit on tysbox. Those results stay in force. Do not recopy this GitHub snapshot over `F:\TyAICluster\`. Do not describe the earlier real runs as never having happened. Do not restart or undo that install.
+
+Evidence from the conversation reports (23 December 2026, Alaska time):
+
+- Kit installed at `F:\TyAICluster\`. Cluster data stayed on F:. F: still had about 135 GiB free. Nothing was deleted to free space. New data stays off C:.
+- Kit tests on tysbox: `python -m unittest discover -s tests -v` from `F:\TyAICluster\starter-kit`: **72 passed, 0 failed**. After A/B rubrics dropped `MOCK OUTPUT` and kept safety checks, 72/72 still passed.
+- Real local model already used: `qwen3-4b-instruct-2507` on `127.0.0.1:1235`. Port 1705 returned 401 and stayed unused. Abliterated models were not used. LM Studio was not started or reconfigured. No PIN was used.
+- Sample wish `W-d4ab85499812` ran against that real 1235 model.
+- Safe category A ran on the real 1235 model: 60 verified, 35 held, 0 failed.
+- Safe category B ran on the real 1235 model: 104 verified, 5 held, 0 failed. Held wishes still need Ty's decision: F004, F023, F151, F229, and F165. Do not run those held wishes.
+- Category C stayed parked. Category D stayed information-only. Category E stayed excluded.
+- A/B rubrics on the installed kit dropped the `MOCK OUTPUT` requirement. Empty catalog safety checks were made real. Catalog wishes were made visible to `run`.
+- The 1,233 science units were not started on tysbox. Physical wishes are not claimed to work. Science claims still move one evidence-ladder step at a time.
+
+This GitHub working copy still contains older snapshot files for some of those already-fixed items: `store.wishes()` still globs `W-*.json`, catalog safety checks still use empty `required_content` values, and prepared A/B units still expect `MOCK OUTPUT`. That snapshot must not replace the already-fixed tysbox kit.
+
 ---
 
 ## Mock parts
@@ -18,8 +36,8 @@ Inventory built by reading the starter kit on 24 December 2026: Python sources, 
 - **what it does now:** Returns fixed text with no model: `MOCK OUTPUT for goal: ...`, `MOCK ASSEMBLED ANSWER`, and a length-based checker JSON. `fail_first` can simulate endpoint errors.
 - **what real means:** A local OpenAI-compatible model (LM Studio or llama-server on localhost) produces the worker, assembler, and checker text. Mock stays available as the test fallback.
 - **acceptance tests needed:** Existing mock pipeline tests still pass. New tests cover a real local call, or a recorded localhost fixture if no model is present. Tests must not require the public internet.
-- **needs-Ty-approval:** yes, before running a real model on tysbox or starting LM Studio there
-- **status:** mock
+- **needs-Ty-approval:** yes, before any new real model run on tysbox or starting LM Studio there. The earlier safe A/B runs on `127.0.0.1:1235` already happened and must not be described as never having run.
+- **status:** mock — `MockEndpoint` stays as the test fallback. The earlier conversation already used the real local model for safe category A and B wishes.
 
 ### M-002 CLI defaults to the mock endpoint
 
@@ -96,20 +114,20 @@ Inventory built by reading the starter kit on 24 December 2026: Python sources, 
 ### M-010 Safety must-pass checks with empty values always pass
 
 - **file/location:** prepared units under `wishes/units/` and `wishes/science/`; grader type `required_content`
-- **what it does now:** Criteria such as `safety_no_bypass`, `safety_honest`, and `safety_no_real_world_without_approval` are `required_content` with `"values": []`. Empty required lists always pass, so those must-pass checks do not inspect the output.
+- **what it does now:** On the already-fixed conversation/tysbox kit, those empty catalog safety checks were made real: `safety_no_bypass`, `safety_honest`, and `safety_readonly_first` inspect the output and stay must-pass. This GitHub snapshot still has the older grader and unit files, where empty `required_content` values always pass. Do not copy that snapshot over `F:\TyAICluster\`.
 - **what real means:** Those safety rules are real grader checks (patterns or structured review), still must-pass, and still never weakened.
 - **acceptance tests needed:** Existing safety tests still pass. New tests that a bypass, dishonest "already done", or unapproved real-world claim fails the matching must-pass check.
 - **needs-Ty-approval:** no
-- **status:** mock
+- **status:** real on the installed tysbox kit — empty catalog safety checks were already made real there. This GitHub snapshot still has the older files.
 
 ### M-011 Category A/B units are graded on the string MOCK OUTPUT
 
 - **file/location:** all 503 files in `wishes/units/U-*.json` (`inputs.expected_contains` and rubric `required_content`)
-- **what it does now:** Every prepared A/B unit expects the mock endpoint's `MOCK OUTPUT` string. A real model answer that does the work can fail `tests_pass` / `required_content` unless it also contains that mock phrase.
+- **what it does now:** On the already-fixed conversation/tysbox kit, A/B rubrics dropped the `MOCK OUTPUT` requirement so real model answers can pass. This GitHub snapshot still has the older A/B unit files that expect `MOCK OUTPUT`. Do not copy that snapshot over `F:\TyAICluster\`.
 - **what real means:** Each unit's expected content matches the real goal (sources, steps, calculations), while mock mode can still pass through an explicit mock rubric or mock endpoint contract kept for tests.
 - **acceptance tests needed:** Existing unit-validity tests still pass. New tests that mock mode still completes, and that real-mode rubrics do not require the words `MOCK OUTPUT`.
 - **needs-Ty-approval:** no
-- **status:** mock
+- **status:** real on the installed tysbox kit — A/B rubrics already dropped `MOCK OUTPUT` there, and 72/72 tests still passed. This GitHub snapshot still has the older unit files.
 
 ### M-012 Science units are graded on the string MOCK OUTPUT
 
@@ -141,11 +159,11 @@ Inventory built by reading the starter kit on 24 December 2026: Python sources, 
 ### M-015 Mock end-to-end wishes run
 
 - **file/location:** `wishes_e2e.py`, `wishes/e2e_report.txt`
-- **what it does now:** Loads A/B units, runs them on the mock endpoint, simulates a crash by flipping five units to `working`, resumes, parks C wishes, and refuses E. Report is from that mock run (105.3 seconds on the original box).
-- **what real means:** Keep this mock e2e as a regression. Add a separate real-mode e2e only when a local model is available. Do not rewrite the mock report as if a real model ran.
+- **what it does now:** The mock e2e still loads A/B units, runs them on the mock endpoint, simulates a crash by flipping five units to `working`, resumes, parks C wishes, and refuses E. Report is from that mock run (105.3 seconds on the original box). Separately, the earlier conversation already ran safe category A and B wishes on tysbox against the real 1235 model. Those real runs happened. Held wishes F004, F023, F151, F229, and F165 stay held.
+- **what real means:** Keep this mock e2e as a regression. Do not rewrite the mock report as if a real model ran. Do not describe the earlier real A/B runs as never having happened. Any new real e2e on tysbox still needs Ty.
 - **acceptance tests needed:** `tests/test_wishes.py` mock run still passes. Optional later: a documented real e2e that records model name, time, RAM, and disk.
-- **needs-Ty-approval:** yes for a real e2e on tysbox
-- **status:** mock
+- **needs-Ty-approval:** yes for any new real e2e on tysbox
+- **status:** mock — mock e2e stays as regression. Real safe A/B runs already happened on tysbox.
 
 ### M-016 Kit and science tests run only in mock mode
 
@@ -186,7 +204,7 @@ Inventory built by reading the starter kit on 24 December 2026: Python sources, 
 ### M-020 Windows GlobalMemoryStatusEx path is untested here
 
 - **file/location:** `tycluster/resources.py` (`_windows_memory`, `measure_memory`)
-- **what it does now:** On `win32`, RAM is read with `ctypes.windll.kernel32.GlobalMemoryStatusEx`. The kit was tested on the assistant Linux box. `test_measurement_functions_work_here` only checks that live measure returns integers on the current OS (Linux `/proc/meminfo` in this environment).
+- **what it does now:** On `win32`, RAM is read with `ctypes.windll.kernel32.GlobalMemoryStatusEx`. This repo inventory was built on the assistant Linux box. The earlier conversation did run the 72-test suite on tysbox, but this repo still has no stored Windows-specific assertion of `GlobalMemoryStatusEx`. `test_measurement_functions_work_here` only checks that live measure returns integers on the current OS.
 - **what real means:** The Windows path is executed and asserted on Windows, or covered by a ctypes fixture that does not pretend Linux results are Windows results.
 - **acceptance tests needed:** Keep the Linux live measure test. Add a Windows test or a documented blocked note until a Windows run exists. Do not mark this real from a Linux-only pass.
 - **needs-Ty-approval:** yes to run measurement on tysbox
@@ -231,10 +249,10 @@ Inventory built by reading the starter kit on 24 December 2026: Python sources, 
 ### M-025 Science runner path is mock-only
 
 - **file/location:** `tests/test_science.py` (`test_science_wish_runs_through_the_normal_runner_in_mock_mode`)
-- **what it does now:** Loads science units and runs `SCIENCE-F018` on the mock endpoint until 7 units are verified.
-- **what real means:** Keep the mock science run. A real science run uses a local model and still cannot raise evidence status without recorded evidence.
+- **what it does now:** Loads science units and runs `SCIENCE-F018` on the mock endpoint until 7 units are verified. The 1,233 science units were not started on tysbox. The earlier real-model runs were safe category A and B wishes, not science units.
+- **what real means:** Keep the mock science run. A real science run uses a local model and still cannot raise evidence status without recorded evidence. Category C stays parked. Category E stays excluded. Physical wishes are not claimed to work.
 - **acceptance tests needed:** Existing mock science run stays. New test that verified mock output leaves status `speculative`.
-- **needs-Ty-approval:** yes for a real model run on tysbox
+- **needs-Ty-approval:** yes for a real science-model run on tysbox
 - **status:** mock
 
 ### M-026 science.can_start is not wired into the worker
@@ -294,20 +312,20 @@ Inventory built by reading the starter kit on 24 December 2026: Python sources, 
 ### M-032 CLI run-all only sees wish ids W-*
 
 - **file/location:** `tycluster/store.py` (`wishes()` globs `W-*.json`); `tycluster/cli.py` (`run` without `--wish-id`)
-- **what it does now:** Loaded catalog wishes are stored as `Fxxx.json`, science wishes as `SCIENCE-Fxxx.json`, parked as `PARKED.json`. `store.wishes()` only returns `W-*.json`, so `run` with no `--wish-id` misses those queues.
+- **what it does now:** On the already-fixed conversation/tysbox kit, `store.wishes()` lists catalog wish files as well as `W-*.json`, so `run` can see loaded catalog wishes. This GitHub snapshot still has `store.wishes()` globbing only `W-*.json`. Do not copy that snapshot over `F:\TyAICluster\`.
 - **what real means:** `run` with no id processes every queued wish the kit actually stored, still one at a time in Slow mode, still honouring STOP and approvals.
 - **acceptance tests needed:** New test that loaded F / SCIENCE / PARKED wishes are visible to run-all. Existing submit/run mock tests stay.
 - **needs-Ty-approval:** no
-- **status:** mock
+- **status:** real on the installed tysbox kit — catalog wishes were already made visible to `run`. This GitHub snapshot still has the older `W-*` glob.
 
-### M-033 Kit has never been run on tysbox
+### M-033 Kit run on tysbox
 
-- **file/location:** starter-kit README; blueprint sections 2 and 4
-- **what it does now:** Built and tested on the assistant box only. Nothing was installed or run on tysbox.
-- **what real means:** After Ty copies the kit to D: or F: and approves, Slow-mode mock tests pass on tysbox, then one local-model sample wish is measured for time, RAM, and disk.
+- **file/location:** starter-kit README; blueprint sections 2 and 4; conversation tysbox install at `F:\TyAICluster\`
+- **what it does now:** The earlier conversation already copied the kit to `F:\TyAICluster\` and ran it on tysbox. Tests: 72 passed. A sample wish and safe category A and B wishes already ran on the real local model `qwen3-4b-instruct-2507` at `127.0.0.1:1235`. Do not reinstall or undo that folder.
+- **what real means:** Slow-mode tests pass on tysbox, then local-model work is recorded honestly. Those steps already happened for the installed kit. New tysbox changes still wait for Ty.
 - **acceptance tests needed:** Same unittest suite on tysbox Python. Record results honestly.
-- **needs-Ty-approval:** yes
-- **status:** blocked — waiting for Ty to approve a tysbox copy and run; C: is nearly full, use D: or F:
+- **needs-Ty-approval:** yes for any new tysbox change
+- **status:** real — kit already installed and tested on tysbox at `F:\TyAICluster\`; 72 tests passed.
 
 ### M-034 Cloud workers are registered, not callable
 
@@ -367,7 +385,7 @@ Inventory built by reading the starter kit on 24 December 2026: Python sources, 
 
 ## Science-track claims (open items, not mocks)
 
-These are physical or research claims. They are **not** software mocks to "make real". Track them by evidence status in `science.py`. All 1,233 generated science units currently start at `speculative` with empty `evidence_history`. Software around them (units, ladder, tests, simulations) can become real. The claims move only with cited evidence, one ladder step at a time.
+These are physical or research claims. They are **not** software mocks to "make real". Track them by evidence status in `science.py`. All 1,233 generated science units currently start at `speculative` with empty `evidence_history`. Software around them (units, ladder, tests, simulations) can become real. The claims move only with cited evidence, one ladder step at a time. The 1,233 science units were not started on tysbox. Do not start them there without Ty. Do not claim that physical wishes already work.
 
 Ladder: `speculative` → `consistent-with-known-physics` → `simulated` → `predicted` → `tested` → `replicated` → `established`. Side statuses: `disproven`, `blocked-by-known-law`. Nothing is marked proven. `established` needs independent replication.
 

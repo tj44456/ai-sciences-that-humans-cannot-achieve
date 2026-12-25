@@ -124,8 +124,10 @@ Python 3 standard library only. Contents:
   tycluster/resources.py    resource ceilings, measurement, effective budget, sizing
   README.md
 
-The kit was built and tested on the assistant's box only. Nothing was installed or
-run on tysbox. Copy it to tysbox only when Ty chooses.
+The earlier conversation already installed the cluster kit on tysbox at
+F:\TyAICluster\ and ran its tests there (72 passed). Safe category A and B wishes
+already ran on the real local model. Do not reinstall or undo that folder. New
+cluster data stays on D: or F:, not C:. Any new tysbox change still waits for Ty.
 
 
 ======================================================================
