@@ -183,3 +183,12 @@ python3 -c "from fractions import Fraction; from tycluster.hardy_weinberg import
 python3 -c "from tycluster.population_growth import exponential; print(exponential(100, 2, 3))"
 ```
 
+## Nernst potential calculator
+
+`tycluster/nernst.py` computes the Nernst equilibrium potential `E = (R T / z F) * ln([out] / [in])` with stated CODATA constants `R = 8.314462618 J mol^-1 K^-1` and `F = 96485.3321 C mol^-1`. Results are labelled `computed` and are at most `simulated` on the evidence ladder. This is classroom biophysics arithmetic, not medical advice, and it does not design proteins, molecules, pathogens, or organisms.
+
+Textbook check: Kandel, Schwartz, and Jessell, *Principles of Neural Science*, Chapter 7, Table 7-1, squid axon K+ with `[out] = 20 mM`, `[in] = 400 mM`, `z = +1`, `T = 20 °C`, published `E_K = -75 mV`. The kit test accepts that reference within 1.0 mV.
+
+```
+python3 -c "from tycluster.nernst import nernst_potential; print(nernst_potential(20, 400, z=1))"
+```
