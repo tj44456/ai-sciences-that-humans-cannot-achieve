@@ -13,6 +13,7 @@ from tycluster.store import Store
 from tycluster.eventlog import EventLog
 from tycluster.runner import Runner
 from tycluster.endpoints import make_endpoint
+from tycluster.worker import Worker
 
 WD = W.WISHES_DIR
 SD = WD / 'science'
@@ -228,6 +229,34 @@ class TestRealWorldApproval(ScienceBase):
         res = S.load_science_units_into_queue(self.store, self.log, d, self.catalog)
         self.assertEqual(res['awaiting_approval'], [u['id']])
         self.assertEqual(self.store.load_unit(u['id'])['status'], 'awaiting_approval')
+
+    def test_worker_refuses_real_world_unit_even_if_status_edited(self):
+        u = self.unit('SCI-F287-TEST')
+        S.mark_real_world_experiment(u, 'clock comparison', 'desk-safe clocks only', self.log)
+        u['status'] = 'ready'  # pretend someone reset it
+        u['ty_approved'] = False
+        self.store.save_unit(u)
+        Worker(self.store, self.log, make_endpoint('mock'), 'alpha-1').run_unit(u['id'])
+        held = self.store.load_unit(u['id'])
+        self.assertEqual(held['status'], 'awaiting_approval')
+        self.assertFalse((held.get('outputs') or {}).get('text'))
+        self.assertFalse(S.can_start(held)[0])
+
+    def test_runner_refuses_real_world_unit_even_if_status_edited(self):
+        u = self.unit('SCI-F287-TEST')
+        S.mark_real_world_experiment(u, 'clock comparison', 'desk-safe clocks only', self.log)
+        wish_id = 'SCIENCE-' + u['parent_wish']['id']
+        self.store.save_wish({'id': wish_id, 'text': u['parent_wish']['text']})
+        u['status'] = 'ready'
+        u['ty_approved'] = False
+        u['depends_on'] = []
+        self.store.save_unit(u)
+        summary = Runner(self.store, self.log, make_endpoint('mock'), max_parallel=1).run(wish_id)
+        held = self.store.load_unit(u['id'])
+        self.assertEqual(held['status'], 'awaiting_approval')
+        self.assertNotEqual(held['status'], 'verified')
+        self.assertFalse((held.get('outputs') or {}).get('text'))
+        self.assertEqual(summary['status_counts'].get('verified', 0), 0)
 
 
 class TestLoadingAndLogs(ScienceBase):
