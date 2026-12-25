@@ -22,12 +22,46 @@ from .scoreboard import Scoreboard
 from .worker import WORKER_SYSTEM
 
 
+NUMBER = re.compile(r"\d+(?:/\d+)?(?:\.\d+)?")
+CLAIM_WORDS = (
+    "speculative",
+    "consistent-with-known-physics",
+    "simulated",
+    "predicted",
+    "tested",
+    "replicated",
+    "established",
+    "disproven",
+    "blocked-by-known-law",
+)
+
+
 def _similar(a: str, b: str) -> float:
     wa = set(re.findall(r"[a-z0-9]+", a.lower()))
     wb = set(re.findall(r"[a-z0-9]+", b.lower()))
     if not wa or not wb:
         return 0.0
     return len(wa & wb) / len(wa | wb)
+
+
+def _numbers(text: str) -> tuple[str, ...]:
+    return tuple(sorted(NUMBER.findall(text)))
+
+
+def _claims(text: str) -> tuple[str, ...]:
+    low = text.lower()
+    return tuple(word for word in CLAIM_WORDS if word in low)
+
+
+def answers_agree(a: str, b: str, threshold: float = 0.5) -> bool:
+    """Keep Jaccard overlap, and also require matching numbers and labelled claims."""
+    if _similar(a, b) < threshold:
+        return False
+    if _numbers(a) != _numbers(b):
+        return False
+    if _claims(a) != _claims(b):
+        return False
+    return True
 
 
 class Verifier:
@@ -145,13 +179,19 @@ class Verifier:
             answers.append({"worker": name, "text": text, "grade": g, "error": err})
         agreement = _similar(answers[0]["text"], answers[1]["text"]) if len(answers) == 2 else 0.0
         both_pass = len(answers) == 2 and all(a["grade"]["passed"] for a in answers)
+        agreed = (
+            len(answers) == 2
+            and answers_agree(answers[0]["text"], answers[1]["text"], self.agree_threshold)
+        )
         unit["attempts"] = unit.get("attempts", 0) + 1
         unit["cross_check"] = {
             "workers": [a["worker"] for a in answers],
             "grades": [{"worker": a["worker"], "score": a["grade"]["score"], "passed": a["grade"]["passed"]}
                        for a in answers],
             "agreement": round(agreement, 3),
-            "passed": both_pass and agreement >= self.agree_threshold,
+            "numbers_match": len(answers) == 2 and _numbers(answers[0]["text"]) == _numbers(answers[1]["text"]),
+            "claims_match": len(answers) == 2 and _claims(answers[0]["text"]) == _claims(answers[1]["text"]),
+            "passed": both_pass and agreed,
         }
         add_checkpoint(unit, "cross_checked",
                        f"two workers: both passed={both_pass}, agreement={agreement:.2f}")

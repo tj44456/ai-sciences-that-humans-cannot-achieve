@@ -26,7 +26,7 @@ from tycluster.scheduler import Scheduler, split_wish  # noqa: E402
 from tycluster.schema import new_unit, read_json, validate_unit  # noqa: E402
 from tycluster.scoreboard import Scoreboard  # noqa: E402
 from tycluster.store import Store  # noqa: E402
-from tycluster.verifier import Verifier  # noqa: E402
+from tycluster.verifier import Verifier, answers_agree  # noqa: E402
 from tycluster.worker import SimulatedCrash, Worker  # noqa: E402
 
 WISH = ("Make me a one-page plan for learning basic electronics this month, "
@@ -372,6 +372,33 @@ class TestFailureLadder(Base):
         task = [u for u in self.store.units(wish["id"]) if u["kind"] == "task"][0]
         self.assertEqual(task["status"], "verified")
         self.assertTrue(task["cross_check"]["passed"])
+
+    def test_numeric_mismatch_fails_cross_check(self):
+        a = "A short poem about rain: rain falls softly. computed 16/25 for the sample."
+        b = "A short poem about rain: rain falls softly. computed 9/25 for the sample."
+        self.assertTrue(answers_agree(a, a))
+        self.assertFalse(answers_agree(a, b))
+        ep = ScriptedEndpoint([self.BAD, self.BAD, self.BAD, a, b])
+        runner = Runner(self.store, self.log, ep)
+        wish = self._one_unit_wish(runner)
+        runner.run(wish["id"])
+        task = [u for u in self.store.units(wish["id"]) if u["kind"] == "task"][0]
+        self.assertEqual(task["status"], "held")
+        self.assertFalse(task["cross_check"]["passed"])
+        self.assertFalse(task["cross_check"]["numbers_match"])
+
+    def test_claim_mismatch_fails_cross_check(self):
+        a = "A short poem about rain: rain falls softly. The claim stays speculative."
+        b = "A short poem about rain: rain falls softly. The claim is established."
+        self.assertFalse(answers_agree(a, b))
+        ep = ScriptedEndpoint([self.BAD, self.BAD, self.BAD, a, b])
+        runner = Runner(self.store, self.log, ep)
+        wish = self._one_unit_wish(runner)
+        runner.run(wish["id"])
+        task = [u for u in self.store.units(wish["id"]) if u["kind"] == "task"][0]
+        self.assertEqual(task["status"], "held")
+        self.assertFalse(task["cross_check"]["passed"])
+        self.assertFalse(task["cross_check"]["claims_match"])
 
 
 class TestScoreboard(Base):

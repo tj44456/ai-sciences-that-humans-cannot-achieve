@@ -118,7 +118,7 @@ See examples/example_unit.json for a filled-in unit.
 - Mock mode returns placeholder text; it proves the pipeline, not answer quality.
 - Each worker uses the endpoint recorded for that worker. A recorded `mock` endpoint uses the run fallback (still mock unless a local server is passed). Mixed mock and localhost endpoints are allowed. Mock stays the test fallback.
 - The keyword risk screen is cautious but not complete; Ty's judgement stays the final gate.
-- Cross-check agreement is a simple word-overlap measure.
+- Cross-check agreement keeps the word-overlap measure and also requires matching numbers and labelled claims.
 
 
 ## Resource ceilings and growth
