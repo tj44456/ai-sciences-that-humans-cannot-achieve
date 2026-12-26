@@ -167,6 +167,8 @@ M-023: F030 records a cited study of how an ordinary sink faucet works. `tyclust
 
 M-023: F031 records a cited research summary of sciences that organise other sciences. `tycluster.wish_organise` cites Ioannidis et al. 2015 on meta-research, the OECD Frascati Manual 2015 Fields of Research and Development, and the Stanford Encyclopedia of Philosophy entry on scientific method. It arranges a fixture of catalog wishes by those published groupings. Category E stays excluded. Category C stays parked. Held wishes stay held. The report stays unfinished. Mock output does not mark the wish done. This kit change does not touch tysbox.
 
+M-023: F033 records a cited research summary of sciences that create new sciences. `tycluster.wish_newsciences` cites Fortunato et al. 2018 on the science of science, the National Research Council 2014 convergence report, Hevner et al. 2004 on design science, and the NASA Systems Engineering Handbook. It does not claim that a new science has been created. The report stays unfinished. Mock output does not mark the wish done. This kit change does not touch tysbox.
+
 ## Work-unit schema (short)
 
 Required fields: schema, schema_version, id, parent_wish {id, text}, goal, inputs, status, assigned_worker, checkpoints [{at, step, note}], outputs, verification, next_step, acceptance, rubric {pass_threshold, criteria [{id, type, weight, must_pass}]}.
