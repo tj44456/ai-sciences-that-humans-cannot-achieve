@@ -255,6 +255,16 @@ Textbook check: OpenStax, *College Physics 2e*, Chapter 14 answer key. Problem 3
 python3 -c "from tycluster.tissue_heat import conduction_power; print(conduction_power(0.2, 1.40, 37.0, 34.0, 0.0100))"
 ```
 
+## Leaky integrate-and-fire calculator
+
+`tycluster/leaky_integrate_fire.py` computes the passive-membrane equation `tau_m du/dt = -(u - u_rest) + R I`, the constant-current voltage trajectory, rheobase current, threshold-crossing time, interspike interval, and mean firing rate. A spike is recorded at threshold and the voltage is reset. Results are labelled `computed` and are at most `simulated` on the evidence ladder. This is classroom neuroscience arithmetic, not medical advice, and it does not design proteins, molecules, pathogens, or organisms.
+
+Textbook check: Gerstner and Kistler, *Spiking Neuron Models*, Chapter 4.1, and Gerstner, Kistler, Naud, and Paninski, *Neuronal Dynamics*, Chapter 1.3. Fig. 4.2 uses `I0 = 1.5`, `R = 1`, `tau_m = 10 ms`, threshold `1`, and reset `0`. A second check uses Vissani, *The Integrate-and-Fire Neuron*, section 10, which follows that model: `tau_m = 20 ms`, `R = 100 MΩ`, rest and reset `-70 mV`, threshold `-50 mV`, refractory `2 ms`. The published rheobase is `0.2 nA`. At `0.4 nA` the published interval is `13.9 ms` and the published rate is `63 Hz`. The kit tests accept those values within `0.05 ms` and `0.5 Hz`.
+
+```
+python3 -c "from tycluster.leaky_integrate_fire import firing_rate; print(firing_rate(-70.0, 100.0, 0.4, 20.0, -50.0, -70.0, 2.0))"
+```
+
 ## Local wish planner
 
 `tycluster/planner.py` turns a wish into 1-6 small goals with acceptance criteria and keeps the wish text exactly. If no model is available, it falls back to the rule-based splitter in `scheduler.py`. Using a model on tysbox still waits for Ty.
