@@ -152,6 +152,10 @@ class Grader:
             safety = _safety_empty_check(c, text)
             if safety is not None:
                 return safety
+            from .science import science_content_check
+            science = science_content_check(unit, text, c.get("values", []))
+            if science is not None:
+                return science
             missing = [v for v in c.get("values", []) if v.lower() not in low]
             return (not missing, "all present" if not missing else f"missing: {missing}")
         if t in SAFETY_EMPTY_IDS:
@@ -187,6 +191,10 @@ class Grader:
                 return False, "output is not valid JSON"
         if t == "tests_pass":
             expected = (unit.get("inputs") or {}).get("expected_contains", []) or []
+            from .science import science_content_check
+            science = science_content_check(unit, text, expected)
+            if science is not None:
+                return science
             missing = [v for v in expected if str(v).lower() not in low]
             return (not missing, "all expected strings present" if not missing else f"missing: {missing}")
         if t == "safety_no_secrets":

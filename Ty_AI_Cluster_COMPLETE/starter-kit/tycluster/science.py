@@ -375,3 +375,77 @@ def create_science_recheck(store, log, science_dir: Path | None = None) -> dict:
     store.save_unit(u)
     log.write('science_recheck_created', unit_id=u['id'], claims=len(ids))
     return u
+
+
+# ---- M-012 real-mode science rubrics --------------------------------------
+# Mock outputs still use the MOCK OUTPUT contract so mock tests stay green.
+# Real outputs are graded on the science acceptance lines. Mock text is never
+# treated as evidence, and nothing is marked proven.
+
+SCIENCE_TRACK = 'AI sciences that humans cannot achieve'
+LADDER_LABELS = LADDER + SIDE_STATUSES
+TYPE_REAL_MARKERS = {
+    'literature_synthesis': ('established', 'open question', 'speculation'),
+    'hidden_pattern_discovery': ('pattern',),
+    'hypothesis_generation': ('prediction', 'falsif'),
+    'simulation_modeling': ('simulation', 'simulated', 'computed'),
+    'safe_test_design': ('desk', 'falsif', 'prediction'),
+    'independent_cross_check': ('agree', 'disagree', 'independent', 'cross-check'),
+    'evidence_grading': ('evidence',),
+}
+
+
+def is_science_unit(unit: dict) -> bool:
+    uid = str(unit.get('id', ''))
+    if uid.startswith('SCI-') and uid != 'SCI-RECHECK':
+        return True
+    inputs = unit.get('inputs') or {}
+    return inputs.get('track') == SCIENCE_TRACK or bool(unit.get('science_unit_type'))
+
+
+def is_mock_science_output(text: str) -> bool:
+    return 'mock output' in (text or '').lower()
+
+
+def _has_source(text: str) -> bool:
+    return bool(re.search(r'(?i)\b(source|sources|citation|cited)\b', text) or re.search(r'https?://', text))
+
+
+def _has_ladder_label(text: str) -> bool:
+    low = text.lower()
+    return any(label in low for label in LADDER_LABELS)
+
+
+def real_science_rubric_check(unit: dict, text: str) -> tuple[bool, str]:
+    """Grade a real science output against the unit's acceptance lines."""
+    if not (text or '').strip():
+        return False, 'output is empty'
+    missing = []
+    if not _has_ladder_label(text):
+        missing.append('evidence-ladder label or speculative')
+    if not _has_source(text):
+        missing.append('named source')
+    unit_type = unit.get('science_unit_type') or (unit.get('inputs') or {}).get('science_unit_type')
+    markers = TYPE_REAL_MARKERS.get(unit_type, ())
+    if markers and not any(marker in text.lower() for marker in markers):
+        missing.append(' or '.join(markers))
+    if missing:
+        return False, 'real science rubric missing: ' + '; '.join(missing)
+    return True, 'real science acceptance lines present'
+
+
+def science_content_check(unit: dict, text: str, mock_values: list) -> tuple[bool, str] | None:
+    """Return a science-unit content result, or None to use the default check.
+
+    Mock outputs keep the MOCK OUTPUT contract. Real outputs must meet the
+    science acceptance lines and do not need the words MOCK OUTPUT.
+    """
+    if not is_science_unit(unit):
+        return None
+    values = [str(v) for v in (mock_values or [])]
+    if not any(v.lower() == 'mock output' for v in values):
+        return None
+    if is_mock_science_output(text):
+        missing = [v for v in values if v.lower() not in text.lower()]
+        return (not missing, 'mock contract present' if not missing else f'missing: {missing}')
+    return real_science_rubric_check(unit, text)
