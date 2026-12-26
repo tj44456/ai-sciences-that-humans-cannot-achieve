@@ -441,6 +441,16 @@ Textbook check: NMI Labs, *Left ventricular stroke work index*. Published stroke
 python3 -c "from tycluster.left_ventricular_stroke_work_index import left_ventricular_stroke_work_index; print(left_ventricular_stroke_work_index('39.29', 80, 12))"
 ```
 
+## Right ventricular stroke work index calculator
+
+`tycluster/right_ventricular_stroke_work_index.py` computes right ventricular stroke work index `RVSWI = SVI * (MPAP - RAP) * 0.0136`, right ventricular stroke work `RVSW = SV * (MPAP - RAP) * 0.0136`, the indexed identity `RVSWI = RVSW / BSA`, the recovered stroke volume index `SVI = RVSWI / ((MPAP - RAP) * 0.0136)`, stroke volume index `SVI = 1000 * CI / HR`, and the unit conversion `g-m/m^2/beat = (mm Hg L/m^2/beat) * 13.6`. Values use `fractions.Fraction`. Results are labelled `computed` and are at most `simulated` on the evidence ladder. This is classroom physiology arithmetic for published textbook stroke-volume-index, mean-pulmonary-artery-pressure, and right-atrial-pressure examples, not a lab measurement, not medical advice, not personal or biometric data, and it does not design proteins, molecules, pathogens, or organisms.
+
+Textbook check: Cardiology Guide, *Right Heart Cath and Hemodynamics*. A published synthetic case, not a personal measurement, uses stroke volume index `20 mL/m^2`, mean pulmonary artery pressure `29 mm Hg`, and right atrial pressure `16 mm Hg`. The same case publishes cardiac index `1.8 L/min/m^2` and heart rate `90`, which give published stroke volume index `20 mL/m^2`. The published RVSWI is `260 mm Hg mL/m^2/beat`, or `3.54 g-m/m^2/beat`. Exact arithmetic gives `442/125`. The kit test accepts the published `260` exactly and the published `3.54` within `0.005`. The calculator uses those published SVI, mPAP, and RA values. It does not take height or weight. A second check uses MendelMD, *RVSWI Calculator*: published low-value references `0.15` and `0.33 mm Hg L/m^2/beat` correspond to published `2.04` and `4.49 g-m/m^2/beat`. Exact `0.15 * 13.6` is `2.04`. Exact `0.33 * 13.6` is `4.488`. The kit tests accept the published `2.04` exactly and the published `4.49` within `0.005`. A third check uses BD *Normal Hemodynamic Parameters and Laboratory Values*, McGee *Quick Guide to Cardiopulmonary Care*, 5th edition, LiDCO *Normal Hemodynamic Parameters*, and McGraw Hill *Critical Care*, Chapter 114: `RVSWI = SVI * (MPAP - RAP) * 0.0136`, with published normal range `5-10`. Deranged Physiology and Edwards HemoSphere calculated-parameter equations publish `RVSWI = SVI * (MPAP - CVP) * 0.0136`. Yale School of Medicine publishes the equivalent form `RVSWI = [1.36 (PAP - CVP) (SVI)] / 100` and adult range `5-10`. Civetta, Taylor, and Kirby, *Critical Care*, 4th edition, Chapter 18, publishes `RVSWI = SVI * (MPAP - CVP) * 0.0136` and range `7-12`. LiDCO also publishes `RVSW = SV * (MPAP - RAP) * 0.0136`.
+
+```
+python3 -c "from tycluster.right_ventricular_stroke_work_index import right_ventricular_stroke_work_index; print(right_ventricular_stroke_work_index(20, 29, 16))"
+```
+
 ## Local wish planner
 
 `tycluster/planner.py` turns a wish into 1-6 small goals with acceptance criteria and keeps the wish text exactly. If no model is available, it falls back to the rule-based splitter in `scheduler.py`. Using a model on tysbox still waits for Ty.
