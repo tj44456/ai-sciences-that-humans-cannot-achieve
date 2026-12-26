@@ -127,7 +127,9 @@ M-023: F055 protects wish work with read-only checks. `tycluster.wish_protect` r
 
 M-023: F003 runs a local plan-work-grade loop. `tycluster.wish_local_loop` takes one step at a time, saves a checkpoint, and can resume. It also groups documents with stdlib word counts. This is not a frontier model, not endless running, and not BERTopic. The report stays unfinished. Mock output does not mark the wish done. This kit change does not touch tysbox.
 
-M-023: F004 records a cited research note on wavelength, frequency, and HDR light. `tycluster.wish_light` converts wavelength and frequency with the exact SI speed of light and cites NIST CODATA and ITU-R BT.2100-3. The Light_Reflection_Simulator file is not in this repository, so the note does not claim to have studied that file. The report stays unfinished. Mock output does not mark the wish done. This kit change does not touch tysbox.
+M-023: F004 records a cited research note on wavelength, frequency, and HDR light. `tycluster.wish_light` converts wavelength and frequency with the exact SI speed of light and cites NIST CODATA and ITU-R BT.2100-3. The Light_Reflection_Simulator file is not in this repository, so the note does not claim to have studied that file. The report stays unfinished and held. Mock output does not mark the wish done. This kit change does not touch tysbox.
+
+M-023: F005 records a cited research summary on AI safety and capability monitoring. `tycluster.wish_safety` cites NIST AI RMF 1.0 and NIST AI 600-1. The report stays unfinished. Mock output does not mark the wish done. This kit change does not monitor other people's systems and does not touch tysbox.
 
 ## Work-unit schema (short)
 
