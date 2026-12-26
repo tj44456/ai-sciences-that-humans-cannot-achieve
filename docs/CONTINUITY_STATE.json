@@ -13,15 +13,16 @@
     "M-026",
     "M-027",
     "M-030",
+    "M-031",
     "M-032",
     "M-033"
   ],
-  "next_mock": "M-031",
-  "latest_test_count": 220,
+  "next_mock": "M-037",
+  "latest_test_count": 225,
   "last_merged_pr": {
-    "number": 28,
-    "title": "Add constitutive gene-expression ODE calculator",
-    "url": "https://github.com/tj44456/ai-sciences-that-humans-cannot-achieve/pull/28",
-    "merge_commit": "be11d442607ba978bc529f2e1150733640243152"
+    "number": 30,
+    "title": "Add continuity handoff files and MOCKS.md agreement test",
+    "url": "https://github.com/tj44456/ai-sciences-that-humans-cannot-achieve/pull/30",
+    "merge_commit": "153a958db26b85de7606c037f332035affbd9649"
   }
 }

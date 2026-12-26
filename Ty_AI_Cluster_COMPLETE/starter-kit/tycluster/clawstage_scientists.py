@@ -339,7 +339,7 @@ FALLBACK_MOCKS = (
     {"id": "M-024", "title": "Science SIM units do not run simulations",
      "status": "real", "needs_ty": "no for desk simulation"},
     {"id": "M-031", "title": "Risk screen is a keyword list",
-     "status": "mock", "needs_ty": "no for detection"},
+     "status": "real", "needs_ty": "no for detection"},
     {"id": "M-037", "title": "Science literature, pattern, and hypothesis steps do not gather sources",
      "status": "mock", "needs_ty": "no for desk literature"},
 )

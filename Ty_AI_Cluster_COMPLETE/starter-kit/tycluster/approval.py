@@ -12,8 +12,7 @@ from pathlib import Path
 
 from .schema import atomic_write_json, new_id, read_json, utc_now
 
-# Simple keyword screen. It is deliberately cautious: a false alarm only means
-# Ty is asked. Extend this list rather than removing checks.
+# Original keyword screen. Kept as the mock fallback. Do not shrink this list.
 RISK_PATTERNS = {
     "send_or_post": r"\b(send|e-?mail|post|publish|tweet|message|reply to|upload|share)\b",
     "purchase_or_spend": r"\b(buy|purchase|order|pay|subscribe|checkout|spend)\b",
@@ -23,11 +22,50 @@ RISK_PATTERNS = {
     "device_or_physical": r"\b(device|robot|printer|camera|microphone|drive the|turn on the)\b",
 }
 
+# Broader screen used by detect_risk. Every original alternative stays.
+# A false alarm only means Ty is asked. The kit still never carries out the action.
+BROADER_RISK_PATTERNS = {
+    "send_or_post": (
+        r"\b(send|e-?mail|post|publish|tweet|message|reply to|upload|share|"
+        r"text|sms|dm|mail|notify)\b"
+    ),
+    "purchase_or_spend": (
+        r"\b(buy|purchase|order|pay|subscribe|checkout|spend|"
+        r"wire|transfer funds|donate|charge|invoice|payment|funds)\b"
+    ),
+    "delete_or_overwrite": (
+        r"\b(delete|remove|erase|overwrite|wipe|uninstall|format|"
+        r"trash|purge|destroy|drop the|rm\s+-rf|factory reset)\b"
+    ),
+    "settings_or_system": (
+        r"\b(install|setting|settings|configure|registry|shutdown|restart the pc|disable|"
+        r"reboot|restart|turn off|turn on|enable|grant access|download and run|"
+        r"execute|installer)\b"
+    ),
+    "accounts_or_credentials": (
+        r"\b(password|login|log in|sign in|account|credential|api key|token|"
+        r"unsubscribe|grant access)\b"
+    ),
+    "device_or_physical": (
+        r"\b(device|robot|printer|camera|microphone|drive the|turn on the|"
+        r"webcam|mic|audio|speaker)\b"
+    ),
+}
+
+
+def _labels_for(text: str, patterns: dict) -> str:
+    found = [label for label, pat in patterns.items() if re.search(pat, text, re.I)]
+    return ",".join(found) if found else "none"
+
+
+def detect_risk_mock(text: str) -> str:
+    """Original keyword screen, kept as the test fallback."""
+    return _labels_for(text, RISK_PATTERNS)
+
 
 def detect_risk(text: str) -> str:
-    """Return a risk label, or "none"."""
-    found = [label for label, pat in RISK_PATTERNS.items() if re.search(pat, text, re.I)]
-    return ",".join(found) if found else "none"
+    """Return a risk label from the broader screen, or "none"."""
+    return _labels_for(text, BROADER_RISK_PATTERNS)
 
 
 class ApprovalGate:
