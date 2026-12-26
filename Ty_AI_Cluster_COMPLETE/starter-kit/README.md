@@ -169,6 +169,8 @@ M-023: F031 records a cited research summary of sciences that organise other sci
 
 M-023: F033 records a cited research summary of sciences that create new sciences. `tycluster.wish_newsciences` cites Fortunato et al. 2018 on the science of science, the National Research Council 2014 convergence report, Hevner et al. 2004 on design science, and the NASA Systems Engineering Handbook. It does not claim that a new science has been created. The report stays unfinished. Mock output does not mark the wish done. This kit change does not touch tysbox.
 
+M-023: F034 records a cited explainer of how code is executed and the mechanisms that make computers and AI work. `tycluster.wish_execute` cites the Computer History Museum note on the 1945 EDVAC draft, the Python execution model, the Python `dis` module, and LeCun, Bengio, and Hinton 2015 on deep learning. A local fixture adds 1 and 2 and lists that fixture's CPython bytecode. It does not decompile third-party software, does not reverse engineer software, and does not bypass security. The report stays unfinished. Mock output does not mark the wish done. This kit change does not touch tysbox.
+
 ## Work-unit schema (short)
 
 Required fields: schema, schema_version, id, parent_wish {id, text}, goal, inputs, status, assigned_worker, checkpoints [{at, step, note}], outputs, verification, next_step, acceptance, rubric {pass_threshold, criteria [{id, type, weight, must_pass}]}.
