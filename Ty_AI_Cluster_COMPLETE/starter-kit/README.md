@@ -391,6 +391,16 @@ Textbook check: NeoCardio Lab, *Physiology Definitions*. Published mean arterial
 python3 -c "from tycluster.systemic_vascular_resistance_index import systemic_vascular_resistance_index; print(systemic_vascular_resistance_index(80, 4, 10))"
 ```
 
+## Pulmonary vascular resistance index calculator
+
+`tycluster/pulmonary_vascular_resistance_index.py` computes pulmonary vascular resistance index `PVRI = 80 * (mean PAP - PAWP) / CI`, the Wood-unit form `PVRI_wood = (mean PAP - PAWP) / CI`, the indexed identity `PVRI = PVR * BSA`, and the recovered cardiac index `CI = 80 * (mean PAP - PAWP) / PVRI`. Values use `fractions.Fraction`. Results are labelled `computed` and are at most `simulated` on the evidence ladder. This is classroom physiology arithmetic for published textbook mean-pulmonary-artery-pressure, wedge-pressure, and cardiac-index examples, not a lab measurement, not medical advice, not personal or biometric data, and it does not design proteins, molecules, pathogens, or organisms.
+
+Textbook check: NeoCardio Lab, *Physiology Definitions*. Published mean pulmonary artery pressure `15 mm Hg`, published left atrial pressure `5 mm Hg`, and published cardiac index `3.5 L/min/m^2` give published PVRI `(15 - 5) / 3.5 * 80 ~= 229 dyn s cm^-5 m^2` and published Wood units `~= 2.9`. Exact arithmetic gives `1600/7` dynes and `20/7` Wood units. The kit tests accept the published `229` within `0.5` and the published `2.9` within `0.05`. A second check uses Calculator Academy, *Pulmonary Vascular Resistance calculator*: published mPAP `25 mm Hg`, PAWP `10 mm Hg`, and CI `2.5 L/min/m^2` give published PVRI `6` Wood units m^2, or `480` dynes. The same published result comes from cardiac output `5 L/min` and body surface area `2 m^2`, also `PVR 3 * BSA 2`. The kit tests accept those values exactly. A third check uses CalcEngines, *Pulmonary Vascular Resistance calculator*: published mPAP `32 mm Hg`, PAWP `10 mm Hg`, cardiac output `4.5 L/min`, and body surface area `1.9 m^2` give published PVR `4.89` Wood units and `391` dynes, and published PVRI `9.29` Wood units m^2 and `743` dynes m^2. Exact cardiac index is `45/19`. Exact PVRI is `6688/9` dynes. The kit tests accept the published `4.89` within `0.005`, the published `391` within `0.2`, the published `9.29` within `0.005`, and the published `743` within `0.2`. A fourth check uses BD *Normal Hemodynamic Parameters and Laboratory Values*, McGee *Quick Guide to Cardiopulmonary Care*, 5th edition, LiDCO *Normal Hemodynamic Parameters*, and Am J Cardiovasc Dis: `PVRI = 80 * (MPAP - PAOP) / CI`, with published normal range `255-285`. Deranged Physiology publishes `PVRI = 80 * (MPAP - PAWP) / CI`. Yale School of Medicine publishes `PVRI = [(PAP - PAOP)(80)] / CI` and adult range `250-400`. Cardiovascular Diagnosis and Therapy publishes `PVRI = (mPAP - PAWP) / CI` and `PVRI = PVR * BSA`.
+
+```
+python3 -c "from tycluster.pulmonary_vascular_resistance_index import pulmonary_vascular_resistance_index; print(pulmonary_vascular_resistance_index(25, '2.5', 10))"
+```
+
 ## Local wish planner
 
 `tycluster/planner.py` turns a wish into 1-6 small goals with acceptance criteria and keeps the wish text exactly. If no model is available, it falls back to the rule-based splitter in `scheduler.py`. Using a model on tysbox still waits for Ty.
