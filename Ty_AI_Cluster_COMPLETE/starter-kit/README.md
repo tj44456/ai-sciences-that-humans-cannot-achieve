@@ -97,6 +97,8 @@ M-001: the same localhost fixture now covers worker, assembler, and checker text
 
 M-004: `add-worker` can register a local `openai_compatible` worker against that same localhost fixture. Mock stays the default. Cloud workers stay disabled until Ty approves. This kit change does not edit workers on tysbox.
 
+M-002: if `cluster_home/local_endpoint.json` names a localhost `openai_compatible` endpoint, `python3 -m tycluster run` selects it when `--endpoint` is omitted. `--endpoint mock` still selects mock. With no config file, the default stays mock. This kit change does not write that file on tysbox. Pointing the tysbox default at a live model still waits for Ty.
+
 ## Work-unit schema (short)
 
 Required fields: schema, schema_version, id, parent_wish {id, text}, goal, inputs, status, assigned_worker, checkpoints [{at, step, note}], outputs, verification, next_step, acceptance, rubric {pass_threshold, criteria [{id, type, weight, must_pass}]}.

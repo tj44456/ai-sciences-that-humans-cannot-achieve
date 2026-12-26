@@ -1,5 +1,6 @@
 """Continuity state must parse and agree with MOCKS.md."""
 import json
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -114,6 +115,75 @@ class TestResilienceCheck(unittest.TestCase):
             any("last-merged" in problem or "last_merged" in problem for problem in report["problems"]),
             report["problems"],
         )
+
+    def test_on_main_first_parent_is_not_enough(self):
+        state_path = _first_file(STATE_CANDIDATES)
+        mocks_path = REPO_ROOT / "MOCKS.md"
+        self.assertIsNotNone(state_path)
+        self.assertTrue(mocks_path.is_file())
+        state = json.loads(state_path.read_text(encoding="utf-8"))
+
+        def git(root, *args):
+            subprocess.run(
+                ["git", *args],
+                cwd=root,
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            git(root, "init", "-b", "main")
+            git(root, "config", "user.email", "continuity-test@example.com")
+            git(root, "config", "user.name", "Continuity Test")
+            (root / "note.txt").write_text("first\n", encoding="utf-8")
+            git(root, "add", "note.txt")
+            git(root, "commit", "-m", "first")
+            git(root, "checkout", "-b", "side")
+            (root / "side.txt").write_text("side\n", encoding="utf-8")
+            git(root, "add", "side.txt")
+            git(root, "commit", "-m", "side")
+            git(root, "checkout", "main")
+            git(root, "merge", "--no-ff", "side", "-m", "merge")
+            main_sha = subprocess.check_output(
+                ["git", "rev-parse", "HEAD"], cwd=root, text=True
+            ).strip()
+            parent = subprocess.check_output(
+                ["git", "rev-parse", "HEAD^1"], cwd=root, text=True
+            ).strip()
+            self.assertNotEqual(main_sha, parent)
+
+            lagged = dict(state)
+            lagged["last_merged_pr"] = dict(state["last_merged_pr"])
+            lagged["last_merged_pr"]["merge_commit"] = parent
+            lagged_path = root / "lagged-state.json"
+            lagged_path.write_text(json.dumps(lagged), encoding="utf-8")
+            lagged_report = check_resilience(
+                repo_root=root,
+                state_path=lagged_path,
+                mocks_path=mocks_path,
+            )
+            self.assertFalse(lagged_report["ok"])
+            self.assertTrue(
+                any(
+                    "main itself" in problem or "last-merged" in problem
+                    for problem in lagged_report["problems"]
+                ),
+                lagged_report["problems"],
+            )
+
+            current = dict(state)
+            current["last_merged_pr"] = dict(state["last_merged_pr"])
+            current["last_merged_pr"]["merge_commit"] = main_sha
+            current_path = root / "current-state.json"
+            current_path.write_text(json.dumps(current), encoding="utf-8")
+            current_report = check_resilience(
+                repo_root=root,
+                state_path=current_path,
+                mocks_path=mocks_path,
+            )
+            self.assertTrue(current_report["ok"], current_report["problems"])
 
     def test_oversized_file_fails_the_stated_cap(self):
         self.assertEqual(MAX_TRACKED_FILE_BYTES, 5 * 1024 * 1024)
