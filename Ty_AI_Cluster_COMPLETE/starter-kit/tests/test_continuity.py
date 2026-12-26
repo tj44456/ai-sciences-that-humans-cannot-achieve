@@ -84,6 +84,18 @@ class TestResilienceCheck(unittest.TestCase):
         self.assertEqual(report["max_tracked_file_bytes"], MAX_TRACKED_FILE_BYTES)
         self.assertIsNone(report["fix"])
 
+    def test_github_workflow_runs_the_full_suite(self):
+        workflow = REPO_ROOT / ".github" / "workflows" / "tests.yml"
+        self.assertTrue(workflow.is_file(), ".github/workflows/tests.yml is missing")
+        text = workflow.read_text(encoding="utf-8")
+        self.assertIn("python3 -m unittest discover -s tests -v", text)
+        self.assertIn("Ty_AI_Cluster_COMPLETE/starter-kit", text)
+        self.assertIn("pull_request", text)
+        self.assertIn("ubuntu-latest", text)
+        self.assertIn("contents: read", text)
+        self.assertNotIn("secrets.", text)
+        self.assertNotIn("deploy", text.lower())
+
     def test_drifted_mock_status_is_reported(self):
         state_path = _first_file(STATE_CANDIDATES)
         self.assertIsNotNone(state_path)
