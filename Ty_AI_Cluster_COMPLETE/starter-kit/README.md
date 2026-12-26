@@ -347,6 +347,16 @@ Textbook check: NursingCenter, *Systemic Vascular Resistance*. MAP `68 mm Hg`, C
 python3 -c "from tycluster.systemic_vascular_resistance import systemic_vascular_resistance; print(systemic_vascular_resistance(68, '4.3', 12))"
 ```
 
+## Pulmonary vascular resistance calculator
+
+`tycluster/pulmonary_vascular_resistance.py` computes vascular resistance `Resistance = delta_P / blood_flow`, pulmonary vascular resistance `PVR = (mean PAP - PCWP) / CO`, and the Klabunde identity `PAP = (CO * PVR) + PVP`. Wood units convert to dynes by multiplying by `80`. Values use `fractions.Fraction`. Results are labelled `computed` and are at most `simulated` on the evidence ladder. This is classroom physiology arithmetic for published textbook examples, not a lab measurement, not medical advice, not personal or biometric data, and it does not design proteins, molecules, pathogens, or organisms.
+
+Textbook check: Beachey, *Respiratory Care Anatomy and Physiology*, Chapter 6, Pulmonary Blood Flow. Cardiac output `5 L/min`, mean PAP `14 mm Hg`, and PCWP `8 mm Hg` give published PVR `1.2 mm Hg/(L/min)`, equal to `96 dynes s cm^-5`. The kit tests accept both published values exactly. A second check uses Des Jardins, *Cardiopulmonary Anatomy and Physiology*, 5th edition, Chapter 15: PA `15 mm Hg`, PCWP `5 mm Hg`, and CO `5 L/min` give published PVR `160 dynes s cm^-5`. Table 15-2 publishes the normal PVR range `20-120 dynes s cm^-5`. A third check uses OpenStax *Anatomy and Physiology 2e*, section 20.2: `Resistance = delta_P / blood_flow`. A fourth check uses Klabunde, *CV Pharmacology*: `PAP = (CO * PVR) + PVP`, with PVP estimated by PCWP. A fifth check uses Medscape *Cardiac Formulas*: `PVR = (mean PAP - mean PCWP) * 80 / CO`. StatPearls, *Physiology, Pulmonary Vascular Resistance*, publishes the Ohm's-law model and normal ranges `0.25-1.6` Wood units and `37-250 dynes s cm^-5`. McGraw Hill *Critical Care*, Chapter 114, publishes `PVR = (MPAP - PAWP) / CO * 80`.
+
+```
+python3 -c "from tycluster.pulmonary_vascular_resistance import pulmonary_vascular_resistance; print(pulmonary_vascular_resistance(14, 5, 8))"
+```
+
 ## Local wish planner
 
 `tycluster/planner.py` turns a wish into 1-6 small goals with acceptance criteria and keeps the wish text exactly. If no model is available, it falls back to the rule-based splitter in `scheduler.py`. Using a model on tysbox still waits for Ty.

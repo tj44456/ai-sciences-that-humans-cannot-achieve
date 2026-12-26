@@ -19,11 +19,11 @@
     "M-037"
   ],
   "next_mock": null,
-  "latest_test_count": 258,
+  "latest_test_count": 265,
   "last_merged_pr": {
-    "number": 35,
-    "title": "Add mean arterial pressure calculator",
-    "url": "https://github.com/tj44456/ai-sciences-that-humans-cannot-achieve/pull/35",
-    "merge_commit": "0161c438f21881a35d0f3515aa722ca5d69bdf66"
+    "number": 36,
+    "title": "Add systemic vascular resistance calculator",
+    "url": "https://github.com/tj44456/ai-sciences-that-humans-cannot-achieve/pull/36",
+    "merge_commit": "110a87b687a4b362584e5072e2c6cfdc3e3d6f5d"
   }
 }

@@ -41,7 +41,7 @@ Codex and Maren can work from these continuity files through Ty's apps. Any step
 
 ## Life-science calculators
 
-These classroom calculators are already on `main`. Each result is labelled `computed` and is at most `simulated` on the evidence ladder. They do not design proteins, molecules, pathogens, or organisms. Membrane, heat, flow, enzyme, binding, neuron, lever, cardiac-output, mean-arterial-pressure, and systemic-vascular-resistance results are not medical advice. Biostatistics uses published plant measurements, not personal or biometric data. Cardiac output, mean arterial pressure, and systemic vascular resistance use published textbook examples, not personal measurements.
+These classroom calculators are already on `main`. Each result is labelled `computed` and is at most `simulated` on the evidence ladder. They do not design proteins, molecules, pathogens, or organisms. Membrane, heat, flow, enzyme, binding, neuron, lever, cardiac-output, mean-arterial-pressure, systemic-vascular-resistance, and pulmonary-vascular-resistance results are not medical advice. Biostatistics uses published plant measurements, not personal or biometric data. Cardiac output, mean arterial pressure, systemic vascular resistance, and pulmonary vascular resistance use published textbook examples, not personal measurements.
 
 Published reference sources below are the ones already cited in `Ty_AI_Cluster_COMPLETE/starter-kit/README.md` or the matching kit tests. Do not invent a source.
 
@@ -65,8 +65,9 @@ Published reference sources below are the ones already cited in `Ty_AI_Cluster_C
 | Cardiac output | `tycluster/cardiac_output.py` | OpenStax, *Anatomy and Physiology 2e*, section 19.4. Oregon State University OpenStax *Anatomy and Physiology 2e*, section 19.4. UC Berkeley, *Introduction to Bioengineering*, chapter 2. |
 | Mean arterial pressure | `tycluster/mean_arterial_pressure.py` | OpenStax, *Anatomy and Physiology 2e*, section 20.2. Oregon State University OpenStax *Anatomy and Physiology 2e*, section 20.2. UC Berkeley, *Introduction to Bioengineering*, chapter 2. OpenStax, *Pharmacology for Nurses*, section 16.1. |
 | Systemic vascular resistance | `tycluster/systemic_vascular_resistance.py` | NursingCenter, *Systemic Vascular Resistance*. OpenStax, *Anatomy and Physiology 2e*, section 20.2. OpenStax, *Pharmacology for Nurses*, section 16.2. Klabunde, *CV Physiology*. Medscape, *Cardiac Formulas*. OpenStax, *Medical-Surgical Nursing*, section 35.2, Table 35.2. |
+| Pulmonary vascular resistance | `tycluster/pulmonary_vascular_resistance.py` | Beachey, *Respiratory Care Anatomy and Physiology*, Chapter 6. Des Jardins, *Cardiopulmonary Anatomy and Physiology*, Chapter 15. OpenStax, *Anatomy and Physiology 2e*, section 20.2. Klabunde, *CV Pharmacology*. Medscape, *Cardiac Formulas*. StatPearls, *Physiology, Pulmonary Vascular Resistance*. McGraw Hill, *Critical Care*, Chapter 114. |
 
-Next planned calculator: pulmonary vascular resistance, one missing classroom physiology calculator. Confirm on `main` that it is still absent before implementing it. Tissue heat, cardiac output, mean arterial pressure, and systemic vascular resistance are already on `main`. Biometrics is not next: it would use only Ty's own consented local data, and no biometric extra exists in this repo yet.
+Next planned calculator: cardiac index, one missing classroom physiology calculator. Confirm on `main` that it is still absent before implementing it. Tissue heat, cardiac output, mean arterial pressure, systemic vascular resistance, and pulmonary vascular resistance are already on `main`. Cardiac index uses published textbook cardiac-output and body-surface-area examples, not personal measurements. Biometrics is not next: it would use only Ty's own consented local data, and no biometric extra exists in this repo yet.
 
 How a new AI, including Codex, Maren, and Grok Build, continues this loop:
 
