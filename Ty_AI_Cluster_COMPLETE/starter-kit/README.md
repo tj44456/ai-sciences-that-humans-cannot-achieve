@@ -105,6 +105,8 @@ M-009: when a localhost checker is configured, Omega grades with that checker, i
 
 M-021: a fixture test feeds fake `nvidia-smi` stdout and checks that VRAM totals match that stdout. When `nvidia-smi` is missing, the kit reports unknown. This kit change does not read the GPU on tysbox.
 
+M-023: F135 is the first catalog wish with working software. `tycluster.wish_workload.divide_wish_workload` splits one wish into units and assigns them among named components. The result stays planned. Mock output does not mark the wish done. F238/F225 and F272 are still later. This kit change does not touch tysbox.
+
 ## Work-unit schema (short)
 
 Required fields: schema, schema_version, id, parent_wish {id, text}, goal, inputs, status, assigned_worker, checkpoints [{at, step, note}], outputs, verification, next_step, acceptance, rubric {pass_threshold, criteria [{id, type, weight, must_pass}]}.

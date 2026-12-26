@@ -233,11 +233,11 @@ This GitHub working copy still contains older snapshot files for some of those a
 ### M-023 Category A/B work units are plans, not built wish software
 
 - **file/location:** `wishes/units/` (503 units for 95 A wishes and 109 B wishes)
-- **what it does now:** Each wish is split into research/plan/build-style JSON units. Running them in mock mode writes mock text. The catalog's "closest buildable" software (for example F003 local agent loop, F272 backups) is not implemented as working tools.
+- **what it does now:** F135 has a stdlib tool that divides one wish into units and assigns those units among named components. The plan stays labelled planned, and mock output is not treated as completion. F238/F225 and F272 are still plans. Other catalog wishes are still JSON units. This change does not touch tysbox.
 - **what real means:** One wish at a time, starting with the catalog's first three (F135, F238/F225, F272), becomes working stdlib software with tests. Category B stays research with real sources. Do not claim a wish is done because mock units verified.
 - **acceptance tests needed:** Per-wish tests for the real tool. Existing catalog counts and exclusion tests stay.
 - **needs-Ty-approval:** yes for any change on tysbox, install, or account action
-- **status:** mock
+- **status:** mock — F135 now has a tested workload split. F238/F225 and F272 are not built yet. Mock units still do not mean a wish is done.
 
 ### M-024 Science SIM units do not run simulations
 
