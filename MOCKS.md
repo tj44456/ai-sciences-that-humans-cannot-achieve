@@ -53,11 +53,11 @@ This GitHub working copy still contains older snapshot files for some of those a
 ### M-003 Default workers are mock workers
 
 - **file/location:** `tycluster/store.py` (`DEFAULT_WORKERS`)
-- **what it does now:** `init` writes `alpha-1`, `alpha-2`, and `omega-checker`, all with `"endpoint": "mock"`.
+- **what it does now:** `init` still writes mock workers when no local endpoint is configured. If `local_endpoint.json` names a localhost endpoint, the default workers record that real endpoint and model name. Mock workers remain when nothing is configured. This kit change does not edit workers on tysbox.
 - **what real means:** Default workers name a real local endpoint once one is configured, while mock workers remain for tests.
 - **acceptance tests needed:** Init still creates a valid `workers.json`. New test that real endpoint names are stored when configured.
 - **needs-Ty-approval:** yes, before changing workers on tysbox
-- **status:** mock
+- **status:** real — init records a configured localhost endpoint on the default workers. Mock workers stay the default when nothing is configured. Changing workers on tysbox still waits for Ty.
 
 ### M-004 add-worker defaults to mock
 

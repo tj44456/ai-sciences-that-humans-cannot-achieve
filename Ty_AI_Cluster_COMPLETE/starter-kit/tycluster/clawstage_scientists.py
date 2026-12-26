@@ -343,6 +343,8 @@ FALLBACK_MOCKS = (
      "status": "real", "needs_ty": "yes, before any new real model run on tysbox"},
     {"id": "M-002", "title": "CLI defaults to the mock endpoint",
      "status": "real", "needs_ty": "yes, to point the default at a model on tysbox"},
+    {"id": "M-003", "title": "Default workers are mock workers",
+     "status": "real", "needs_ty": "yes, before changing workers on tysbox"},
     {"id": "M-004", "title": "add-worker defaults to mock",
      "status": "real", "needs_ty": "yes for cloud workers; local add on tysbox also waits for Ty"},
     {"id": "M-007", "title": "Rule-based wish splitter stands in for a planner",

@@ -2,6 +2,7 @@
   "mocks_real": [
     "M-001",
     "M-002",
+    "M-003",
     "M-004",
     "M-005",
     "M-006",
@@ -21,12 +22,12 @@
     "M-033",
     "M-037"
   ],
-  "next_mock": "M-003",
-  "latest_test_count": 319,
+  "next_mock": "M-009",
+  "latest_test_count": 321,
   "last_merged_pr": {
-    "number": 48,
-    "title": "Make M-002 select a configured local endpoint",
-    "url": "https://github.com/tj44456/ai-sciences-that-humans-cannot-achieve/pull/48",
-    "merge_commit": "5580f6a88bc64c98d84682f23e50e49a7ac02607"
+    "number": 49,
+    "title": "Record PR 48 as the last merged commit",
+    "url": "https://github.com/tj44456/ai-sciences-that-humans-cannot-achieve/pull/49",
+    "merge_commit": "7352a899058f78c6d4b140daaf63c3812bf4618f"
   }
 }
