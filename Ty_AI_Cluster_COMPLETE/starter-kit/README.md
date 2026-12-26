@@ -171,6 +171,8 @@ M-023: F033 records a cited research summary of sciences that create new science
 
 M-023: F034 records a cited explainer of how code is executed and the mechanisms that make computers and AI work. `tycluster.wish_execute` cites the Computer History Museum note on the 1945 EDVAC draft, the Python execution model, the Python `dis` module, and LeCun, Bengio, and Hinton 2015 on deep learning. A local fixture adds 1 and 2 and lists that fixture's CPython bytecode. It does not decompile third-party software, does not reverse engineer software, and does not bypass security. The report stays unfinished. Mock output does not mark the wish done. This kit change does not touch tysbox.
 
+M-023: F037 records a cited study summary of a request to develop sciences and methods in accordance with the Urantia Book. `tycluster.wish_urantia_methods` cites the Urantia Foundation Standard Reference Text, the Foundation history of the 1955 first printing, and the Stanford Encyclopedia of Philosophy entry on scientific method. Belief claims stay labeled as belief. It does not treat the book's cosmology as measured science. F016 stays a separate unfinished wish. The report stays unfinished. Mock output does not mark the wish done. This kit change does not touch tysbox.
+
 ## Work-unit schema (short)
 
 Required fields: schema, schema_version, id, parent_wish {id, text}, goal, inputs, status, assigned_worker, checkpoints [{at, step, note}], outputs, verification, next_step, acceptance, rubric {pass_threshold, criteria [{id, type, weight, must_pass}]}.
