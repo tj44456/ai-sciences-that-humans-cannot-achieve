@@ -30,3 +30,5 @@ The earlier conversation already installed the cluster kit on tysbox at `F:\TyAI
 Read [AGENTS.md](AGENTS.md) and [MOCKS.md](MOCKS.md) before changing this project.
 
 The software-only scientist-role map and mock-to-real loop are in [docs/CLAWSTAGE_AUTOMATED_SCIENTISTS.md](docs/CLAWSTAGE_AUTOMATED_SCIENTISTS.md).
+
+Resume and handoff notes are in [docs/CONTINUITY.md](docs/CONTINUITY.md). Current mock progress is in [docs/CONTINUITY_STATE.json](docs/CONTINUITY_STATE.json).
