@@ -137,6 +137,8 @@ M-023: F007 records a cited research summary on brain-inspired AI. `tycluster.wi
 
 M-023: F008 records a cited research summary on theory-building science and engineering. `tycluster.wish_relativity` cites Einstein 1905, Einstein 1916, and Ashby 2003 on GPS. Forward time dilation stays measured science. Backward time travel stays open. The report stays unfinished. Mock output does not mark the wish done. This kit change does not touch tysbox.
 
+M-023: F009 keeps a local two-week reminder for three YouTube pages. `tycluster.wish_youtube_reminder` lists the pages so Ty can open them. It does not fake views or automate playback. The report stays unfinished. Mock output does not mark the wish done. This kit change does not touch tysbox.
+
 ## Work-unit schema (short)
 
 Required fields: schema, schema_version, id, parent_wish {id, text}, goal, inputs, status, assigned_worker, checkpoints [{at, step, note}], outputs, verification, next_step, acceptance, rubric {pass_threshold, criteria [{id, type, weight, must_pass}]}.
