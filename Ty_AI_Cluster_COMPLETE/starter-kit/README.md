@@ -149,6 +149,8 @@ M-023: F016 records a cited study summary of the Urantia Book as a text. `tyclus
 
 M-023: F017 records a cited research summary of unfinished scientific work. `tycluster.wish_unfinished` cites Hilbert 1900, the Clay Mathematics Institute Millennium Prize Problems, the Institute's 23 December 2026 update, its prize rules, and Pais 1982. Claimed 2026 solutions stay open until independent replication and general acceptance. The report stays unfinished. Mock output does not mark the wish done. This kit change does not touch tysbox.
 
+M-023: F018 records a cited research summary and a small forward spacetime simulation. `tycluster.wish_spacetime` cites Einstein 1905, Hafele and Keating 1972, and Hawking 1992. Forward time dilation uses the textbook gamma identity. Backward traversal is refused. The report stays unfinished. Mock output does not mark the wish done. This kit change does not touch tysbox.
+
 ## Work-unit schema (short)
 
 Required fields: schema, schema_version, id, parent_wish {id, text}, goal, inputs, status, assigned_worker, checkpoints [{at, step, note}], outputs, verification, next_step, acceptance, rubric {pass_threshold, criteria [{id, type, weight, must_pass}]}.
