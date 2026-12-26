@@ -1,5 +1,6 @@
 {
   "mocks_real": [
+    "M-001",
     "M-005",
     "M-006",
     "M-007",
@@ -19,7 +20,11 @@
     "M-037"
   ],
   "next_mock": null,
+<<<<<<< HEAD
   "latest_test_count": 258,
+=======
+  "latest_test_count": 253,
+>>>>>>> 11fc3f1 (Make M-001 real with a localhost fixture; keep MockEndpoint as fallback)
   "last_merged_pr": {
     "number": 35,
     "title": "Add mean arterial pressure calculator",

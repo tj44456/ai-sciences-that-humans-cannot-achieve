@@ -330,6 +330,8 @@ def extras_for_mock(mock_id: str) -> list[dict]:
 
 # Used only when MOCKS.md is not beside an unpacked starter-kit.zip.
 FALLBACK_MOCKS = (
+    {"id": "M-001", "title": "Mock model endpoint",
+     "status": "real", "needs_ty": "yes, before any new real model run on tysbox"},
     {"id": "M-007", "title": "Rule-based wish splitter stands in for a planner",
      "status": "real", "needs_ty": "no for local planner code"},
     {"id": "M-012", "title": "Science units are graded on the string MOCK OUTPUT",
