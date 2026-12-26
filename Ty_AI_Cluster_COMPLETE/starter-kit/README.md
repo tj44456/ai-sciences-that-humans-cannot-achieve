@@ -401,6 +401,16 @@ Textbook check: NeoCardio Lab, *Physiology Definitions*. Published mean pulmonar
 python3 -c "from tycluster.pulmonary_vascular_resistance_index import pulmonary_vascular_resistance_index; print(pulmonary_vascular_resistance_index(25, '2.5', 10))"
 ```
 
+## Left ventricular stroke work index calculator
+
+`tycluster/left_ventricular_stroke_work_index.py` computes left ventricular stroke work index `LVSWI = SVI * (MAP - PAWP) * 0.0136`, left ventricular stroke work `LVSW = SV * (MAP - PAWP) * 0.0136`, the indexed identity `LVSWI = LVSW / BSA`, and the recovered stroke volume index `SVI = LVSWI / ((MAP - PAWP) * 0.0136)`. Values use `fractions.Fraction`. Results are labelled `computed` and are at most `simulated` on the evidence ladder. This is classroom physiology arithmetic for published textbook stroke-volume-index, mean-arterial-pressure, and wedge-pressure examples, not a lab measurement, not medical advice, not personal or biometric data, and it does not design proteins, molecules, pathogens, or organisms.
+
+Textbook check: NMI Labs, *Left ventricular stroke work index*. Published stroke volume index `39.29 mL/m^2`, published mean arterial pressure `80 mm Hg`, and published pulmonary capillary wedge pressure `12 mm Hg` give published LVSWI `36.3 g.m/m2/beat`. Exact arithmetic gives `1135481/31250`. The kit test accepts the published `36.3` within `0.05`. The calculator uses those published SVI, MAP, and PCWP values. It does not take height or weight. A second check uses Jentzer, Wiley, and Anavekar, *Echocardiographic left ventricular stroke work index*, PLOS ONE, educational sample that the sheet states is not from a specific patient: published MAP `106.66666666666667 mm Hg`, published SVI `39.56030035580191 mL/m^2`, and published LVEDP `11.1 mm Hg` give published LVSWI `51.41678610777144` and published LVSW `117.59468877604637`. The kit tests accept those published values within `1e-12`. A third check uses BD *Normal Hemodynamic Parameters and Laboratory Values*, McGee *Quick Guide to Cardiopulmonary Care*, 5th edition, LiDCO *Normal Hemodynamic Parameters*, Deranged Physiology, Edwards HemoSphere calculated-parameter equations, and McGraw Hill *Critical Care*, Chapter 114: `LVSWI = SVI * (MAP - PAWP) * 0.0136`, with published normal range `50-62`. Yale School of Medicine publishes the equivalent form `LVSWI = [1.36 (MAP - PAOP) (SVI)] / 100` and adult range `45-60`. Civetta, Taylor, and Kirby, *Critical Care*, 4th edition, Chapter 18, publishes `LVSWI = SVI * (MAP - PAOP) * 0.0136` and range `43-61`. LiDCO also publishes `LVSW = SV * (MAP - PAWP) * 0.0136`.
+
+```
+python3 -c "from tycluster.left_ventricular_stroke_work_index import left_ventricular_stroke_work_index; print(left_ventricular_stroke_work_index('39.29', 80, 12))"
+```
+
 ## Local wish planner
 
 `tycluster/planner.py` turns a wish into 1-6 small goals with acceptance criteria and keeps the wish text exactly. If no model is available, it falls back to the rule-based splitter in `scheduler.py`. Using a model on tysbox still waits for Ty.
