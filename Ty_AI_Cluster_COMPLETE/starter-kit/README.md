@@ -133,6 +133,8 @@ M-023: F005 records a cited research summary on AI safety and capability monitor
 
 M-023: F006 reviews a science claim against one of Ty's stated catalog wishes. `tycluster.wish_claim_review` marks the claim known, uncertain, or speculative, and also marks incomplete or outdated claims. A known mark is not proof. The report stays unfinished. Mock output does not mark the wish done. This kit change does not touch tysbox.
 
+M-023: F007 records a cited research summary on brain-inspired AI. `tycluster.wish_brain` cites Hassabis et al. 2017 and LeCun, Bengio, and Hinton 2015. The jimsonweed comparison is noted only as unsafe, and the note has no drug content. The report stays unfinished. Mock output does not mark the wish done. This kit change does not touch tysbox.
+
 ## Work-unit schema (short)
 
 Required fields: schema, schema_version, id, parent_wish {id, text}, goal, inputs, status, assigned_worker, checkpoints [{at, step, note}], outputs, verification, next_step, acceptance, rubric {pass_threshold, criteria [{id, type, weight, must_pass}]}.
