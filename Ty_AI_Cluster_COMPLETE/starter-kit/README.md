@@ -111,6 +111,8 @@ M-023: F238 resumes interrupted wish work. `tycluster.wish_resume.resume_wish_wo
 
 M-023: F225 pauses a computation and resumes it later. `tycluster.wish_pause` saves a checkpoint, restores that state, and orders important work first. The report stays unfinished. Mock output does not mark the wish done. F272 is still later. This kit change does not touch tysbox.
 
+M-023: F272 keeps working copies of wish files. `tycluster.wish_backup` copies files, writes SHA-256 checksums and a manifest, and refuses restore until Ty approves. The report stays unfinished. Mock output does not mark the wish done. This kit change does not touch tysbox.
+
 ## Work-unit schema (short)
 
 Required fields: schema, schema_version, id, parent_wish {id, text}, goal, inputs, status, assigned_worker, checkpoints [{at, step, note}], outputs, verification, next_step, acceptance, rubric {pass_threshold, criteria [{id, type, weight, must_pass}]}.
