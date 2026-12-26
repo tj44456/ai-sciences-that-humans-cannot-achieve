@@ -381,6 +381,16 @@ Textbook check: Smith, *USCOM – What the numbers mean*. Published stroke volum
 python3 -c "from tycluster.stroke_volume_index import stroke_volume_index; print(stroke_volume_index(95, '1.64'))"
 ```
 
+## Systemic vascular resistance index calculator
+
+`tycluster/systemic_vascular_resistance_index.py` computes systemic vascular resistance index `SVRI = 80 * (MAP - RAP) / CI`, the Wood-unit form `SVRI_wood = (MAP - RAP) / CI`, the indexed identity `SVRI = SVR * BSA`, and the recovered cardiac index `CI = 80 * (MAP - RAP) / SVRI`. Values use `fractions.Fraction`. Results are labelled `computed` and are at most `simulated` on the evidence ladder. This is classroom physiology arithmetic for published textbook mean-arterial-pressure, right-atrial-pressure, and cardiac-index examples, not a lab measurement, not medical advice, not personal or biometric data, and it does not design proteins, molecules, pathogens, or organisms.
+
+Textbook check: NeoCardio Lab, *Physiology Definitions*. Published mean arterial pressure `30 mm Hg`, published right atrial pressure `5 mm Hg`, and published cardiac index `3.5 L/min/m^2` give published SVRI `(30 - 5) / 3.5 * 80 ~= 571 dyn s cm^-5 m^2` and published Wood units `~= 7`. Exact arithmetic gives `4000/7` dynes and `50/7` Wood units. The kit tests accept the published `571` within `0.5` and the published `7` within `0.2`. A second check uses the ICU Room / icupearls.org archive of 12 October 2007: published MAP `80 mm Hg`, CVP `10 mm Hg`, and CI `4.0 L/min/m^2` give published SVRI `(80 - 10) / 4 * 80 = 1400`. The kit test accepts that value exactly. A third check uses CalcEngines, *Systemic Vascular Resistance calculator*: published MAP `85 mm Hg`, CVP `6 mm Hg`, cardiac output `5.5 L/min`, and body surface area `1.9 m^2` give published cardiac index `2.89`, published SVR `1149`, and published SVRI `2183`, also `1149 * 1.9`. Exact cardiac index is `55/19`. Exact SVRI is `120080/55`. The kit tests accept the published `2.89` within `0.005`, the published `1149` within `0.1`, and the published `2183` within `0.3`. A fourth check uses BD *Normal Hemodynamic Parameters and Laboratory Values*, McGee *Quick Guide to Cardiopulmonary Care*, 5th edition, LiDCO *Normal Hemodynamic Parameters*, Deranged Physiology, and Am J Cardiovasc Dis: `SVRI = 80 * (MAP - RAP) / CI`, with published normal range `1970-2390`. Yale School of Medicine publishes `SVRI = [(MAP - CVP)(80)] / CI` and adult range `1500-2400`.
+
+```
+python3 -c "from tycluster.systemic_vascular_resistance_index import systemic_vascular_resistance_index; print(systemic_vascular_resistance_index(80, 4, 10))"
+```
+
 ## Local wish planner
 
 `tycluster/planner.py` turns a wish into 1-6 small goals with acceptance criteria and keeps the wish text exactly. If no model is available, it falls back to the rule-based splitter in `scheduler.py`. Using a model on tysbox still waits for Ty.
