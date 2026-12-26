@@ -20,6 +20,8 @@ From `Ty_AI_Cluster_COMPLETE/starter-kit`:
 python3 -m unittest discover -s tests -v
 ```
 
+GitHub Actions runs that same full suite from `.github/workflows/tests.yml` on every pull request and every push to `main`. The job uses `ubuntu-latest` and a standard Python 3 setup, with `permissions: contents: read`. It uses no secrets, no paid runners, and no deploy steps. A later pull request merges only after the local full suite passes and this workflow passes.
+
 Never delete or weaken tests or safety checks to make something pass.
 
 ## How a new or returning AI resumes
