@@ -20,11 +20,11 @@
     "M-037"
   ],
   "next_mock": null,
-  "latest_test_count": 260,
+  "latest_test_count": 267,
   "last_merged_pr": {
-    "number": 36,
-    "title": "Add systemic vascular resistance calculator",
-    "url": "https://github.com/tj44456/ai-sciences-that-humans-cannot-achieve/pull/36",
-    "merge_commit": "110a87b687a4b362584e5072e2c6cfdc3e3d6f5d"
+    "number": 37,
+    "title": "Make M-001 real with a localhost fixture; keep MockEndpoint as fallback",
+    "url": "https://github.com/tj44456/ai-sciences-that-humans-cannot-achieve/pull/37",
+    "merge_commit": "05b3a94c8bdd596680b9e17009935c37aaeaa138"
   }
 }
