@@ -296,6 +296,16 @@ Textbook check: Jones, *BB512 Population Biology and Evolution*, chapter 22. Wor
 python3 -c "from tycluster.lotka_volterra import euler_step; print(euler_step(1000, 20, '1/4', '1/100', '8/100000', '1/10', 1))"
 ```
 
+## Constitutive gene-expression ODE calculator
+
+`tycluster/constitutive_expression.py` computes the systems-biology production-removal ODE `dX/dt = production - removal * X`, the steady state `X* = production / removal`, the exact trajectory `X(t) = X* + (X0 - X*) exp(-removal t)`, one explicit Euler step, and Alon's response time `T_1/2 = ln(2) / removal`. Exact Euler and steady-state values use `fractions.Fraction`. Results are labelled `computed` and are at most `simulated` on the evidence ladder. This is classroom systems-biology arithmetic for a lumped concentration, not a lab measurement, and it does not design proteins, molecules, pathogens, or organisms.
+
+Textbook check: Lu, *Numerical ReciPy*, section 2A.1. Production `g = 50 nM/min` and removal `k = 0.1 /min` give published steady state `g/k = 500 nM`. The kit test accepts that reference within `1e-12`. A second check uses *Python for Synthetic Biology*, chapter 10: `beta = 4.0`, `gamma = 0.5`, start `0`, Euler `dt = 0.1`. The published Euler values are `0.40000`, `0.78000`, `1.14100`, and `1.48395`. The published analytic values at the same times are `0.390165`, `0.761301`, `1.114336`, and `1.450154`. The kit tests check the exact Euler fractions and accept the analytic prints within `1e-6`. Alon, *An Introduction to Systems Biology*, section 1.4, gives the response time `T_1/2 = ln(2) / removal`.
+
+```
+python3 -c "from tycluster.constitutive_expression import steady_state, euler_step; print(steady_state(50, '1/10')); print(euler_step(0, 4, '1/2', '1/10'))"
+```
+
 ## Local wish planner
 
 `tycluster/planner.py` turns a wish into 1-6 small goals with acceptance criteria and keeps the wish text exactly. If no model is available, it falls back to the rule-based splitter in `scheduler.py`. Using a model on tysbox still waits for Ty.
