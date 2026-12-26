@@ -138,6 +138,70 @@ class TestEndToEndMock(Base):
         self.assertEqual(run.returncode, 0, run.stderr)
         self.assertIn('"assembled": 1', run.stdout)
 
+    def test_m002_omitted_endpoint_stays_mock_without_config(self):
+        env = dict(os.environ)
+        def cli(*args):
+            return subprocess.run([sys.executable, "-m", "tycluster", *args, "--home", str(self.home)],
+                                  cwd=KIT, capture_output=True, text=True, env=env, timeout=120)
+        out = cli("submit", "--wish", WISH)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        wid = json.loads(out.stdout)["wish_id"]
+        run = cli("run", "--wish-id", wid, "--parallel", "1")
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertIn('"assembled": 1', run.stdout)
+        unit = self.store.units(wid, status="verified")[0]
+        self.assertEqual((unit.get("outputs") or {}).get("endpoint"), "mock")
+        self.assertFalse((self.home / "local_endpoint.json").exists())
+
+    def test_m002_cli_selects_configured_local_endpoint(self):
+        env = dict(os.environ)
+        def cli(*args):
+            return subprocess.run([sys.executable, "-m", "tycluster", *args, "--home", str(self.home)],
+                                  cwd=KIT, capture_output=True, text=True, env=env, timeout=120)
+        server = _LocalChatServer("pipeline")
+        try:
+            (self.home / "local_endpoint.json").write_text(json.dumps({
+                "kind": "openai_compatible",
+                "base_url": server.base_url,
+                "model": "fixture-model",
+            }), encoding="utf-8")
+            out = cli("submit", "--wish", WISH)
+            self.assertEqual(out.returncode, 0, out.stderr)
+            wid = json.loads(out.stdout)["wish_id"]
+            run = cli("run", "--wish-id", wid, "--parallel", "1")
+            self.assertEqual(run.returncode, 0, run.stderr)
+            self.assertIn('"assembled": 1', run.stdout)
+            unit = self.store.units(wid, status="verified")[0]
+            self.assertIn("openai_compatible", (unit.get("outputs") or {}).get("endpoint", ""))
+            self.assertTrue(server.base_url.startswith("http://127.0.0.1:"))
+        finally:
+            server.close()
+
+    def test_m002_cli_mock_stays_selectable_when_configured(self):
+        env = dict(os.environ)
+        def cli(*args):
+            return subprocess.run([sys.executable, "-m", "tycluster", *args, "--home", str(self.home)],
+                                  cwd=KIT, capture_output=True, text=True, env=env, timeout=120)
+        server = _LocalChatServer("pipeline")
+        try:
+            (self.home / "local_endpoint.json").write_text(json.dumps({
+                "kind": "openai_compatible",
+                "base_url": server.base_url,
+                "model": "fixture-model",
+            }), encoding="utf-8")
+            out = cli("submit", "--wish", WISH)
+            self.assertEqual(out.returncode, 0, out.stderr)
+            wid = json.loads(out.stdout)["wish_id"]
+            run = cli("run", "--wish-id", wid, "--endpoint", "mock", "--parallel", "1")
+            self.assertEqual(run.returncode, 0, run.stderr)
+            self.assertIn('"assembled": 1', run.stdout)
+            unit = self.store.units(wid, status="verified")[0]
+            self.assertEqual((unit.get("outputs") or {}).get("endpoint"), "mock")
+            self.assertIn("MOCK OUTPUT", (unit.get("outputs") or {}).get("text", ""))
+            self.assertIsNone(server.handler.last_request)
+        finally:
+            server.close()
+
     def test_full_pipeline_localhost_fixture(self):
         server = _LocalChatServer("pipeline")
         try:
