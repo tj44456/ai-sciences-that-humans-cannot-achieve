@@ -479,11 +479,30 @@ def refuse_proven_claim(text: str) -> None:
 
 def advance_loop(state: dict | None = None, mocks_path: Path | None = None) -> dict:
     """Advance one software-only loop step. Does not edit MOCKS.md or open a PR."""
+    from .resilience import check_resilience, drift_fix_note
+
     state = dict(state or {})
     step = state.get("step") or LOOP_STEPS[0]
+    if step == "fix_resilience_drift":
+        step = state.get("previous_step") or LOOP_STEPS[0]
     if step not in LOOP_STEPS:
         raise ScientistLoopError(f"unknown loop step {step!r}")
     refuse_proven_claim(state.get("claim", ""))
+
+    report = check_resilience()
+    if not report["ok"]:
+        return {
+            "step": "fix_resilience_drift",
+            "done": False,
+            "mock": state.get("mock"),
+            "role": state.get("role"),
+            "cross_check_role": state.get("cross_check_role"),
+            "proven": False,
+            "previous_step": step,
+            "resilience": report,
+            "fix": "small_pr",
+            "note": drift_fix_note(),
+        }
 
     if step == "pick_next_mock":
         chosen = pick_next_mock(mocks_path)
@@ -552,4 +571,5 @@ def registry_summary() -> dict:
         "loop_steps": list(LOOP_STEPS),
         "proven": False,
         "roles_may_expand_later": True,
+        "resilience_check_each_cycle": True,
     }

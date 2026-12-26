@@ -417,5 +417,5 @@ python3 -c "from tycluster.left_ventricular_stroke_work_index import left_ventri
 
 ## ClawStage automated scientists
 
-`tycluster/clawstage_scientists.py` maps the science-specialty extras and GPT4All extras, as this repo represents them, onto scientist roles. `Scheduler.next_scientist_step()` walks the software-only loop: pick the next mock, research established science, implement, test against published reference values, independent cross-check, then open a PR. Default `run` / `assign_next` behavior is unchanged. A mock stays labeled mock and real in potential until cited tests pass. Nothing is marked proven. See `docs/CLAWSTAGE_AUTOMATED_SCIENTISTS.md`.
+`tycluster/clawstage_scientists.py` maps the science-specialty extras and GPT4All extras, as this repo represents them, onto scientist roles. `Scheduler.next_scientist_step()` walks the software-only loop: pick the next mock, research established science, implement, test against published reference values, independent cross-check, then open a PR. Each cycle first runs `tycluster.resilience.check_resilience`. Drift asks for a small software-only fix PR. Default `run` / `assign_next` behavior is unchanged. A mock stays labeled mock and real in potential until cited tests pass. Nothing is marked proven. See `docs/CLAWSTAGE_AUTOMATED_SCIENTISTS.md`.
 
