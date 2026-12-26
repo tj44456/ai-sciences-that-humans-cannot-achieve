@@ -157,6 +157,8 @@ M-023: F020 records a cited research summary of mathematics in the finished and 
 
 M-023: F022 records a design study of a simulated computer in a 3D layout. `tycluster.wish_sim_computer` cites von Neumann's EDVAC draft, the WAVE PCM format, ITU-R BT.709-6, and the glTF 2.0 specification. It reads fixture microphone samples and fixture screen light. It does not open a real microphone, does not change a display, and does not claim that the simulation is a real high-end gaming computer. The report stays unfinished. Mock output does not mark the wish done. This kit change does not touch tysbox.
 
+M-023: F025 measures sizes on fixture images and video frames. `tycluster.wish_scale` cites the Netpbm PPM format, NIST CCCBDB water geometry, and CDC/NCHS adult height Table 7. It checks scale and proportions against those published values. It does not capture a screen, does not change a display, and does not claim that a real screen already shows correct scale. The report stays unfinished. Mock output does not mark the wish done. This kit change does not touch tysbox.
+
 ## Work-unit schema (short)
 
 Required fields: schema, schema_version, id, parent_wish {id, text}, goal, inputs, status, assigned_worker, checkpoints [{at, step, note}], outputs, verification, next_step, acceptance, rubric {pass_threshold, criteria [{id, type, weight, must_pass}]}.
