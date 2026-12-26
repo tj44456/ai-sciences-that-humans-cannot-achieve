@@ -155,6 +155,8 @@ M-023: F019 builds a local stereoscopic side-by-side preview. `tycluster.wish_vr
 
 M-023: F020 records a cited research summary of mathematics in the finished and unfinished works of great scientists. `tycluster.wish_math` cites NASA on Kepler's laws, Newton's Principia, Gauss's Theoria Motus, Laplace's probability treatise, the NASA Planetary Fact Sheet, and the Clay Mathematics Institute note on Riemann's 1859 manuscript. Finished works and unfinished statements stay apart. A small Kepler third-law check and a least-squares mean use published numbers. Riemann's hypothesis stays unproved. The report stays unfinished. Mock output does not mark the wish done. This kit change does not touch tysbox.
 
+M-023: F022 records a design study of a simulated computer in a 3D layout. `tycluster.wish_sim_computer` cites von Neumann's EDVAC draft, the WAVE PCM format, ITU-R BT.709-6, and the glTF 2.0 specification. It reads fixture microphone samples and fixture screen light. It does not open a real microphone, does not change a display, and does not claim that the simulation is a real high-end gaming computer. The report stays unfinished. Mock output does not mark the wish done. This kit change does not touch tysbox.
+
 ## Work-unit schema (short)
 
 Required fields: schema, schema_version, id, parent_wish {id, text}, goal, inputs, status, assigned_worker, checkpoints [{at, step, note}], outputs, verification, next_step, acceptance, rubric {pass_threshold, criteria [{id, type, weight, must_pass}]}.
