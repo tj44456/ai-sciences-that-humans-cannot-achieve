@@ -16,6 +16,7 @@ from tycluster.eventlog import EventLog
 from tycluster.runner import Runner
 from tycluster.endpoints import OpenAICompatibleEndpoint, make_endpoint
 from tycluster.worker import Worker
+from tycluster.grader import Grader
 
 WD = W.WISHES_DIR
 SD = WD / 'science'
@@ -379,6 +380,58 @@ class TestLoadingAndLogs(ScienceBase):
         ids = u['inputs']['grade_units']
         self.assertEqual(len(ids), 176)
         self.assertFalse({i.split('-')[1] for i in ids} & set(self.e_ids()))
+
+
+class TestScienceRealRubrics(ScienceBase):
+    REAL_LIT = (
+        'Literature synthesis of spacetime simulations and time dilation.\n'
+        'Sources: Carroll, Spacetime and Geometry; GPS clock corrections.\n'
+        'Established facts are separated from open questions.\n'
+        'Speculation is labelled speculative. Nothing is proven.'
+    )
+
+    def test_mock_output_still_passes_the_mock_contract(self):
+        unit = self.unit('SCI-F018-LIT')
+        text = 'MOCK OUTPUT for goal: Literature synthesis of spacetime simulations.\n- point one'
+        grade = Grader().grade(unit, text)
+        self.assertTrue(grade['passed'], grade)
+
+    def test_real_mode_rubric_does_not_require_mock_output(self):
+        unit = self.unit('SCI-F018-LIT')
+        self.assertNotIn('MOCK OUTPUT', self.REAL_LIT)
+        grade = Grader().grade(unit, self.REAL_LIT)
+        self.assertTrue(grade['passed'], grade)
+        required = [c for c in grade['criteria'] if c['id'] in ('required_content', 'tests_pass')]
+        self.assertTrue(required)
+        self.assertTrue(all(c['passed'] for c in required), required)
+
+    def test_real_mode_rubric_checks_science_acceptance_lines(self):
+        unit = self.unit('SCI-F018-LIT')
+        no_source = (
+            'Literature synthesis of spacetime simulations and time dilation.\n'
+            'Speculation is labelled speculative. Established facts listed.'
+        )
+        grade = Grader().grade(unit, no_source)
+        self.assertFalse(grade['passed'], grade)
+        details = ' '.join(c.get('detail', '') for c in grade['criteria'])
+        self.assertIn('named source', details)
+
+        sim = self.unit('SCI-F018-SIM')
+        sim_text = (
+            'Simulation and modeling of the spacetime hypothesis.\n'
+            'Sources: Berg, Random Walks in Biology classroom note.\n'
+            'Desk simulation notes. Result labelled simulated. Speculation remains speculative.'
+        )
+        sim_grade = Grader().grade(sim, sim_text)
+        self.assertTrue(sim_grade['passed'], sim_grade)
+
+    def test_mock_run_still_cannot_raise_evidence_status(self):
+        S.load_science_units_into_queue(self.store, self.log)
+        Runner(self.store, self.log, make_endpoint('mock'), max_parallel=1).run('SCIENCE-F018')
+        for unit in self.store.units('SCIENCE-F018'):
+            self.assertEqual(unit['status'], 'verified', unit['id'])
+            self.assertEqual(unit['evidence_status'], 'speculative', unit['id'])
+            self.assertEqual(unit.get('evidence_history') or [], [])
 
 
 if __name__ == '__main__':
