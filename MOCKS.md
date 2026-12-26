@@ -233,11 +233,11 @@ This GitHub working copy still contains older snapshot files for some of those a
 ### M-023 Category A/B work units are plans, not built wish software
 
 - **file/location:** `wishes/units/` (503 units for 95 A wishes and 109 B wishes)
-- **what it does now:** F135 has a stdlib tool that divides one wish into units and assigns those units among named components. F238 has a stdlib tool that resumes interrupted wish work from saved checkpoints. Both stay unfinished as wishes, and mock output is not treated as completion. F225 and F272 are still plans. Other catalog wishes are still JSON units. This change does not touch tysbox.
+- **what it does now:** F135 has a stdlib tool that divides one wish into units and assigns those units among named components. F238 has a stdlib tool that resumes interrupted wish work from saved checkpoints. F225 has a stdlib tool that pauses a computation, resumes it later, and keeps important work first. These stay unfinished as wishes, and mock output is not treated as completion. F272 is still a plan. Other catalog wishes are still JSON units. This change does not touch tysbox.
 - **what real means:** One wish at a time, starting with the catalog's first three (F135, F238/F225, F272), becomes working stdlib software with tests. Category B stays research with real sources. Do not claim a wish is done because mock units verified.
 - **acceptance tests needed:** Per-wish tests for the real tool. Existing catalog counts and exclusion tests stay.
 - **needs-Ty-approval:** yes for any change on tysbox, install, or account action
-- **status:** mock — F135 and F238 now have tested software. F225 and F272 are not built yet. Mock units still do not mean a wish is done.
+- **status:** mock — F135, F238, and F225 now have tested software. F272 is not built yet. Mock units still do not mean a wish is done.
 
 ### M-024 Science SIM units do not run simulations
 
