@@ -286,6 +286,16 @@ Textbook check: OpenStax, *Introductory Statistics 2e*, section 13.3, Example 13
 python3 -c "from tycluster.biostatistics import summarize; print(summarize([24, 21, 23, 30, 23]))"
 ```
 
+## Lotka-Volterra predator-prey calculator
+
+`tycluster/lotka_volterra.py` computes the Lotka-Volterra rates `dH/dt = r H - a H P` and `dP/dt = c H P - d P`, one explicit Euler ecology step, and the coexistence equilibrium `H* = d/c`, `P* = r/a` with `fractions.Fraction`. Results are labelled `computed` and are at most `simulated` on the evidence ladder. This is classroom ecology arithmetic, not a field count, and it does not design proteins, molecules, pathogens, or organisms.
+
+Textbook check: Jones, *BB512 Population Biology and Evolution*, chapter 22. Worksheet parameters `r = 0.25`, `a = 0.01`, `c = 0.00008`, `d = 0.1`, start `H = 1000`, `P = 20`, `dt = 1`. The published check is time 1 `H = 1050`, `P = 19.6` and time 2 `H = 1106.7`, `P = 19.286`. The published time-2 predator print is rounded to three decimals; exact Euler arithmetic gives `19.2864`. The kit tests check the exact fractions and accept the published `19.286` within `0.001`. The same chapter gives equilibrium `H* = 1250`, `P* = 25`. A second check uses Nam Sun Wang, University of Maryland CHBE 250: Euler `h = 0.1` from `r(0) = 3`, `f(0) = 2` with `a = 2`, `b = 2`, `c = 1`, `d = 1` gives published `r(0.1) = 2.4` and `f(0.1) = 2.4`. The kit test accepts those values within `1e-12`.
+
+```
+python3 -c "from tycluster.lotka_volterra import euler_step; print(euler_step(1000, 20, '1/4', '1/100', '8/100000', '1/10', 1))"
+```
+
 ## Local wish planner
 
 `tycluster/planner.py` turns a wish into 1-6 small goals with acceptance criteria and keeps the wish text exactly. If no model is available, it falls back to the rule-based splitter in `scheduler.py`. Using a model on tysbox still waits for Ty.
