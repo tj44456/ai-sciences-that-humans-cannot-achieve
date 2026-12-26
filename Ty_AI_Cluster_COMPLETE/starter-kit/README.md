@@ -131,6 +131,8 @@ M-023: F004 records a cited research note on wavelength, frequency, and HDR ligh
 
 M-023: F005 records a cited research summary on AI safety and capability monitoring. `tycluster.wish_safety` cites NIST AI RMF 1.0 and NIST AI 600-1. The report stays unfinished. Mock output does not mark the wish done. This kit change does not monitor other people's systems and does not touch tysbox.
 
+M-023: F006 reviews a science claim against one of Ty's stated catalog wishes. `tycluster.wish_claim_review` marks the claim known, uncertain, or speculative, and also marks incomplete or outdated claims. A known mark is not proof. The report stays unfinished. Mock output does not mark the wish done. This kit change does not touch tysbox.
+
 ## Work-unit schema (short)
 
 Required fields: schema, schema_version, id, parent_wish {id, text}, goal, inputs, status, assigned_worker, checkpoints [{at, step, note}], outputs, verification, next_step, acceptance, rubric {pass_threshold, criteria [{id, type, weight, must_pass}]}.
