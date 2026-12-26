@@ -223,6 +223,16 @@ Textbook check: Berg, Tymoczko, Gatto, and Stryer, *Biochemistry*, Chapter 7. He
 python3 -c "from tycluster.hill import hill_saturation; print(hill_saturation(26, 26, 2.8))"
 ```
 
+## Michaelis-Menten enzyme-kinetics calculator
+
+`tycluster/michaelis_menten.py` computes the Michaelis-Menten initial velocity `v = Vmax * [S] / (Km + [S])` and the Lineweaver-Burk double-reciprocal coordinates. Results are labelled `computed` and are at most `simulated` on the evidence ladder. This is classroom biochemistry arithmetic, not medical advice, and it does not design proteins, molecules, pathogens, or organisms.
+
+Textbook check: Berg, Tymoczko, and Stryer, *Biochemistry*, Chapter 8. When `[S] = Km`, `V0 = Vmax / 2`. Table 8.5 lists chymotrypsin with acetyl-L-tryptophanamide at `Km = 5000 µM` and lysozyme with hexa-N-acetylglucosamine at `Km = 6 µM`. A second check uses Lehninger, *Biochemistry*, Chapter 8, Table 8-5: hexokinase with glucose has `Km = 0.15 mM`. The kit tests accept those half-maximal values within `1e-12`. `Vmax` depends on enzyme concentration, so the published check is the half-maximal identity at the published `Km`.
+
+```
+python3 -c "from tycluster.michaelis_menten import michaelis_menten_velocity; print(michaelis_menten_velocity(5000, 10, 5000))"
+```
+
 ## ClawStage automated scientists
 
 `tycluster/clawstage_scientists.py` maps the science-specialty extras and GPT4All extras, as this repo represents them, onto scientist roles. `Scheduler.next_scientist_step()` walks the software-only loop: pick the next mock, research established science, implement, test against published reference values, independent cross-check, then open a PR. Default `run` / `assign_next` behavior is unchanged. A mock stays labeled mock and real in potential until cited tests pass. Nothing is marked proven. See `docs/CLAWSTAGE_AUTOMATED_SCIENTISTS.md`.
