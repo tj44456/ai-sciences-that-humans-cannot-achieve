@@ -335,7 +335,7 @@ FALLBACK_MOCKS = (
     {"id": "M-012", "title": "Science units are graded on the string MOCK OUTPUT",
      "status": "real", "needs_ty": "no"},
     {"id": "M-014", "title": "Science re-check unit expects MOCK OUTPUT",
-     "status": "mock", "needs_ty": "no for desk re-check"},
+     "status": "real", "needs_ty": "no for desk re-check"},
     {"id": "M-024", "title": "Science SIM units do not run simulations",
      "status": "mock", "needs_ty": "no for desk simulation"},
     {"id": "M-031", "title": "Risk screen is a keyword list",

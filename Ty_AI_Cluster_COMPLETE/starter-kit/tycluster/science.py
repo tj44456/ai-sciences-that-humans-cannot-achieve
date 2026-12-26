@@ -358,10 +358,12 @@ def create_science_recheck(store, log, science_dir: Path | None = None) -> dict:
     from .grader import default_rubric
     science_dir = Path(science_dir) if science_dir else SCIENCE_DIR
     ids = sorted(p.stem for p in science_dir.glob('SCI-*-GRADE.json'))
+    evidence = current_science_evidence(science_dir)
     u = new_unit('SCIENCE', 'Periodic re-check of the AI sciences track',
                  goal='Re-check the evidence status of science-track claims against new published results; propose status changes with evidence. Never mark anything established without replicated evidence.',
                  role='reviewer', kind='task', difficulty='easy',
-                 inputs={'grade_units': ids, 'expected_contains': ['MOCK OUTPUT']})
+                 inputs={'grade_units': ids, 'current_evidence': evidence,
+                         'expected_contains': ['MOCK OUTPUT']})
     u['id'] = 'SCI-RECHECK'
     u['rubric'] = default_rubric('task')
     u['acceptance'] = ['lists claims re-checked', 'proposes only status changes allowed by the evidence ladder',
@@ -370,11 +372,117 @@ def create_science_recheck(store, log, science_dir: Path | None = None) -> dict:
     if store.unit_path(u['id']).exists():
         old = store.load_unit(u['id'])
         old['inputs']['grade_units'] = ids
+        old['inputs']['current_evidence'] = evidence
         store.save_unit(old)
         return old
     store.save_unit(u)
     log.write('science_recheck_created', unit_id=u['id'], claims=len(ids))
     return u
+
+
+def current_science_evidence(science_dir: Path | None = None) -> list[dict]:
+    """Read current GRADE-unit evidence. Category E wishes are never listed."""
+    science_dir = Path(science_dir) if science_dir else SCIENCE_DIR
+    by_id = _catalog_index()
+    rows = []
+    for p in sorted(science_dir.glob('SCI-*-GRADE.json')):
+        unit = read_json(p)
+        excluded, _why = is_excluded(unit, by_id)
+        if excluded:
+            continue
+        rows.append({
+            'id': unit.get('id'),
+            'wish': (unit.get('parent_wish') or {}).get('id'),
+            'evidence_status': unit.get('evidence_status', 'speculative'),
+            'evidence_history': list(unit.get('evidence_history') or []),
+        })
+    return rows
+
+
+def _cited_history_evidence(unit: dict) -> list[dict]:
+    cited = []
+    for entry in unit.get('evidence_history') or []:
+        for item in entry.get('evidence') or []:
+            if isinstance(item, dict) and str(item.get('source') or '').strip():
+                cited.append(item)
+    return cited
+
+
+def propose_science_recheck(science_dir: Path | None = None) -> dict:
+    """Read current evidence and propose only legal one-step ladder moves.
+
+    A move is proposed only when the unit already holds cited evidence of the
+    right kind. The proposal does not apply the change. Established is never
+    proposed without independent replication. Nothing is marked proven.
+    """
+    science_dir = Path(science_dir) if science_dir else SCIENCE_DIR
+    claims = current_science_evidence(science_dir)
+    proposals = []
+    for row in claims:
+        unit = read_json(science_dir / (row['id'] + '.json'))
+        current = row['evidence_status']
+        cited = _cited_history_evidence(unit)
+        proposal = {
+            'id': row['id'],
+            'wish': row['wish'],
+            'current': current,
+            'proposed': current,
+            'action': 'keep',
+            'evidence': cited,
+            'reason': 'no cited evidence for a legal one-step move',
+        }
+        if current in LADDER and current != 'established':
+            nxt = LADDER[ladder_index(current) + 1]
+            ok, why = check_transition(current, nxt, cited)
+            if ok:
+                proposal.update({
+                    'proposed': nxt,
+                    'action': 'propose',
+                    'reason': why,
+                })
+        proposals.append(proposal)
+    return {
+        'claims': claims,
+        'proposals': proposals,
+        'report': format_science_recheck_report(claims, proposals),
+    }
+
+
+def apply_science_recheck_proposal(unit: dict, proposal: dict, log=None) -> dict:
+    """Apply one re-check proposal only through set_evidence_status."""
+    if proposal.get('action') != 'propose':
+        return unit
+    if proposal.get('id') and proposal.get('id') != unit.get('id'):
+        raise ScienceRuleError('re-check proposal id does not match the unit')
+    return set_evidence_status(
+        unit,
+        proposal['proposed'],
+        proposal.get('evidence') or [],
+        reason=proposal.get('reason') or 'science re-check',
+        by='recheck',
+        log=log,
+    )
+
+
+def format_science_recheck_report(claims: list[dict], proposals: list[dict]) -> str:
+    """Desk re-check text: lists claims, labels speculation, names sources."""
+    lines = [
+        'Science re-check of GRADE units.',
+        'Sources: current evidence_status and cited evidence_history on each GRADE unit.',
+        'Speculation stays labelled speculative. Nothing is proven.',
+    ]
+    for row in claims:
+        lines.append(f"{row['id']}: {row['evidence_status']}")
+    proposed = [p for p in proposals if p.get('action') == 'propose']
+    if not proposed:
+        lines.append('No legal one-step status change is proposed.')
+    for p in proposed:
+        sources = ', '.join(str(e.get('source')) for e in p.get('evidence') or [])
+        lines.append(
+            f"Propose {p['id']}: {p['current']} -> {p['proposed']} "
+            f"with cited source: {sources}. Apply only through set_evidence_status."
+        )
+    return '\n'.join(lines)
 
 
 # ---- M-012 real-mode science rubrics --------------------------------------

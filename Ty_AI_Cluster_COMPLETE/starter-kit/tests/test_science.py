@@ -382,6 +382,60 @@ class TestLoadingAndLogs(ScienceBase):
         self.assertFalse({i.split('-')[1] for i in ids} & set(self.e_ids()))
 
 
+class TestScienceRecheckReal(ScienceBase):
+    def test_recheck_reads_current_evidence_and_keeps_mock_fallback(self):
+        u = S.create_science_recheck(self.store, self.log)
+        self.assertEqual(u['inputs']['expected_contains'], ['MOCK OUTPUT'])
+        evidence = u['inputs']['current_evidence']
+        self.assertEqual(len(evidence), 176)
+        self.assertTrue(all(row['evidence_status'] == 'speculative' for row in evidence))
+        self.assertFalse({row['wish'] for row in evidence} & set(self.e_ids()))
+
+    def test_prepared_claims_propose_no_move_without_cited_evidence(self):
+        review = S.propose_science_recheck()
+        self.assertEqual(len(review['claims']), 176)
+        self.assertTrue(all(p['action'] == 'keep' for p in review['proposals']))
+        self.assertIn('speculative', review['report'])
+        self.assertIn('Nothing is proven', review['report'])
+        self.assertIn('No legal one-step status change is proposed.', review['report'])
+
+    def test_proposed_status_changes_go_through_set_evidence_status(self):
+        unit = copy.deepcopy(self.unit('SCI-F018-GRADE'))
+        unit['evidence_history'] = [{
+            'from': 'speculative', 'to': 'speculative',
+            'evidence': [{'kind': 'literature', 'source': 'Carroll, Spacetime and Geometry'}],
+        }]
+        cited = S._cited_history_evidence(unit)
+        ok, why = S.check_transition('speculative', 'consistent-with-known-physics', cited)
+        self.assertTrue(ok, why)
+        proposal = {
+            'id': unit['id'],
+            'action': 'propose',
+            'proposed': 'consistent-with-known-physics',
+            'evidence': cited,
+            'reason': why,
+        }
+        updated = S.apply_science_recheck_proposal(unit, proposal, log=self.log)
+        self.assertEqual(updated['evidence_status'], 'consistent-with-known-physics')
+        self.assertEqual(updated['evidence_history'][-1]['by'], 'recheck')
+
+        skip = dict(proposal, proposed='established')
+        with self.assertRaises(S.ScienceRuleError):
+            S.apply_science_recheck_proposal(copy.deepcopy(self.unit('SCI-F018-GRADE')), skip, log=self.log)
+
+        no_independent = {
+            'id': 'SCI-F018-GRADE',
+            'action': 'propose',
+            'proposed': 'established',
+            'evidence': [{'kind': 'replication', 'source': 'uncited team note'}],
+            'reason': 'recheck',
+        }
+        replicated = copy.deepcopy(self.unit('SCI-F018-GRADE'))
+        replicated['evidence_status'] = 'replicated'
+        with self.assertRaises(S.ScienceRuleError):
+            S.apply_science_recheck_proposal(replicated, no_independent, log=self.log)
+
+
 class TestScienceRealRubrics(ScienceBase):
     REAL_LIT = (
         'Literature synthesis of spacetime simulations and time dilation.\n'
