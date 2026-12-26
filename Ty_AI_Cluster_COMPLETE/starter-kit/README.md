@@ -266,6 +266,16 @@ Textbook check: Gerstner and Kistler, *Spiking Neuron Models*, Chapter 4.1, and 
 python3 -c "from tycluster.leaky_integrate_fire import firing_rate; print(firing_rate(-70.0, 100.0, 0.4, 20.0, -50.0, -70.0, 2.0))"
 ```
 
+## DNA sequence-statistics calculator
+
+`tycluster/sequence_stats.py` counts DNA nucleotides A, C, G, and T, computes the GC fraction `(G + C) / (A + T + G + C)` with `fractions.Fraction`, and returns the Watson-Crick reverse complement. Results are labelled `computed` and are at most `simulated` on the evidence ladder. This is classroom bioinformatics arithmetic, not a lab result, and it does not design proteins, molecules, pathogens, or organisms.
+
+Textbook check: Hendrix, *Applied Bioinformatics*, Chapter 1. The sequence `ATGGCGGGAAAATGA` has published GC content `46.666666666666664`. The kit test accepts that percent within `1e-12` and checks the exact fraction `7/15`. The same chapter states that the reverse complement of `ACGTACGTACGT` is `ACGTACGTACGT`.
+
+```
+python3 -c "from tycluster.sequence_stats import gc_fraction, reverse_complement; print(gc_fraction('ATGGCGGGAAAATGA')); print(reverse_complement('ACGTACGTACGT'))"
+```
+
 ## Local wish planner
 
 `tycluster/planner.py` turns a wish into 1-6 small goals with acceptance criteria and keeps the wish text exactly. If no model is available, it falls back to the rule-based splitter in `scheduler.py`. Using a model on tysbox still waits for Ty.
