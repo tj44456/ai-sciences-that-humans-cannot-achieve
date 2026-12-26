@@ -165,6 +165,8 @@ M-023: F029 builds a local reflection demo from a fixture 360-degree environment
 
 M-023: F030 records a cited study of how an ordinary sink faucet works. `tycluster.wish_reverse` cites Chikofsky and Cross 1990, the New Mexico Office of the State Engineer faucet description, and the EPA WaterSense lavatory-faucet specification. Reverse engineering here means examining an ordinary object and naming its parts. It does not reverse engineer software, does not decompile, and does not bypass security. The report stays unfinished. Mock output does not mark the wish done. This kit change does not touch tysbox.
 
+M-023: F031 records a cited research summary of sciences that organise other sciences. `tycluster.wish_organise` cites Ioannidis et al. 2015 on meta-research, the OECD Frascati Manual 2015 Fields of Research and Development, and the Stanford Encyclopedia of Philosophy entry on scientific method. It arranges a fixture of catalog wishes by those published groupings. Category E stays excluded. Category C stays parked. Held wishes stay held. The report stays unfinished. Mock output does not mark the wish done. This kit change does not touch tysbox.
+
 ## Work-unit schema (short)
 
 Required fields: schema, schema_version, id, parent_wish {id, text}, goal, inputs, status, assigned_worker, checkpoints [{at, step, note}], outputs, verification, next_step, acceptance, rubric {pass_threshold, criteria [{id, type, weight, must_pass}]}.
