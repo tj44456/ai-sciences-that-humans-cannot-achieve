@@ -159,6 +159,8 @@ M-023: F022 records a design study of a simulated computer in a 3D layout. `tycl
 
 M-023: F025 measures sizes on fixture images and video frames. `tycluster.wish_scale` cites the Netpbm PPM format, NIST CCCBDB water geometry, and CDC/NCHS adult height Table 7. It checks scale and proportions against those published values. It does not capture a screen, does not change a display, and does not claim that a real screen already shows correct scale. The report stays unfinished. Mock output does not mark the wish done. This kit change does not touch tysbox.
 
+M-023: F026 records a local Owl3D settings checklist and before/after fixture check. `tycluster.wish_owl3d` cites the Owl3D converter tutorial, the Owl3D Cloud specs page, and Meta Quest 3S display specs. Full SBS doubles frame width, as in the published 1920 x 1080 to 3840 x 1080 example. It does not start Owl3D, does not change Owl3D, and does not apply anything on the PC, Shadow PC, or Meta Quest 3S. The report stays unfinished. Mock output does not mark the wish done. This kit change does not touch tysbox.
+
 ## Work-unit schema (short)
 
 Required fields: schema, schema_version, id, parent_wish {id, text}, goal, inputs, status, assigned_worker, checkpoints [{at, step, note}], outputs, verification, next_step, acceptance, rubric {pass_threshold, criteria [{id, type, weight, must_pass}]}.
