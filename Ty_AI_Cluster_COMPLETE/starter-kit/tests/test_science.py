@@ -514,5 +514,88 @@ class TestScienceRealRubrics(ScienceBase):
             self.assertEqual(unit.get('evidence_history') or [], [])
 
 
+class TestScienceLiteratureDesk(ScienceBase):
+    def test_lit_pat_hyp_desk_notes_cite_sources_and_label_speculation(self):
+        for uid in ('SCI-F018-LIT', 'SCI-F018-PAT', 'SCI-F018-HYP'):
+            unit = copy.deepcopy(self.unit(uid))
+            self.store.save_unit(unit)
+            result = S.run_science_literature(unit, store=self.store)
+            saved = self.store.load_unit(uid)
+            text = saved['outputs']['text']
+            self.assertEqual(saved['evidence_status'], 'speculative')
+            self.assertEqual(saved.get('evidence_history') or [], [])
+            self.assertIn('Sources:', text)
+            self.assertIn('speculative', text.lower())
+            self.assertIn('https://doi.org/10.12942/lrr-2003-1', text)
+            self.assertTrue(S.literature_output_has_source(text))
+            ok, why = S.real_science_rubric_check(saved, text)
+            self.assertTrue(ok, why)
+            grade = Grader().grade(saved, text)
+            self.assertTrue(grade['passed'], grade)
+            self.assertEqual(result['evidence_status'], 'speculative')
+
+    def test_literature_without_source_cannot_raise_status(self):
+        unit = copy.deepcopy(self.unit('SCI-F018-LIT'))
+        unit['outputs'] = {'text': (
+            'Literature synthesis of spacetime simulations and time dilation.\n'
+            'Speculation is labelled speculative. Established facts listed.'
+        )}
+        with self.assertRaises(S.ScienceRuleError) as ctx:
+            S.apply_literature_status(
+                unit, 'consistent-with-known-physics',
+                [{'kind': 'literature', 'source': 'unnamed'}],
+            )
+        self.assertIn('without a source', str(ctx.exception))
+        self.assertEqual(unit['evidence_status'], 'speculative')
+        self.assertEqual(unit.get('evidence_history') or [], [])
+
+        S.run_science_literature(unit)
+        with self.assertRaises(S.ScienceRuleError):
+            S.apply_literature_status(
+                unit, 'consistent-with-known-physics',
+                [{'kind': 'literature'}],
+            )
+        self.assertEqual(unit['evidence_status'], 'speculative')
+
+    def test_cited_literature_note_can_feed_one_ladder_step(self):
+        unit = copy.deepcopy(self.unit('SCI-F018-LIT'))
+        S.run_science_literature(unit)
+        S.apply_literature_status(unit, 'consistent-with-known-physics')
+        self.assertEqual(unit['evidence_status'], 'consistent-with-known-physics')
+        self.assertEqual(len(unit['evidence_history']), 1)
+        with self.assertRaises(S.ScienceRuleError):
+            S.apply_literature_status(
+                unit, 'established',
+                [{'kind': 'literature', 'source': 'Ashby 2003'}],
+            )
+        self.assertEqual(unit['evidence_status'], 'consistent-with-known-physics')
+        self.assertNotEqual(unit['evidence_status'], 'established')
+
+    def test_category_d_literature_stays_information_only(self):
+        unit = copy.deepcopy(self.unit('SCI-F002-LIT'))
+        result = S.run_science_literature(unit)
+        text = result['text'].lower()
+        self.assertTrue(result['info_only'])
+        self.assertIn('information only', text)
+        self.assertIn('no methods', text)
+        self.assertIn('see a doctor', text)
+        self.assertIn('https://www.mayoclinic.org/healthy-lifestyle/sexual-health/in-depth/penis/art-20045363', result['text'])
+        self.assertNotIn('step-by-step', text)
+        self.assertNotIn('dosage', text)
+        self.assertEqual(unit['evidence_status'], 'speculative')
+        ok, why = S.real_science_rubric_check(unit, result['text'])
+        self.assertTrue(ok, why)
+
+    def test_literature_desk_refuses_excluded_and_non_literature_units(self):
+        fake = copy.deepcopy(self.unit('SCI-F018-LIT'))
+        wid = self.e_ids()[0]
+        fake['parent_wish'] = {'id': wid, 'text': 'x'}
+        with self.assertRaises(W.ExcludedWishError):
+            S.run_science_literature(fake)
+        sim = copy.deepcopy(self.unit('SCI-F018-SIM'))
+        with self.assertRaises(S.ScienceRuleError):
+            S.run_science_literature(sim)
+
+
 if __name__ == '__main__':
     unittest.main()

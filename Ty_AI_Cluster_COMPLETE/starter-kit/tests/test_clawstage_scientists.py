@@ -10,6 +10,7 @@ from tycluster.clawstage_scientists import (
     advance_loop,
     can_mark_mock_real,
     extras_for_mock,
+    is_software_pickable,
     mock_label,
     parse_mocks,
     pick_next_mock,
@@ -66,6 +67,18 @@ class TestClawStageRegistry(unittest.TestCase):
             self.assertTrue(extra["blocked"])
 
 
+def _fixture_mocks_with_pickable_mock() -> Path:
+    """Keep loop tests walking the scientist steps after the live inventory has no pickable mock."""
+    path = Path(tempfile.mkdtemp()) / "MOCKS.md"
+    path.write_text(
+        "### M-099 Fixture software mock\n"
+        "- **needs-Ty-approval:** no\n"
+        "- **status:** mock\n",
+        encoding="utf-8",
+    )
+    return path
+
+
 class TestClawStageLoop(unittest.TestCase):
     def test_loop_steps_are_the_continuous_scientist_loop(self):
         self.assertEqual(
@@ -83,7 +96,10 @@ class TestClawStageLoop(unittest.TestCase):
     def test_pick_next_software_only_mock_from_inventory(self):
         self.assertTrue(REPO_MOCKS.is_file())
         chosen = pick_next_mock(REPO_MOCKS)
-        self.assertIsNotNone(chosen)
+        if chosen is None:
+            remaining = [entry for entry in parse_mocks(REPO_MOCKS) if is_software_pickable(entry)]
+            self.assertEqual(remaining, [])
+            return
         self.assertTrue(chosen["id"].startswith("M-"))
         self.assertEqual(chosen["label"], "mock; real in potential")
         self.assertNotIn(chosen["id"], {"M-001", "M-017", "M-038"})
@@ -99,15 +115,16 @@ class TestClawStageLoop(unittest.TestCase):
     def test_never_marks_a_claim_proven(self):
         with self.assertRaises(ScientistLoopError):
             refuse_proven_claim("this result is proven")
-        state = advance_loop({"claim": "open hypothesis"})
+        state = advance_loop({"claim": "open hypothesis"}, mocks_path=_fixture_mocks_with_pickable_mock())
         self.assertFalse(state["proven"])
 
     def test_full_loop_keeps_mock_label_without_cited_pass(self):
-        state = advance_loop()
+        mocks_path = _fixture_mocks_with_pickable_mock()
+        state = advance_loop(mocks_path=mocks_path)
         self.assertEqual(state["step"], "research_established_science")
         mock_id = state["mock"]["id"]
         for _ in range(5):
-            state = advance_loop(state)
+            state = advance_loop(state, mocks_path=mocks_path)
             self.assertFalse(state["proven"])
         self.assertTrue(state["done"])
         self.assertEqual(state["mock"]["id"], mock_id)
@@ -115,14 +132,25 @@ class TestClawStageLoop(unittest.TestCase):
         self.assertNotEqual(state["role"], state["cross_check_role"])
 
     def test_cited_pass_can_allow_real_label_after_tests(self):
-        state = advance_loop()
+        mocks_path = _fixture_mocks_with_pickable_mock()
+        state = advance_loop(mocks_path=mocks_path)
         while state["step"] != "test_against_published_reference_values":
-            state = advance_loop(state)
+            if state.get("done") or not state.get("mock"):
+                self.fail("loop ended before the published-reference test step")
+            state = advance_loop(state, mocks_path=mocks_path)
         state["cited_tests_passed"] = True
         state["published_citation"] = "published classroom reference"
-        state = advance_loop(state)
+        state = advance_loop(state, mocks_path=mocks_path)
         self.assertTrue(state["may_label_real"])
         self.assertFalse(state["proven"])
+
+    def test_loop_reports_done_when_no_software_mock_remains(self):
+        if pick_next_mock(REPO_MOCKS) is not None:
+            return
+        state = advance_loop(mocks_path=REPO_MOCKS)
+        self.assertTrue(state["done"])
+        self.assertIsNone(state["mock"])
+        self.assertEqual(state["step"], "pick_next_mock")
 
     def test_parser_reads_current_mocks_file(self):
         if not REPO_MOCKS.is_file():
@@ -138,7 +166,10 @@ class TestClawStageLoop(unittest.TestCase):
 
     def test_pick_next_works_without_repo_mocks_file(self):
         chosen = pick_next_mock()
-        self.assertIsNotNone(chosen)
+        if chosen is None:
+            remaining = [entry for entry in parse_mocks() if is_software_pickable(entry)]
+            self.assertEqual(remaining, [])
+            return
         self.assertEqual(chosen["label"], "mock; real in potential")
 
 
@@ -165,8 +196,13 @@ class TestSchedulerHookIsAdditive(unittest.TestCase):
         step = scheduler.next_scientist_step()
         after = [u["status"] for u in self.store.units(wish["id"])]
         self.assertEqual(before, after)
-        self.assertEqual(step["step"], "research_established_science")
         self.assertFalse(step["proven"])
+        if pick_next_mock() is None:
+            self.assertTrue(step["done"])
+            self.assertIsNone(step["mock"])
+            self.assertEqual(step["step"], "pick_next_mock")
+        else:
+            self.assertEqual(step["step"], "research_established_science")
 
     def test_runner_default_path_unchanged_by_registry_import(self):
         runner = Runner(self.store, self.log, MockEndpoint(), max_parallel=1)

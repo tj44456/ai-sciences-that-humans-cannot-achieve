@@ -44,8 +44,10 @@ class TestContinuityState(unittest.TestCase):
         self.assertEqual(state["mocks_real"], real_ids)
 
         nxt = pick_next_mock()
-        self.assertIsNotNone(nxt)
-        self.assertEqual(state["next_mock"], nxt["id"])
+        if nxt is None:
+            self.assertIsNone(state["next_mock"])
+        else:
+            self.assertEqual(state["next_mock"], nxt["id"])
         self.assertIsInstance(state["latest_test_count"], int)
         self.assertGreater(state["latest_test_count"], 0)
         last = state["last_merged_pr"]

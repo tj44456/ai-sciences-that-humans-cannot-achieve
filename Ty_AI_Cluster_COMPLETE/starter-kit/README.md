@@ -158,6 +158,7 @@ Spec: ../AI_Sciences_That_Humans_Cannot_Achieve.txt (plain text, written for Gro
 - Science grading (M-012): mock outputs still pass through the `MOCK OUTPUT` contract. Real outputs must name a source, label speculation or an evidence-ladder status, and include the step note for that unit type. Real-mode rubrics do not require the words `MOCK OUTPUT`.
 - Science re-check (M-014): `SCI-RECHECK` still lists GRADE units. The real re-check reads current evidence, proposes only legal one-step ladder moves with cited evidence, and applies a proposal only through `set_evidence_status`. Mock `MOCK OUTPUT` stays as the test fallback. Nothing is marked proven.
 - Science SIM units (M-024): `run_science_sim` runs a tiny deterministic desk calculation and saves the labelled result. Evidence status stays unchanged until `set_evidence_status` records simulation evidence. Mock runner output stays the test fallback. A calculation does not make a physical wish true.
+- Science LIT/PAT/HYP units (M-037): `run_science_literature` writes a local cited desk note and labels speculation. Evidence status stays unchanged until `apply_literature_status` records literature evidence with a named source. A literature output without a source cannot raise status. Category D stays information-only. Mock runner output stays the test fallback. No paid database and no account login.
 - tests/test_science.py: tests for the science track.
 - Load science units separately (they are not picked up by the normal wishes loader):
 

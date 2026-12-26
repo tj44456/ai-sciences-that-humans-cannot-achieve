@@ -358,12 +358,12 @@ This GitHub working copy still contains older snapshot files for some of those a
 
 ### M-037 Science literature, pattern, and hypothesis steps do not gather sources
 
-- **file/location:** `wishes/science/SCI-*-LIT.json`, `SCI-*-PAT.json`, `SCI-*-HYP.json`
-- **what it does now:** Units describe the step. Mock runs do not search literature, open datasets, or write cited notes. No TODO markers; the gap is that the pipeline stops at mock text.
+- **file/location:** `tycluster/science.py` (`run_science_literature`, `apply_literature_status`); `wishes/science/SCI-*-LIT.json`, `SCI-*-PAT.json`, `SCI-*-HYP.json`
+- **what it does now:** `run_science_literature` writes a local cited desk note for LIT, PAT, and HYP units. Notes name checkable published sources and label speculation. `evidence_status` stays unchanged until `apply_literature_status` records literature evidence with a named source. A literature unit output without a source cannot raise status. Category D (`SCI-F002-LIT`) stays information-only: no methods, see a doctor. Mock runner output stays the test fallback. No paid database and no account login.
 - **what real means:** LIT/PAT/HYP outputs cite checkable sources, label speculation, and can feed `set_evidence_status` only with real evidence kinds. Category D stays information-only.
 - **acceptance tests needed:** A literature unit output without a source cannot raise status. Exclusion tests stay.
 - **needs-Ty-approval:** no for desk literature; yes for any account login or paid database
-- **status:** mock
+- **status:** real — desk notes cite checkable sources and label speculation. Unsourced literature output cannot raise status. Category D stays information-only. Mock runner stays the test fallback.
 
 ### M-038 GPT4All is not an endpoint
 
