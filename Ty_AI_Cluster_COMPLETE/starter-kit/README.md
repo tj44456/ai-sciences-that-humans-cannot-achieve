@@ -147,6 +147,8 @@ M-023: F012 runs wish jobs as a small fully digital software system. `tycluster.
 
 M-023: F016 records a cited study summary of the Urantia Book as a text. `tycluster.wish_urantia` cites the Urantia Foundation Standard Reference Text, the Stanford Encyclopedia of Philosophy entry on free will, and Libet et al. 1983. Belief claims stay labeled as belief. Free will stays an open question. The report stays unfinished. Mock output does not mark the wish done. This kit change does not touch tysbox.
 
+M-023: F017 records a cited research summary of unfinished scientific work. `tycluster.wish_unfinished` cites Hilbert 1900, the Clay Mathematics Institute Millennium Prize Problems, the Institute's 23 December 2026 update, its prize rules, and Pais 1982. Claimed 2026 solutions stay open until independent replication and general acceptance. The report stays unfinished. Mock output does not mark the wish done. This kit change does not touch tysbox.
+
 ## Work-unit schema (short)
 
 Required fields: schema, schema_version, id, parent_wish {id, text}, goal, inputs, status, assigned_worker, checkpoints [{at, step, note}], outputs, verification, next_step, acceptance, rubric {pass_threshold, criteria [{id, type, weight, must_pass}]}.
