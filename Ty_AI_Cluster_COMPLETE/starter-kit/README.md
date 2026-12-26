@@ -316,6 +316,16 @@ Textbook check: OpenStax, *College Physics 2e*, section 9.6, Example 9.4. Biceps
 python3 -c "from tycluster.lever import two_load_effort, weight_from_mass; wa = weight_from_mass('5/2')['weight']; wb = weight_from_mass(4)['weight']; print(two_load_effort('1/25', '4/25', wa, '19/50', wb))"
 ```
 
+## Cardiac-output physiology calculator
+
+`tycluster/cardiac_output.py` computes stroke volume `SV = EDV - ESV`, cardiac output `CO = HR * SV`, ejection fraction `SV / EDV`, and cardiac reserve `CO_max - CO_rest`. Values use `fractions.Fraction`. Results are labelled `computed` and are at most `simulated` on the evidence ladder. This is classroom physiology arithmetic for published textbook examples, not a lab measurement, not medical advice, not personal or biometric data, and it does not design proteins, molecules, pathogens, or organisms.
+
+Textbook check: OpenStax, *Anatomy and Physiology 2e*, section 19.4. Resting heart rate `75 bpm` and stroke volume `70 mL` give published mean cardiac output `5.25 L/min`. Exercise heart rate `150 bpm` and stroke volume `130 mL` give published cardiac output approximately `19.5 L/min`. The kit tests accept both published values exactly. A second check uses the Oregon State University OpenStax *Anatomy and Physiology 2e* copy of the same section: typical `EDV = 120 mL` and `ESV = 50 mL` give `SV = 70 mL`, and published ejection fraction `58%` from `(70/120)*100`. Exact arithmetic gives `58.333...%`. The kit test accepts the published `58%` within `0.5` percentage points. A third check uses UC Berkeley *Introduction to Bioengineering*, chapter 2: `75 * 70 = 5250 mL/min = 5.25 L/min`, and Problem 2 `EDV = 130 mL`, `ESV = 60 mL`, `SV = 70 mL`, ejection fraction `0.54 = 54%`, cardiac output `5.25 L/min`. Exact arithmetic gives ejection fraction `7/13`. The kit test accepts the published `0.54` within `0.002`.
+
+```
+python3 -c "from tycluster.cardiac_output import cardiac_output; print(cardiac_output(75, 70))"
+```
+
 ## Local wish planner
 
 `tycluster/planner.py` turns a wish into 1-6 small goals with acceptance criteria and keeps the wish text exactly. If no model is available, it falls back to the rule-based splitter in `scheduler.py`. Using a model on tysbox still waits for Ty.
