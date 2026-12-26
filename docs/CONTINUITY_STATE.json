@@ -20,11 +20,11 @@
     "M-037"
   ],
   "next_mock": null,
-  "latest_test_count": 275,
+  "latest_test_count": 283,
   "last_merged_pr": {
-    "number": 38,
-    "title": "Add pulmonary vascular resistance calculator",
-    "url": "https://github.com/tj44456/ai-sciences-that-humans-cannot-achieve/pull/38",
-    "merge_commit": "a015e39f7f4d40e9e92831b378fd9875aa6930d5"
+    "number": 39,
+    "title": "Add cardiac index calculator",
+    "url": "https://github.com/tj44456/ai-sciences-that-humans-cannot-achieve/pull/39",
+    "merge_commit": "826a5867cc89c65bbadeacba9fe18dca60ca3d35"
   }
 }

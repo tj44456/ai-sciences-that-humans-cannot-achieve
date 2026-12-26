@@ -369,6 +369,16 @@ Textbook check: Lemone and Burke, *Medical-Surgical Nursing*, 6th edition, Chapt
 python3 -c "from tycluster.cardiac_index import cardiac_index; print(cardiac_index(4, '1.54'))"
 ```
 
+## Stroke volume index calculator
+
+`tycluster/stroke_volume_index.py` computes stroke volume index `SVI = SV / BSA`, the recovered stroke volume `SV = SVI * BSA`, and the indexed form `SVI = CI * 1000 / HR`. Values use `fractions.Fraction`. Results are labelled `computed` and are at most `simulated` on the evidence ladder. This is classroom physiology arithmetic for published textbook stroke-volume and body-surface-area examples, not a lab measurement, not medical advice, not personal or biometric data, and it does not design proteins, molecules, pathogens, or organisms.
+
+Textbook check: Smith, *USCOM – What the numbers mean*. Published stroke volume `95 mL` and published body surface area `1.64 m^2` give published stroke volume index `95 / 1.64 = 58 mL/m^2`. Exact arithmetic gives `2375/41`. The kit test accepts the published `58` within `0.1`. A second check uses a classroom hemodynamic calculation published in respiratory-care course reviews: cardiac output `4.5 L/min`, heart rate `110 beats/min`, and body surface area `1.3 m^2` give published stroke volume `41 mL` and published stroke index `31.5 mL/m^2`. Exact stroke volume is `450/11`. The kit test uses the published `41 mL` and accepts the published `31.5` within `0.05`. A third check uses the same chapter review: cardiac output `3.7 L/min`, heart rate `90 beats/min`, and body surface area `1.7 m^2` give published stroke index `24 mL/m^2`. Exact arithmetic gives `3700/153`. The kit test accepts the published `24` within `0.2`. A fourth check uses McGee, *Quick Guide to Cardiopulmonary Care*, 5th edition: `SVI = SV/BSA`, with published normal range `33 to 47 mL/m^2/beat`, and the table form `SVI = CI/HR x 1000`. BD *Normal Hemodynamic Parameters* publishes the same `SVI = SV/BSA` identity and range `33-47`. Yale School of Medicine publishes `SVI = SV/BSA` and adult range `30-65`. Sramek, *Hemodynamic Management*, publishes `SI = SV / BSA` and range `35 to 65`. Am J Cardiovasc Dis and Deranged Physiology publish `SVI = CI/HR x 1000` and range `33-47`. UT Health San Antonio, *Left and Right Ventricular Systolic Function*, publishes stroke volume `46 mL` and body surface area `1.62 m^2`; the kit test checks the identity on those published inputs.
+
+```
+python3 -c "from tycluster.stroke_volume_index import stroke_volume_index; print(stroke_volume_index(95, '1.64'))"
+```
+
 ## Local wish planner
 
 `tycluster/planner.py` turns a wish into 1-6 small goals with acceptance criteria and keeps the wish text exactly. If no model is available, it falls back to the rule-based splitter in `scheduler.py`. Using a model on tysbox still waits for Ty.
