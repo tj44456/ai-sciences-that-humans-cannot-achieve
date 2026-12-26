@@ -45,6 +45,25 @@ BLOCKER_DIRECTIVE = (
     "approvals or security, and never weaken or delete tests."
 )
 
+# Standing loop instruction. Docs carry the same directive.
+WISH_LOOP_DIRECTIVE = (
+    "Keep causing Ty's wishes from the catalog in a standing loop, "
+    "scientifically, building on things already made by earlier wishes "
+    "wherever possible. Check and re-check that each wish is implemented "
+    "the way Ty meant it. Treat differently worded entries that describe "
+    "the same wish, for example ways around blocked things and the "
+    "blocker-clearing directive, as one wish. Differences in wording must "
+    "never cause conflicts or duplicates. When a check finds something that "
+    "is not as it should be, fix it in a pull request with tests, and "
+    "confirm it now runs correctly. Untitled document.txt is not present "
+    "in this repository, so this note does not quote it. Boundaries stay "
+    "unchanged: all safety lines and gates stay, category E stays excluded, "
+    "nothing that costs money, no writes to Ty's PC or C:, no bypassing "
+    "approvals or security, never weaken or delete tests, one pull request "
+    "at a time, and a later pull request merges only after the local full "
+    "suite and the GitHub workflow pass."
+)
+
 # Keep-as-fallback test doubles stay mock on purpose.
 KEEP_FALLBACK_IDS = frozenset({"M-017", "M-018", "M-019"})
 
@@ -595,4 +614,5 @@ def registry_summary() -> dict:
         "roles_may_expand_later": True,
         "resilience_check_each_cycle": True,
         "blocker_directive": BLOCKER_DIRECTIVE,
+        "wish_loop_directive": WISH_LOOP_DIRECTIVE,
     }
