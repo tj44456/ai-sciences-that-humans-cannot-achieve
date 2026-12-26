@@ -223,6 +223,16 @@ Textbook check: Berg, Tymoczko, Gatto, and Stryer, *Biochemistry*, Chapter 7. He
 python3 -c "from tycluster.hill import hill_saturation; print(hill_saturation(26, 26, 2.8))"
 ```
 
+## Michaelis-Menten enzyme-kinetics calculator
+
+`tycluster/michaelis_menten.py` computes the Michaelis-Menten initial velocity `v = Vmax * [S] / (Km + [S])` and the Lineweaver-Burk double-reciprocal coordinates. Results are labelled `computed` and are at most `simulated` on the evidence ladder. This is classroom biochemistry arithmetic, not medical advice, and it does not design proteins, molecules, pathogens, or organisms.
+
+Textbook check: Berg, Tymoczko, and Stryer, *Biochemistry*, Chapter 8. When `[S] = Km`, `V0 = Vmax / 2`. Table 8.5 lists chymotrypsin with acetyl-L-tryptophanamide at `Km = 5000 µM` and lysozyme with hexa-N-acetylglucosamine at `Km = 6 µM`. A second check uses Lehninger, *Biochemistry*, Chapter 8, Table 8-5: hexokinase with glucose has `Km = 0.15 mM`. The kit tests accept those half-maximal values within `1e-12`. `Vmax` depends on enzyme concentration, so the published check is the half-maximal identity at the published `Km`.
+
+```
+python3 -c "from tycluster.michaelis_menten import michaelis_menten_velocity; print(michaelis_menten_velocity(5000, 10, 5000))"
+```
+
 ## Local wish planner
 
 `tycluster/planner.py` turns a wish into 1-6 small goals with acceptance criteria and keeps the wish text exactly. If no model is available, it falls back to the rule-based splitter in `scheduler.py`. Using a model on tysbox still waits for Ty.
