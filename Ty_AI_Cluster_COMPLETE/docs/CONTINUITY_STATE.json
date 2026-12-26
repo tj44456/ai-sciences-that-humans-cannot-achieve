@@ -20,11 +20,11 @@
     "M-037"
   ],
   "next_mock": null,
-  "latest_test_count": 267,
+  "latest_test_count": 275,
   "last_merged_pr": {
-    "number": 37,
-    "title": "Make M-001 real with a localhost fixture; keep MockEndpoint as fallback",
-    "url": "https://github.com/tj44456/ai-sciences-that-humans-cannot-achieve/pull/37",
-    "merge_commit": "05b3a94c8bdd596680b9e17009935c37aaeaa138"
+    "number": 38,
+    "title": "Add pulmonary vascular resistance calculator",
+    "url": "https://github.com/tj44456/ai-sciences-that-humans-cannot-achieve/pull/38",
+    "merge_commit": "a015e39f7f4d40e9e92831b378fd9875aa6930d5"
   }
 }

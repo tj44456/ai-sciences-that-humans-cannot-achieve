@@ -359,6 +359,16 @@ Textbook check: Beachey, *Respiratory Care Anatomy and Physiology*, Chapter 6, P
 python3 -c "from tycluster.pulmonary_vascular_resistance import pulmonary_vascular_resistance; print(pulmonary_vascular_resistance(14, 5, 8))"
 ```
 
+## Cardiac index calculator
+
+`tycluster/cardiac_index.py` computes cardiac index `CI = CO / BSA` and the recovered cardiac output `CO = CI * BSA`. Values use `fractions.Fraction`. Results are labelled `computed` and are at most `simulated` on the evidence ladder. This is classroom physiology arithmetic for published textbook cardiac-output and body-surface-area examples, not a lab measurement, not medical advice, not personal or biometric data, and it does not design proteins, molecules, pathogens, or organisms.
+
+Textbook check: Lemone and Burke, *Medical-Surgical Nursing*, 6th edition, Chapter 29. Two published classroom examples share cardiac output `4 L/min`. The first published body surface area `1.54 m^2` gives published cardiac index `4 / 1.54 = 2.6 L/min/m^2`. Exact arithmetic gives `200/77`. The kit test accepts the published `2.6` within `0.05`. The second published body surface area `2.52 m^2` gives published cardiac index `4 / 2.52 = 1.6 L/min/m^2`. Exact arithmetic gives `100/63`. The kit test accepts the published `1.6` within `0.05`. The chapter publishes the adequate range `2.5 to 4.2 L/min/m^2`. A second check uses Community College of Philadelphia hemodynamic notes, Section Four: published `CO = 5.5 L/min` and `BSA = 1.85 m^2` give published cardiac index `2.97 L/min/m^2`. Exact arithmetic gives `110/37`. The kit test accepts the published `2.97` within `0.005`. A third check uses UT Health San Antonio, *Left and Right Ventricular Systolic Function*: published `CO = 4.05 L/min` and `BSA = 1.62 m^2` give published cardiac index `2.50 L/min/m^2`. The kit test accepts that value exactly. A fourth check uses Guyton and Hall, *Textbook of Medical Physiology*, Chapter 20: resting adult cardiac output often stated about `5 L/min` and published body surface area about `1.7 m^2` give published average cardiac index about `3 L/min/m^2`. Exact arithmetic gives `50/17`. The kit test accepts the published `3` within `0.1`. A fifth check uses OpenStax *Clinical Nursing Skills*, section 18.2, and OpenStax *Fundamentals of Nursing*, section 19.2: `CI = CO/BSA`, with published normal range `2.5 to 4 L/min/m^2`. Medscape *Cardiac Formulas* publishes the same identity and range `2.5-4 L/min/m^2`. Klabunde, *CV Physiology*, publishes cardiac-index units `L/min/m^2` and normal range `2.6 to 4.2 L/min/m^2`.
+
+```
+python3 -c "from tycluster.cardiac_index import cardiac_index; print(cardiac_index(4, '1.54'))"
+```
+
 ## Local wish planner
 
 `tycluster/planner.py` turns a wish into 1-6 small goals with acceptance criteria and keeps the wish text exactly. If no model is available, it falls back to the rule-based splitter in `scheduler.py`. Using a model on tysbox still waits for Ty.
