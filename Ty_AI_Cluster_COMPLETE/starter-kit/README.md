@@ -143,6 +143,8 @@ M-023: F010 checks local display and graphics settings against a fixture. `tyclu
 
 M-023: F011 runs a local learn-plan-test-correct-act goal loop. `tycluster.wish_goal` reads a local knowledge file, saves a checkpoint, and can resume. Real-world action waits for Ty. 'Forever' is a resumable checkpoint, not endless running. The report stays unfinished. Mock output does not mark the wish done. This kit change does not touch tysbox.
 
+M-023: F012 runs wish jobs as a small fully digital software system. `tycluster.wish_digital` queues jobs and assigns them to named CPU-like and GPU-like software workers. Core, GPU, and OS are analogies. It does not build a computer from scratch. The report stays unfinished. Mock output does not mark the wish done. This kit change does not touch tysbox.
+
 ## Work-unit schema (short)
 
 Required fields: schema, schema_version, id, parent_wish {id, text}, goal, inputs, status, assigned_worker, checkpoints [{at, step, note}], outputs, verification, next_step, acceptance, rubric {pass_threshold, criteria [{id, type, weight, must_pass}]}.
