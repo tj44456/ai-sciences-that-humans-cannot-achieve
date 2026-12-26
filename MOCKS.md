@@ -62,11 +62,11 @@ This GitHub working copy still contains older snapshot files for some of those a
 ### M-004 add-worker defaults to mock
 
 - **file/location:** `tycluster/improvement.py` (`add_worker(..., endpoint="mock")`)
-- **what it does now:** New workers are registered with the mock endpoint unless another kind is passed. Cloud workers stay disabled and `requires_approval`.
+- **what it does now:** New workers still default to the mock endpoint. A local add can register `openai_compatible` with a localhost `base_url` and `model`. Tests cover that path with a recorded localhost fixture. Cloud workers stay disabled and `requires_approval`. A local add on tysbox still waits for Ty.
 - **what real means:** Adding a local worker can register a real local endpoint. Cloud workers still wait for Ty.
 - **acceptance tests needed:** Existing scale-out test still passes. New test for registering a local openai_compatible worker.
 - **needs-Ty-approval:** yes for cloud workers; local add on tysbox also waits for Ty
-- **status:** mock
+- **status:** real — a local worker can register a localhost openai_compatible endpoint. Mock stays the default. Cloud workers and a local add on tysbox still wait for Ty.
 
 ### M-005 Runner ignores each worker's endpoint field
 

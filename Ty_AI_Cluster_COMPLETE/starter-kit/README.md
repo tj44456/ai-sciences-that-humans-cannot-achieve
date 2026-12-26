@@ -33,7 +33,7 @@ No time limits are imposed on correctness: the kit keeps going until units pass,
 
 - **Knowledge base** (knowledge/): lessons.md, solutions/, failures.md and regression_checks.jsonl grow from graded units. Workers read a short excerpt before starting a unit (checkpoint "kb_read").
 - **Ratcheting standards** (knowledge/standards.json): after each run, a worker with at least 5 grades and a pass rate of 90% or more gets its pass threshold raised by 0.05, up to 0.95. Thresholds never go down automatically. Regression checks record past must-pass failures; if a later unit repeats one, the grader adds "repeats a past mistake" to its feedback.
-- **Scale-out**: "add-worker --name NAME [--location local|cloud]" appends a worker to workers.json. Cloud workers are added disabled and marked requires_approval; Ty enables them.
+- **Scale-out**: "add-worker --name NAME [--location local|cloud]" appends a worker to workers.json. The default endpoint stays mock. A local add can pass `--endpoint openai_compatible --base-url URL --model NAME` and record that localhost endpoint. Cloud workers are added disabled and marked requires_approval; Ty enables them. A local add on tysbox still waits for Ty.
 - **Self-review**: "self-review" creates a proposal unit. "self-review --unit-id U-xxx --proposal file.txt" grades the proposal and always sends it to Ty for approval. The kit never applies proposals.
 
 Growth is open-ended over time, but every step is bounded by the PC's disk, RAM and model speed, and stays safe and approval-gated.
@@ -94,6 +94,8 @@ Only localhost URLs are accepted, unless remote use is enabled on purpose in cod
 Tests cover `OpenAICompatibleEndpoint.chat()` with a stdlib localhost fixture. That fixture is not Ty's LM Studio. Calling a real model on tysbox still waits for Ty.
 
 M-001: the same localhost fixture now covers worker, assembler, and checker text through the wish pipeline. `MockEndpoint` stays the test fallback. The fixture is not a live model run.
+
+M-004: `add-worker` can register a local `openai_compatible` worker against that same localhost fixture. Mock stays the default. Cloud workers stay disabled until Ty approves. This kit change does not edit workers on tysbox.
 
 ## Work-unit schema (short)
 
