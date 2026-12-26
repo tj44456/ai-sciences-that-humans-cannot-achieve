@@ -151,12 +151,12 @@ This GitHub working copy still contains older snapshot files for some of those a
 
 ### M-014 Science re-check unit expects MOCK OUTPUT
 
-- **file/location:** `tycluster/science.py` (`create_science_recheck`)
-- **what it does now:** `SCI-RECHECK` expects `MOCK OUTPUT` and does not itself apply ladder updates.
+- **file/location:** `tycluster/science.py` (`create_science_recheck`, `propose_science_recheck`, `apply_science_recheck_proposal`)
+- **what it does now:** `SCI-RECHECK` still lists GRADE units and keeps `MOCK OUTPUT` as the mock fallback. The real re-check reads current evidence, proposes only legal one-step ladder moves that already have cited evidence, and applies a proposal only through `set_evidence_status`. Established is never proposed without independent replication. Mock text is not evidence.
 - **what real means:** The re-check reads current evidence, proposes only legal ladder moves with citations, and never marks established without independent replication.
 - **acceptance tests needed:** Existing re-check listing test still passes. New test that proposed status changes still go through `set_evidence_status`.
 - **needs-Ty-approval:** no for desk re-check; yes for any real-world follow-up
-- **status:** mock
+- **status:** real
 
 ### M-015 Mock end-to-end wishes run
 
