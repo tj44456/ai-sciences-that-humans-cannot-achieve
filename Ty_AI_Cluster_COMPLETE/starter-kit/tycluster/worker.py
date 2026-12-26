@@ -36,13 +36,15 @@ def _science_cannot_start(unit: dict) -> tuple[bool, str]:
 
 
 class Worker:
-    def __init__(self, store, log, endpoint, name: str = "alpha-1", resource_summary: dict | None = None):
+    def __init__(self, store, log, endpoint, name: str = "alpha-1", resource_summary: dict | None = None,
+                 checker_endpoint=None):
         self.store = store
         self.log = log
         self.endpoint = endpoint
         self.name = name
         self.gate = ApprovalGate(store, log)
         self.resource_summary = resource_summary
+        self.checker_endpoint = checker_endpoint
 
     def run_unit(self, unit_id: str, crash_after: str | None = None) -> dict | None:
         """Process one assigned unit. crash_after is only for testing resume."""
@@ -109,7 +111,9 @@ class Worker:
                 # Risky outputs are graded too; only a passing grade goes to Ty for approval.
                 from .grader import Grader
                 from .scoreboard import Scoreboard
-                grade = Grader(None).grade(unit)
+                # A configured checker grades risky units too. With no checker,
+                # judgement is skipped, and must-pass safety checks still run.
+                grade = Grader(self.checker_endpoint).grade(unit)
                 unit["verification"] = grade
                 unit.setdefault("grade_history", []).append(
                     {"attempt": unit["attempts"], "worker": self.name, "score": grade["score"],

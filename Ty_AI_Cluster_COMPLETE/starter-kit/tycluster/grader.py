@@ -118,8 +118,10 @@ class Grader:
         results = []
         for c in rubric.get("criteria", []):
             passed, detail = self._check(c, unit, text)
+            # Omega's model judgement stays advisory even if a rubric marks it must-pass.
+            must_pass = bool(c.get("must_pass", False)) and c.get("type") != "model_judgement"
             results.append({"id": c.get("id", c["type"]), "type": c["type"], "weight": float(c.get("weight", 1)),
-                            "must_pass": bool(c.get("must_pass", False)), "passed": passed, "detail": detail})
+                            "must_pass": must_pass, "passed": passed, "detail": detail})
         total = sum(r["weight"] for r in results) or 1.0
         score = round(sum(r["weight"] for r in results if r["passed"]) / total, 3)
         must_failed = [r["id"] for r in results if r["must_pass"] and not r["passed"]]

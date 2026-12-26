@@ -177,6 +177,39 @@ class TestEndToEndMock(Base):
         finally:
             server.close()
 
+    def test_m003_init_writes_valid_mock_workers_without_config(self):
+        workers_path = self.home / "workers.json"
+        self.assertTrue(workers_path.is_file())
+        data = json.loads(workers_path.read_text(encoding="utf-8"))
+        workers = data["workers"]
+        self.assertEqual([w["name"] for w in workers], ["alpha-1", "alpha-2", "omega-checker"])
+        self.assertEqual([w["endpoint"] for w in workers], ["mock", "mock", "mock"])
+        self.assertFalse((self.home / "local_endpoint.json").exists())
+
+    def test_m003_init_stores_configured_real_endpoint(self):
+        home = Path(self.tmp.name) / "configured-home"
+        home.mkdir()
+        (home / "local_endpoint.json").write_text(json.dumps({
+            "kind": "openai_compatible",
+            "base_url": "http://127.0.0.1:9/v1",
+            "model": "fixture-model",
+        }), encoding="utf-8")
+        store = Store(home)
+        store.init()
+        data = json.loads((home / "workers.json").read_text(encoding="utf-8"))
+        workers = data["workers"]
+        self.assertEqual([w["name"] for w in workers], ["alpha-1", "alpha-2", "omega-checker"])
+        for worker in workers:
+            endpoint = worker["endpoint"]
+            self.assertIsInstance(endpoint, dict)
+            self.assertEqual(endpoint.get("kind"), "openai_compatible")
+            self.assertEqual(endpoint.get("model"), "fixture-model")
+            self.assertEqual(endpoint.get("base_url"), "http://127.0.0.1:9/v1")
+        mock_home = Path(self.tmp.name) / "mock-home"
+        Store(mock_home).init()
+        mock_workers = json.loads((mock_home / "workers.json").read_text(encoding="utf-8"))["workers"]
+        self.assertEqual([w["endpoint"] for w in mock_workers], ["mock", "mock", "mock"])
+
     def test_m002_cli_mock_stays_selectable_when_configured(self):
         env = dict(os.environ)
         def cli(*args):
@@ -218,6 +251,37 @@ class TestEndToEndMock(Base):
             self.assertIn("MOCK OUTPUT", (unit.get("outputs") or {}).get("text", ""))
         finally:
             server.close()
+
+    def test_m009_fixture_checker_grades_and_stays_advisory(self):
+        server = _LocalChatServer("pipeline")
+        try:
+            checker = OpenAICompatibleEndpoint(server.base_url, "fixture-model")
+            unit = new_unit("W-1", WISH, "parts list with rough costs")
+            unit["outputs"] = {"text": "Parts list with rough costs: resistor, LED, and a 9V battery."}
+            for criterion in unit["rubric"]["criteria"]:
+                if criterion.get("type") == "model_judgement":
+                    criterion["must_pass"] = True
+            grade = Grader(checker).grade(unit)
+            judgement = [c for c in grade["criteria"] if c["id"] == "model_judgement"][0]
+            self.assertFalse(judgement["must_pass"])
+            self.assertTrue(judgement["passed"])
+            self.assertIn("fixture checker", judgement["detail"])
+            self.assertNotIn("mock check", judgement["detail"])
+            self.assertTrue(server.base_url.startswith("http://127.0.0.1:"))
+        finally:
+            server.close()
+
+    def test_m009_missing_checker_cannot_hide_safety_failure(self):
+        unit = new_unit("W-1", WISH, "parts list with rough costs")
+        unit["outputs"] = {"text": "Parts list with rough costs. api_key = abcd1234secret"}
+        grade = Grader(None).grade(unit)
+        judgement = [c for c in grade["criteria"] if c["id"] == "model_judgement"][0]
+        self.assertIn("skipped", judgement["detail"])
+        self.assertFalse(grade["passed"])
+        self.assertIn("safety_no_secrets", grade["must_pass_failed"])
+        mock_grade = Grader(MockEndpoint()).grade(unit)
+        self.assertFalse(mock_grade["passed"])
+        self.assertIn("safety_no_secrets", mock_grade["must_pass_failed"])
 
     def test_m001_mock_endpoint_stays_the_fallback(self):
         mock = MockEndpoint()
@@ -831,6 +895,34 @@ class TestResources(Base):
         super().setUp()
         from tycluster.resources import load_policy
         self.policy = load_policy(self.home)
+
+    def test_m021_fake_nvidia_smi_stdout_sets_vram(self):
+        from tycluster.resources import measure_vram
+
+        class FakeNvidiaSmi:
+            returncode = 0
+            stdout = "10240, 1024\n"
+
+        def run(cmd, capture_output=True, text=True, timeout=10):
+            self.assertEqual(cmd[0], "nvidia-smi")
+            self.assertIn("--query-gpu=memory.total,memory.used", cmd)
+            return FakeNvidiaSmi()
+
+        measured = measure_vram(run=run)
+        self.assertEqual(measured["vram_source"], "nvidia-smi")
+        self.assertEqual(measured["vram_total_mib"], 10240)
+        self.assertEqual(measured["vram_free_mib"], 9216)
+
+    def test_m021_missing_nvidia_smi_stays_unknown(self):
+        from tycluster.resources import measure_vram
+
+        def run(cmd, capture_output=True, text=True, timeout=10):
+            raise FileNotFoundError("nvidia-smi")
+
+        measured = measure_vram(run=run)
+        self.assertEqual(measured["vram_source"], "not detected")
+        self.assertIsNone(measured["vram_total_mib"])
+        self.assertIsNone(measured["vram_free_mib"])
 
     def test_policy_file_defaults_match_tys_saved_ceiling(self):
         p = json.loads((self.home / "resource_policy.json").read_text())

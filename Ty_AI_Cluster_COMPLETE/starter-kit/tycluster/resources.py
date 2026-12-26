@@ -133,12 +133,18 @@ def measure_memory() -> dict:
                 "ram_source": f"unavailable ({type(exc).__name__})"}
 
 
-def measure_vram() -> dict:
-    """Read NVIDIA VRAM with nvidia-smi if it exists; otherwise report unknown."""
+def measure_vram(run=None) -> dict:
+    """Read NVIDIA VRAM with nvidia-smi if it exists; otherwise report unknown.
+
+    Tests may pass a runner that returns fake nvidia-smi stdout. The default
+    runner calls the real tool. This function does not invent VRAM numbers.
+    A tysbox GPU read still waits for Ty.
+    """
+    runner = subprocess.run if run is None else run
     try:
-        out = subprocess.run(["nvidia-smi", "--query-gpu=memory.total,memory.used",
-                              "--format=csv,noheader,nounits"],
-                             capture_output=True, text=True, timeout=10)
+        out = runner(["nvidia-smi", "--query-gpu=memory.total,memory.used",
+                      "--format=csv,noheader,nounits"],
+                     capture_output=True, text=True, timeout=10)
         if out.returncode == 0 and out.stdout.strip():
             total, used = [int(float(x)) for x in out.stdout.strip().splitlines()[0].split(",")[:2]]
             return {"vram_total_mib": total, "vram_free_mib": max(0, total - used), "vram_source": "nvidia-smi"}

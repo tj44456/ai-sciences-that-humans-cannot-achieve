@@ -20,6 +20,8 @@ From `Ty_AI_Cluster_COMPLETE/starter-kit`:
 python3 -m unittest discover -s tests -v
 ```
 
+GitHub Actions runs that same full suite from `.github/workflows/tests.yml` on every pull request and every push to `main`. The job uses `ubuntu-latest` and a standard Python 3 setup, with `permissions: contents: read`. It uses no secrets, no paid runners, and no deploy steps. A later pull request merges only after the local full suite passes and this workflow passes.
+
 Never delete or weaken tests or safety checks to make something pass.
 
 ## How a new or returning AI resumes
@@ -97,7 +99,7 @@ How a new AI, including Codex, Maren, and Grok Build, continues this loop:
 
 The suite runs `tycluster.resilience.check_resilience` on every test pass. That check verifies:
 
-- `CONTINUITY_STATE.json` last-merged PR and mock statuses match `main` and `MOCKS.md`. After a merge, the recorded merge commit must be `main` itself, not only its first parent
+- `CONTINUITY_STATE.json` last-merged PR and mock statuses match `main` and `MOCKS.md`. On a branch that is not `main`, the recorded merge commit must equal `origin/main`. On `main`, the recorded commit may be `main` itself, or `main`'s first parent when `main` is a merge commit and the recorded PR number matches that parent merge. An older record is rejected
 - no oversized files were added, using the 5 MiB cap stated in the test
 - no paid-service or secret config was introduced
 

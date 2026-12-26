@@ -53,11 +53,11 @@ This GitHub working copy still contains older snapshot files for some of those a
 ### M-003 Default workers are mock workers
 
 - **file/location:** `tycluster/store.py` (`DEFAULT_WORKERS`)
-- **what it does now:** `init` writes `alpha-1`, `alpha-2`, and `omega-checker`, all with `"endpoint": "mock"`.
+- **what it does now:** `init` still writes mock workers when no local endpoint is configured. If `local_endpoint.json` names a localhost endpoint, the default workers record that real endpoint and model name. Mock workers remain when nothing is configured. This kit change does not edit workers on tysbox.
 - **what real means:** Default workers name a real local endpoint once one is configured, while mock workers remain for tests.
 - **acceptance tests needed:** Init still creates a valid `workers.json`. New test that real endpoint names are stored when configured.
 - **needs-Ty-approval:** yes, before changing workers on tysbox
-- **status:** mock
+- **status:** real — init records a configured localhost endpoint on the default workers. Mock workers stay the default when nothing is configured. Changing workers on tysbox still waits for Ty.
 
 ### M-004 add-worker defaults to mock
 
@@ -107,11 +107,11 @@ This GitHub working copy still contains older snapshot files for some of those a
 ### M-009 Omega model judgement is mock or skipped
 
 - **file/location:** `tycluster/grader.py` (`model_judgement`); `tycluster/endpoints.py` (checker branch of `MockEndpoint`); `tycluster/worker.py` (`Grader(None)` on risky units)
-- **what it does now:** Mock checker accepts any output longer than 40 characters that does not contain `OUTPUT_EMPTY`. Risky-unit grading skips the checker (`endpoint=None`), which auto-passes `model_judgement`.
+- **what it does now:** When a localhost checker is configured, Omega grades with that checker, including risky units. `model_judgement` stays advisory and is never must-pass. With no checker, judgement is skipped. The mock checker remains for tests. A missing checker still cannot hide a must-pass safety failure. Running a real checker model on tysbox still waits for Ty.
 - **what real means:** When a real checker model is configured, Omega grades with that model. Judgement stays advisory and never must-pass. Mock checker remains for tests.
 - **acceptance tests needed:** Existing mock grading tests still pass. New tests for a real or fixture checker, and that a missing checker still cannot hide a must-pass safety failure.
 - **needs-Ty-approval:** yes to run a real checker model on tysbox
-- **status:** mock
+- **status:** real — a configured localhost fixture checker grades Omega judgement. Judgement stays advisory. The mock checker remains for tests. A real checker model on tysbox still waits for Ty.
 
 ### M-010 Safety must-pass checks with empty values always pass
 
@@ -215,11 +215,11 @@ This GitHub working copy still contains older snapshot files for some of those a
 ### M-021 nvidia-smi VRAM path is untested as a real GPU read
 
 - **file/location:** `tycluster/resources.py` (`measure_vram`)
-- **what it does now:** Calls `nvidia-smi --query-gpu=memory.total,memory.used`. On failure it returns `vram_source: "not detected"`. Planner tests inject simulated VRAM. Live `measure()` test does not assert `nvidia-smi`.
+- **what it does now:** `measure_vram` parses `nvidia-smi` stdout for total and used memory. A fixture test feeds fake `nvidia-smi` stdout and checks the totals. When the tool is missing or the output cannot be read, the kit reports unknown and stays conservative. This change does not read the GPU on tysbox.
 - **what real means:** When `nvidia-smi` is present, totals match the tool. When it is absent, the kit reports unknown and stays conservative. tysbox RTX 3080 readings wait for Ty.
 - **acceptance tests needed:** Fixture test with a fake `nvidia-smi` stdout. Optional live test skipped when the tool is missing. Do not invent VRAM numbers.
 - **needs-Ty-approval:** yes to read the GPU on tysbox
-- **status:** mock
+- **status:** real — a fixture test parses fake `nvidia-smi` stdout. Missing `nvidia-smi` stays unknown. Reading the GPU on tysbox still waits for Ty.
 
 ### M-022 Windows process-alive lock check is untested here
 
@@ -233,11 +233,11 @@ This GitHub working copy still contains older snapshot files for some of those a
 ### M-023 Category A/B work units are plans, not built wish software
 
 - **file/location:** `wishes/units/` (503 units for 95 A wishes and 109 B wishes)
-- **what it does now:** Each wish is split into research/plan/build-style JSON units. Running them in mock mode writes mock text. The catalog's "closest buildable" software (for example F003 local agent loop, F272 backups) is not implemented as working tools.
+- **what it does now:** F135 has a stdlib tool that divides one wish into units and assigns those units among named components. F238 has a stdlib tool that resumes interrupted wish work from saved checkpoints. F225 has a stdlib tool that pauses a computation, resumes it later, and keeps important work first. F272 has a stdlib tool that keeps working copies with SHA-256 checksums and a manifest. Restore waits for Ty's approval. F185 has a stdlib tool that splits one calculation range into contiguous pieces. These stay unfinished as wishes, and mock output is not treated as completion. Other catalog wishes are still JSON units. This change does not touch tysbox.
 - **what real means:** One wish at a time, starting with the catalog's first three (F135, F238/F225, F272), becomes working stdlib software with tests. Category B stays research with real sources. Do not claim a wish is done because mock units verified.
 - **acceptance tests needed:** Per-wish tests for the real tool. Existing catalog counts and exclusion tests stay.
 - **needs-Ty-approval:** yes for any change on tysbox, install, or account action
-- **status:** mock
+- **status:** mock — F135, F238, F225, F272, and F185 now have tested software. Other catalog wishes are still plans. Mock units still do not mean a wish is done.
 
 ### M-024 Science SIM units do not run simulations
 

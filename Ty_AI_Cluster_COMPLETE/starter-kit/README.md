@@ -99,6 +99,22 @@ M-004: `add-worker` can register a local `openai_compatible` worker against that
 
 M-002: if `cluster_home/local_endpoint.json` names a localhost `openai_compatible` endpoint, `python3 -m tycluster run` selects it when `--endpoint` is omitted. `--endpoint mock` still selects mock. With no config file, the default stays mock. This kit change does not write that file on tysbox. Pointing the tysbox default at a live model still waits for Ty.
 
+M-003: if that same `local_endpoint.json` is present before `init`, the default workers `alpha-1`, `alpha-2`, and `omega-checker` record the configured localhost endpoint and model name. With no config file, those workers stay mock. This kit change does not edit workers on tysbox. Changing workers on tysbox still waits for Ty.
+
+M-009: when a localhost checker is configured, Omega grades with that checker, including risky units. `model_judgement` stays advisory and is never must-pass. The mock checker remains for tests. With no checker, judgement is skipped, and a missing checker still cannot hide a must-pass safety failure. This kit change does not run a checker model on tysbox.
+
+M-021: a fixture test feeds fake `nvidia-smi` stdout and checks that VRAM totals match that stdout. When `nvidia-smi` is missing, the kit reports unknown. This kit change does not read the GPU on tysbox.
+
+M-023: F135 is the first catalog wish with working software. `tycluster.wish_workload.divide_wish_workload` splits one wish into units and assigns them among named components. The result stays planned. Mock output does not mark the wish done. F238/F225 and F272 are still later. This kit change does not touch tysbox.
+
+M-023: F238 resumes interrupted wish work. `tycluster.wish_resume.resume_wish_work` recovers in-progress units and keeps their saved checkpoints. The report stays unfinished. Mock output does not mark the wish done. F225 and F272 are still later. This kit change does not touch tysbox.
+
+M-023: F225 pauses a computation and resumes it later. `tycluster.wish_pause` saves a checkpoint, restores that state, and orders important work first. The report stays unfinished. Mock output does not mark the wish done. F272 is still later. This kit change does not touch tysbox.
+
+M-023: F272 keeps working copies of wish files. `tycluster.wish_backup` copies files, writes SHA-256 checksums and a manifest, and refuses restore until Ty approves. The report stays unfinished. Mock output does not mark the wish done. This kit change does not touch tysbox.
+
+M-023: F185 splits one calculation into many small pieces. `tycluster.wish_split_calc.split_calculation` divides an integer range into contiguous pieces that cover the whole range. The result stays planned. Mock output does not mark the wish done. This kit change does not touch tysbox.
+
 ## Work-unit schema (short)
 
 Required fields: schema, schema_version, id, parent_wish {id, text}, goal, inputs, status, assigned_worker, checkpoints [{at, step, note}], outputs, verification, next_step, acceptance, rubric {pass_threshold, criteria [{id, type, weight, must_pass}]}.
