@@ -244,6 +244,16 @@ Textbook check: OpenStax, *College Physics 2e*, section 12.4, Example 12.8. An I
 python3 -c "from tycluster.poiseuille import poiseuille_pressure_drop; print(poiseuille_pressure_drop(1.20e-7, 1.00e-3, 2.50e-2, 0.150e-3))"
 ```
 
+## Tissue heat-balance calculator
+
+`tycluster/tissue_heat.py` computes conductive heat flow through a tissue slab `P = k A (T_hot - T_cold) / d`, stored heat `Q = m c ΔT`, and the lumped heat balance `storage_rate = metabolic_power - heat_loss_power`. Results are labelled `computed` and are at most `simulated` on the evidence ladder. This is classroom biophysics arithmetic, not medical advice, and it does not design proteins, molecules, pathogens, or organisms.
+
+Textbook check: OpenStax, *College Physics 2e*, Chapter 14 answer key. Problem 32 uses core `37.0 °C`, skin `34.0 °C`, tissue thickness `1.00 cm`, area `1.40 m^2`, and fatty-tissue conductivity `0.2 J/s m °C` from Table 14.3. The published conduction rate is `84.0 W`. The kit test accepts that reference within `0.05 W`. Problem 44 publishes `20.0 W` and `17.2%` of `2400 kcal` per day. Problem 9 publishes `617 W` to cool an `80.0 kg` person from `40.0 °C` to `37.0 °C` in `30.0 min` while the body produces `150 W`, using Table 14.1 human-body specific heat `3500 J/(kg °C)`.
+
+```
+python3 -c "from tycluster.tissue_heat import conduction_power; print(conduction_power(0.2, 1.40, 37.0, 34.0, 0.0100))"
+```
+
 ## Local wish planner
 
 `tycluster/planner.py` turns a wish into 1-6 small goals with acceptance criteria and keeps the wish text exactly. If no model is available, it falls back to the rule-based splitter in `scheduler.py`. Using a model on tysbox still waits for Ty.
