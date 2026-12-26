@@ -69,6 +69,7 @@ _PAID_ASSIGNMENT = re.compile(
     r")\s*[:=]\s*['\"]?[^\s'\"]+"
 )
 _SHA_RE = re.compile(r"^[0-9a-f]{40}$")
+_MERGE_PR_RE = re.compile(r"Merge pull request #(\d+)\b")
 
 
 def _first_file(candidates: tuple[Path, ...]) -> Path | None:
@@ -252,11 +253,14 @@ def _check_state_and_mocks(
                 f"({sha} != {main_sha})"
             )
     elif main_sha and head == main_sha:
-        if sha != main_sha:
+        if sha != main_sha and not _recorded_merge_matches_main_parent(
+            repo, main_sha, sha, number
+        ):
             problems.append(
                 "CONTINUITY_STATE.json last-merged PR does not match main "
-                f"({sha} != {main_sha}); after a merge the recorded merge "
-                "commit must be main itself, not only its first parent"
+                f"({sha} != {main_sha}); on main the recorded commit must be "
+                "main itself, or main's first parent when that parent is the "
+                "merge of the recorded PR"
             )
     else:
         ancestor = subprocess.run(
@@ -271,6 +275,36 @@ def _check_state_and_mocks(
                 f"last_merged_pr.merge_commit {sha} is not an ancestor of HEAD"
             )
     return state
+
+
+def _merge_pr_number(repo: Path, sha: str) -> int | None:
+    subject = _git(repo, "log", "-1", "--format=%s", sha)
+    if not subject:
+        return None
+    match = _MERGE_PR_RE.search(subject)
+    if not match:
+        return None
+    return int(match.group(1))
+
+
+def _recorded_merge_matches_main_parent(
+    repo: Path, main_sha: str, sha: str, number: object
+) -> bool:
+    """Accept the previous merge when main itself is a later merge commit.
+
+    A pull request cannot contain the merge commit GitHub creates for that
+    same pull request. On main, the recorded commit may therefore be main's
+    first parent, but only when main is a merge commit and the recorded PR
+    number matches the merge that produced that first parent. Older records
+    are rejected.
+    """
+    if _git(repo, "rev-parse", "--verify", f"{main_sha}^2") is None:
+        return False
+    parent = _git(repo, "rev-parse", f"{main_sha}^1")
+    if not parent or sha != parent:
+        return False
+    merged_number = _merge_pr_number(repo, parent)
+    return isinstance(number, int) and merged_number == number
 
 
 def _check_file_sizes(problems: list[str], repo: Path) -> None:

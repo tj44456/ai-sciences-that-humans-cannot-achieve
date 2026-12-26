@@ -19,7 +19,7 @@ This repo does not contain a file named `PROJECT_RULES_AND_SCIENCE_AIS.md`, and 
 
 The software-only scheduler in `tycluster/clawstage_scientists.py` runs this loop. Existing `Runner` / `Scheduler.assign_next` behavior is unchanged unless a caller asks for the scientist loop.
 
-Each cycle first runs the resilience check in `tycluster/resilience.py`. That check confirms `CONTINUITY_STATE.json` last-merged PR and mock statuses match `main` and `MOCKS.md`. After a merge, the recorded merge commit must be `main` itself, not only its first parent. The check also confirms that no file exceeds the 5 MiB cap, and that no paid-service or secret config was introduced. Drift stops the cycle and asks for a small software-only fix PR. Same auto-merge rules. No Ty PC step.
+Each cycle first runs the resilience check in `tycluster/resilience.py`. That check confirms `CONTINUITY_STATE.json` last-merged PR and mock statuses match `main` and `MOCKS.md`. On a branch that is not `main`, the recorded merge commit must equal `origin/main`. On `main`, the recorded commit may be `main` itself, or `main`'s first parent when `main` is a merge commit and the recorded PR number matches that parent merge. An older record is rejected. The check also confirms that no file exceeds the 5 MiB cap, and that no paid-service or secret config was introduced. Drift stops the cycle and asks for a small software-only fix PR. Same auto-merge rules. No Ty PC step.
 
 1. **Pick the next mock.** Choose the next software-only `MOCKS.md` item that is still `mock`, does not need Ty for the software change, is not blocked, and is not a keep-as-fallback test double.
 2. **Research established science.** The assigned scientist role gathers cited, checkable sources. Speculation stays labelled.
