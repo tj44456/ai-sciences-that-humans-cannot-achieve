@@ -24,6 +24,14 @@ GitHub Actions runs that same full suite from `.github/workflows/tests.yml` on e
 
 Never delete or weaken tests or safety checks to make something pass.
 
+## Blocked-wish enabling
+
+When something blocks one of Ty's wishes, the scientist loop uses whatever other software, tools, and AIs it is allowed to use to make the blocked work happen and to clear the blocker. Allowed means repo tooling, free CI, its own threads, other projects' outputs, and documented handoffs to Ty's local AIs, VS Code/Codex, GPT4All, scheduler/viewer, and Maren via notices. It never acts on his PC directly. The loop also does the same enabling for any other AI in the system that needs it.
+
+This follows Ty's eyes/ears/hands directive and the wishes in Untitled document.txt. Those two texts are not present in this repository, so this note does not quote them. `Ty_AI_Cluster_COMPLETE/docs/Ty_Wishes_Catalog.txt` records that its source is Ty's wishes document from Google Drive.
+
+Boundaries stay unchanged: all safety lines and gates stay. Category E stays excluded. Nothing that costs money. No writes to Ty's PC or C:. No bypassing approvals or security. Never weaken or delete tests.
+
 ## How a new or returning AI resumes
 
 1. Read `docs/CONTINUITY_STATE.json`.

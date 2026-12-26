@@ -31,6 +31,20 @@ LOOP_STEPS = (
     "open_pr",
 )
 
+# Standing loop instruction. Docs carry the same directive.
+BLOCKER_DIRECTIVE = (
+    "When something blocks one of Ty's wishes, the loop uses whatever other "
+    "software, tools, and AIs it is allowed to use to make the blocked work "
+    "happen and to clear the blocker. Allowed means repo tooling, free CI, "
+    "its own threads, other projects' outputs, and documented handoffs to "
+    "Ty's local AIs, VS Code/Codex, GPT4All, scheduler/viewer, and Maren via "
+    "notices. It never acts on his PC directly. The loop also does the same "
+    "enabling for any other AI in the system that needs it. Boundaries stay "
+    "unchanged: all safety lines and gates stay, category E stays excluded, "
+    "nothing that costs money, no writes to Ty's PC or C:, no bypassing "
+    "approvals or security, and never weaken or delete tests."
+)
+
 # Keep-as-fallback test doubles stay mock on purpose.
 KEEP_FALLBACK_IDS = frozenset({"M-017", "M-018", "M-019"})
 
@@ -580,4 +594,5 @@ def registry_summary() -> dict:
         "proven": False,
         "roles_may_expand_later": True,
         "resilience_check_each_cycle": True,
+        "blocker_directive": BLOCKER_DIRECTIVE,
     }

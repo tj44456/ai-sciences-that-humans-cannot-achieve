@@ -84,6 +84,39 @@ class TestResilienceCheck(unittest.TestCase):
         self.assertEqual(report["max_tracked_file_bytes"], MAX_TRACKED_FILE_BYTES)
         self.assertIsNone(report["fix"])
 
+    def test_blocked_wish_directive_is_present(self):
+        required = (
+            "when something blocks one of ty's wishes",
+            "repo tooling, free ci, its own threads, other projects' outputs",
+            "maren via notices",
+            "never acts on his pc directly",
+            "any other ai in the system that needs it",
+            "untitled document.txt",
+            "eyes/ears/hands",
+            "those two texts are not present in this repository",
+            "category e stays excluded",
+            "no writes to ty's pc or c:",
+            "never weaken or delete tests",
+        )
+        docs = [
+            REPO_ROOT / "docs" / "CONTINUITY.md",
+            KIT.parent / "docs" / "CONTINUITY.md",
+            REPO_ROOT / "docs" / "CLAWSTAGE_AUTOMATED_SCIENTISTS.md",
+            KIT.parent / "docs" / "CLAWSTAGE_AUTOMATED_SCIENTISTS.md",
+        ]
+        for path in docs:
+            self.assertTrue(path.is_file(), f"{path} is missing")
+            text = path.read_text(encoding="utf-8").lower()
+            for phrase in required:
+                self.assertIn(phrase, text, f"{path} is missing {phrase!r}")
+        from tycluster.clawstage_scientists import BLOCKER_DIRECTIVE, registry_summary
+        summary = registry_summary()
+        self.assertEqual(summary["blocker_directive"], BLOCKER_DIRECTIVE)
+        lowered = BLOCKER_DIRECTIVE.lower()
+        self.assertIn("when something blocks one of ty's wishes", lowered)
+        self.assertIn("never acts on his pc directly", lowered)
+        self.assertIn("category e stays excluded", lowered)
+
     def test_github_workflow_runs_the_full_suite(self):
         workflow = REPO_ROOT / ".github" / "workflows" / "tests.yml"
         self.assertTrue(workflow.is_file(), ".github/workflows/tests.yml is missing")
