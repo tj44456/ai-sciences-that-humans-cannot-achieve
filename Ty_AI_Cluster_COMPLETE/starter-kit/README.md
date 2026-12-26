@@ -157,6 +157,7 @@ Spec: ../AI_Sciences_That_Humans_Cannot_Achieve.txt (plain text, written for Gro
 - tycluster/science.py: ladder rules, validation, loader, real-world experiment approval (only Ty), new sciences log (cluster_home/science/new_sciences_log.jsonl), re-check. The scheduler and worker refuse to start a science unit when `can_start` is false, even if status was edited. After a GRADE unit passes, a cited literature note may move one ladder step. Mock verification is not evidence.
 - Science grading (M-012): mock outputs still pass through the `MOCK OUTPUT` contract. Real outputs must name a source, label speculation or an evidence-ladder status, and include the step note for that unit type. Real-mode rubrics do not require the words `MOCK OUTPUT`.
 - Science re-check (M-014): `SCI-RECHECK` still lists GRADE units. The real re-check reads current evidence, proposes only legal one-step ladder moves with cited evidence, and applies a proposal only through `set_evidence_status`. Mock `MOCK OUTPUT` stays as the test fallback. Nothing is marked proven.
+- Science SIM units (M-024): `run_science_sim` runs a tiny deterministic desk calculation and saves the labelled result. Evidence status stays unchanged until `set_evidence_status` records simulation evidence. Mock runner output stays the test fallback. A calculation does not make a physical wish true.
 - tests/test_science.py: tests for the science track.
 - Load science units separately (they are not picked up by the normal wishes loader):
 

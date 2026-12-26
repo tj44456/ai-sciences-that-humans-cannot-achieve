@@ -241,12 +241,12 @@ This GitHub working copy still contains older snapshot files for some of those a
 
 ### M-024 Science SIM units do not run simulations
 
-- **file/location:** `wishes/science/SCI-*-SIM.json`; spec step 4 in `AI_Sciences_That_Humans_Cannot_Achieve.txt`
-- **what it does now:** SIM units ask a worker to design or write a desk simulation. In mock mode they store mock text. No simulation code is executed, and `evidence_status` stays `speculative`.
+- **file/location:** `tycluster/science.py` (`run_science_sim`); `wishes/science/SCI-*-SIM.json`; spec step 4 in `AI_Sciences_That_Humans_Cannot_Achieve.txt`
+- **what it does now:** `run_science_sim` executes a tiny deterministic stdlib calculation for a SIM unit and saves the labelled result. Time and relativity units compute forward special-relativistic time dilation. Biology units use the classroom Hardy-Weinberg calculator. Other themes run one explicit Euler step. `evidence_status` stays unchanged. Mock runner output stays the test fallback. A later move to `simulated` still goes through `set_evidence_status`.
 - **what real means:** Small stdlib simulations or calculations that can run slowly, with recorded outputs. A successful simulation may support a move to `simulated` only through `set_evidence_status` with simulation evidence. It does not make a physical wish true.
 - **acceptance tests needed:** A SIM unit can run a tiny deterministic calculation and save the result. Ladder tests still refuse a skip to `established`.
 - **needs-Ty-approval:** no for desk simulation; yes for any physical experiment
-- **status:** mock
+- **status:** real
 
 ### M-025 Science runner path is mock-only
 
