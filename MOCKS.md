@@ -215,11 +215,11 @@ This GitHub working copy still contains older snapshot files for some of those a
 ### M-021 nvidia-smi VRAM path is untested as a real GPU read
 
 - **file/location:** `tycluster/resources.py` (`measure_vram`)
-- **what it does now:** Calls `nvidia-smi --query-gpu=memory.total,memory.used`. On failure it returns `vram_source: "not detected"`. Planner tests inject simulated VRAM. Live `measure()` test does not assert `nvidia-smi`.
+- **what it does now:** `measure_vram` parses `nvidia-smi` stdout for total and used memory. A fixture test feeds fake `nvidia-smi` stdout and checks the totals. When the tool is missing or the output cannot be read, the kit reports unknown and stays conservative. This change does not read the GPU on tysbox.
 - **what real means:** When `nvidia-smi` is present, totals match the tool. When it is absent, the kit reports unknown and stays conservative. tysbox RTX 3080 readings wait for Ty.
 - **acceptance tests needed:** Fixture test with a fake `nvidia-smi` stdout. Optional live test skipped when the tool is missing. Do not invent VRAM numbers.
 - **needs-Ty-approval:** yes to read the GPU on tysbox
-- **status:** mock
+- **status:** real — a fixture test parses fake `nvidia-smi` stdout. Missing `nvidia-smi` stays unknown. Reading the GPU on tysbox still waits for Ty.
 
 ### M-022 Windows process-alive lock check is untested here
 

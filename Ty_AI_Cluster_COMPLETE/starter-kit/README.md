@@ -103,6 +103,8 @@ M-003: if that same `local_endpoint.json` is present before `init`, the default 
 
 M-009: when a localhost checker is configured, Omega grades with that checker, including risky units. `model_judgement` stays advisory and is never must-pass. The mock checker remains for tests. With no checker, judgement is skipped, and a missing checker still cannot hide a must-pass safety failure. This kit change does not run a checker model on tysbox.
 
+M-021: a fixture test feeds fake `nvidia-smi` stdout and checks that VRAM totals match that stdout. When `nvidia-smi` is missing, the kit reports unknown. This kit change does not read the GPU on tysbox.
+
 ## Work-unit schema (short)
 
 Required fields: schema, schema_version, id, parent_wish {id, text}, goal, inputs, status, assigned_worker, checkpoints [{at, step, note}], outputs, verification, next_step, acceptance, rubric {pass_threshold, criteria [{id, type, weight, must_pass}]}.

@@ -896,6 +896,34 @@ class TestResources(Base):
         from tycluster.resources import load_policy
         self.policy = load_policy(self.home)
 
+    def test_m021_fake_nvidia_smi_stdout_sets_vram(self):
+        from tycluster.resources import measure_vram
+
+        class FakeNvidiaSmi:
+            returncode = 0
+            stdout = "10240, 1024\n"
+
+        def run(cmd, capture_output=True, text=True, timeout=10):
+            self.assertEqual(cmd[0], "nvidia-smi")
+            self.assertIn("--query-gpu=memory.total,memory.used", cmd)
+            return FakeNvidiaSmi()
+
+        measured = measure_vram(run=run)
+        self.assertEqual(measured["vram_source"], "nvidia-smi")
+        self.assertEqual(measured["vram_total_mib"], 10240)
+        self.assertEqual(measured["vram_free_mib"], 9216)
+
+    def test_m021_missing_nvidia_smi_stays_unknown(self):
+        from tycluster.resources import measure_vram
+
+        def run(cmd, capture_output=True, text=True, timeout=10):
+            raise FileNotFoundError("nvidia-smi")
+
+        measured = measure_vram(run=run)
+        self.assertEqual(measured["vram_source"], "not detected")
+        self.assertIsNone(measured["vram_total_mib"])
+        self.assertIsNone(measured["vram_free_mib"])
+
     def test_policy_file_defaults_match_tys_saved_ceiling(self):
         p = json.loads((self.home / "resource_policy.json").read_text())
         self.assertEqual(p["ram_ceiling_mib"], 637_050_000_000)
