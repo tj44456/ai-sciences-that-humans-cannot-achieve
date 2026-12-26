@@ -337,6 +337,16 @@ Textbook check: OpenStax, *Anatomy and Physiology 2e*, section 20.2. A typical r
 python3 -c "from tycluster.mean_arterial_pressure import mean_arterial_pressure; print(mean_arterial_pressure(120, 80))"
 ```
 
+## Systemic vascular resistance calculator
+
+`tycluster/systemic_vascular_resistance.py` computes vascular resistance `Resistance = delta_P / blood_flow`, systemic vascular resistance `SVR = (MAP - CVP) / CO`, the simplified form `SVR ~= MAP / CO` when CVP is near 0, and the OpenStax identity `MAP = CO * SVR`. Wood units convert to dynes by multiplying by `80`. Values use `fractions.Fraction`. Results are labelled `computed` and are at most `simulated` on the evidence ladder. This is classroom physiology arithmetic for published textbook examples, not a lab measurement, not medical advice, not personal or biometric data, and it does not design proteins, molecules, pathogens, or organisms.
+
+Textbook check: NursingCenter, *Systemic Vascular Resistance*. MAP `68 mm Hg`, CVP `12 mm Hg`, and cardiac output `4.3 L/min` give published SVR `1042 dynes/sec/cm^-5` from `80 * (MAP - CVP) / CO`. Exact arithmetic gives `44800/43`. The kit test accepts the published `1042` within `0.5` dynes. A second check uses OpenStax *Anatomy and Physiology 2e*, section 20.2: `Resistance = delta_P / blood_flow`, with published MAP approximation `93.33 mm Hg` and published resting cardiac output `5.25 L/min` from section 19.4. A third check uses Klabunde, *CV Physiology*: `SVR = (MAP - CVP) / CO`, simplified to `SVR ~= MAP / CO` when CVP is near 0. A fourth check uses OpenStax *Pharmacology for Nurses*, section 16.2: `MAP = cardiac output * systemic vascular resistance`. A fifth check uses Medscape *Cardiac Formulas*: `SVR = (MAP - mean right atrial pressure) * 80 / CO`. OpenStax *Medical-Surgical Nursing*, section 35.2, Table 35.2, publishes the normal SVR range `800-1200 dynes/sec/cm^-5`.
+
+```
+python3 -c "from tycluster.systemic_vascular_resistance import systemic_vascular_resistance; print(systemic_vascular_resistance(68, '4.3', 12))"
+```
+
 ## Local wish planner
 
 `tycluster/planner.py` turns a wish into 1-6 small goals with acceptance criteria and keeps the wish text exactly. If no model is available, it falls back to the rule-based splitter in `scheduler.py`. Using a model on tysbox still waits for Ty.
