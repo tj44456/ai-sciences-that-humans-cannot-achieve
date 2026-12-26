@@ -233,6 +233,16 @@ Textbook check: Berg, Tymoczko, and Stryer, *Biochemistry*, Chapter 8. When `[S]
 python3 -c "from tycluster.michaelis_menten import michaelis_menten_velocity; print(michaelis_menten_velocity(5000, 10, 5000))"
 ```
 
+## Poiseuille laminar-flow calculator
+
+`tycluster/poiseuille.py` computes hydraulic resistance `R = 8 eta l / (pi r^4)`, volume flow `Q = (P2 - P1) pi r^4 / (8 eta l)`, and the pressure drop `P2 - P1 = R Q`. Results are labelled `computed` and are at most `simulated` on the evidence ladder. This is classroom biophysics arithmetic, not medical advice, and it does not design proteins, molecules, pathogens, or organisms.
+
+Textbook check: OpenStax, *College Physics 2e*, section 12.4, Example 12.8. An IV needle of radius `0.150 mm` and length `2.50 cm` carries `0.120 cm^3/s` of saline with water viscosity `1.00e-3 N s/m^2`. Vein gauge pressure is `8.00 mm Hg = 1.066e3 N/m^2`. The published entrance pressure is `1.62e4 N/m^2`. The kit test accepts that reference within `50 N/m^2`. The same section states that doubling the radius decreases resistance by `16`, that half flow needs radius ratio `0.841`, and that a 5% radius decrease reduces flow to about `0.81`.
+
+```
+python3 -c "from tycluster.poiseuille import poiseuille_pressure_drop; print(poiseuille_pressure_drop(1.20e-7, 1.00e-3, 2.50e-2, 0.150e-3))"
+```
+
 ## Local wish planner
 
 `tycluster/planner.py` turns a wish into 1-6 small goals with acceptance criteria and keeps the wish text exactly. If no model is available, it falls back to the rule-based splitter in `scheduler.py`. Using a model on tysbox still waits for Ty.
