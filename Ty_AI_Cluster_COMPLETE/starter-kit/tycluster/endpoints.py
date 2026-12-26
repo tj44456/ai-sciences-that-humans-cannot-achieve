@@ -1,8 +1,9 @@
 """Model endpoints ("model serving endpoints" in the NVIDIA NIM/Triton sense).
 
 Two kinds are built in:
-  mock             - no model at all; returns predictable text. Use for tests.
+  mock             - no model at all; returns predictable text. Stays the test fallback.
   openai_compatible- any local server with the OpenAI chat API, e.g. LM Studio.
+                     Tests may use a recorded localhost fixture when no model is present.
                      On tysbox, LM Studio was listening on 127.0.0.1:1235 and a
                      loaded llama-server on 127.0.0.1:1705 (1234 is LM Studio's
                      usual default). Only loopback (localhost) URLs are allowed

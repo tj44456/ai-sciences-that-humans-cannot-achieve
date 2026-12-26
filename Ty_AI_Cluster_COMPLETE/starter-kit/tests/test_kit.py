@@ -155,6 +155,60 @@ class TestEndToEndMock(Base):
         finally:
             server.close()
 
+    def test_m001_mock_endpoint_stays_the_fallback(self):
+        mock = MockEndpoint()
+        worker = mock.chat("ROLE: worker", "GOAL: add two numbers\n")
+        assembled = mock.chat("ROLE: assembler", "parts")
+        checker = json.loads(mock.chat("ROLE: checker", "OUTPUT:\n" + ("x" * 50)))
+        self.assertIn("MOCK OUTPUT for goal:", worker)
+        self.assertIn("MOCK ASSEMBLED ANSWER", assembled)
+        self.assertEqual(checker["verdict"], "verified")
+        self.assertIn("mock check", checker["notes"])
+        runner = Runner(self.store, self.log, MockEndpoint(), max_parallel=1)
+        wish = runner.scheduler.submit_wish(WISH)
+        summary = runner.run(wish["id"])
+        self.assertEqual(summary["status_counts"].get("verified"), 3)
+        self.assertEqual(summary["status_counts"].get("assembled"), 1)
+        unit = self.store.units(wish["id"], status="verified")[0]
+        self.assertEqual((unit.get("outputs") or {}).get("endpoint"), "mock")
+        self.assertIn("MOCK OUTPUT", (unit.get("outputs") or {}).get("text", ""))
+
+    def test_m001_localhost_fixture_covers_worker_assembler_and_checker(self):
+        server = _LocalChatServer("pipeline")
+        try:
+            ep = OpenAICompatibleEndpoint(server.base_url, "fixture-model")
+            self.assertTrue(server.base_url.startswith("http://127.0.0.1:"))
+            runner = Runner(self.store, self.log, ep, checker_endpoint=ep, max_parallel=1)
+            wish = runner.scheduler.submit_wish(WISH)
+            summary = runner.run(wish["id"])
+            self.assertEqual(summary["status_counts"].get("verified"), 3)
+            self.assertEqual(summary["status_counts"].get("assembled"), 1)
+            workers = self.store.units(wish["id"], status="verified")
+            self.assertEqual(len(workers), 3)
+            for unit in workers:
+                text = (unit.get("outputs") or {}).get("text", "")
+                self.assertIn("fixture point one", text)
+                self.assertNotIn("MOCK ASSEMBLED ANSWER", text)
+                self.assertIn("openai_compatible", (unit.get("outputs") or {}).get("endpoint", ""))
+                notes = [
+                    c.get("detail", "")
+                    for c in (unit.get("verification") or {}).get("criteria", [])
+                    if c.get("id") == "model_judgement"
+                ]
+                self.assertTrue(notes)
+                self.assertIn("fixture checker", notes[0])
+                self.assertNotIn("mock check", notes[0])
+            assembled = self.store.units(wish["id"], status="assembled")[0]
+            assembled_text = (assembled.get("outputs") or {}).get("text", "")
+            self.assertIn("fixture point one", assembled_text)
+            self.assertNotIn("MOCK ASSEMBLED ANSWER", assembled_text)
+            self.assertIn("openai_compatible", (assembled.get("outputs") or {}).get("endpoint", ""))
+            report = (self.home / "results" / f"{wish['id']}-result.md").read_text()
+            self.assertIn("fixture point one", report)
+            self.assertNotIn("MOCK ASSEMBLED ANSWER", report)
+        finally:
+            server.close()
+
 
 class TestLocksAndResume(Base):
     def test_lock_is_exclusive(self):

@@ -35,11 +35,11 @@ This GitHub working copy still contains older snapshot files for some of those a
 ### M-001 Mock model endpoint
 
 - **file/location:** `tycluster/endpoints.py` (`MockEndpoint`)
-- **what it does now:** Returns fixed text with no model: `MOCK OUTPUT for goal: ...`, `MOCK ASSEMBLED ANSWER`, and a length-based checker JSON. `fail_first` can simulate endpoint errors.
+- **what it does now:** `MockEndpoint` still returns fixed text with no model: `MOCK OUTPUT for goal: ...`, `MOCK ASSEMBLED ANSWER`, and a length-based checker JSON. `fail_first` can simulate endpoint errors. The real path is `OpenAICompatibleEndpoint` on localhost. Tests cover that path with a recorded localhost fixture for worker, assembler, and checker text. That fixture is not Ty's LM Studio. A new real model run on tysbox still waits for Ty.
 - **what real means:** A local OpenAI-compatible model (LM Studio or llama-server on localhost) produces the worker, assembler, and checker text. Mock stays available as the test fallback.
 - **acceptance tests needed:** Existing mock pipeline tests still pass. New tests cover a real local call, or a recorded localhost fixture if no model is present. Tests must not require the public internet.
 - **needs-Ty-approval:** yes, before any new real model run on tysbox or starting LM Studio there. The earlier safe A/B runs on `127.0.0.1:1235` already happened and must not be described as never having run.
-- **status:** mock — `MockEndpoint` stays as the test fallback. The earlier conversation already used the real local model for safe category A and B wishes.
+- **status:** real — localhost fixture covers worker, assembler, and checker text. `MockEndpoint` stays as the test fallback. A new real model run on tysbox still waits for Ty.
 
 ### M-002 CLI defaults to the mock endpoint
 
