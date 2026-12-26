@@ -347,6 +347,8 @@ FALLBACK_MOCKS = (
      "status": "real", "needs_ty": "yes, before changing workers on tysbox"},
     {"id": "M-004", "title": "add-worker defaults to mock",
      "status": "real", "needs_ty": "yes for cloud workers; local add on tysbox also waits for Ty"},
+    {"id": "M-009", "title": "Omega model judgement is mock or skipped",
+     "status": "real", "needs_ty": "yes to run a real checker model on tysbox"},
     {"id": "M-007", "title": "Rule-based wish splitter stands in for a planner",
      "status": "real", "needs_ty": "no for local planner code"},
     {"id": "M-012", "title": "Science units are graded on the string MOCK OUTPUT",

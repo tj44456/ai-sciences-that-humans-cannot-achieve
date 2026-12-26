@@ -107,11 +107,11 @@ This GitHub working copy still contains older snapshot files for some of those a
 ### M-009 Omega model judgement is mock or skipped
 
 - **file/location:** `tycluster/grader.py` (`model_judgement`); `tycluster/endpoints.py` (checker branch of `MockEndpoint`); `tycluster/worker.py` (`Grader(None)` on risky units)
-- **what it does now:** Mock checker accepts any output longer than 40 characters that does not contain `OUTPUT_EMPTY`. Risky-unit grading skips the checker (`endpoint=None`), which auto-passes `model_judgement`.
+- **what it does now:** When a localhost checker is configured, Omega grades with that checker, including risky units. `model_judgement` stays advisory and is never must-pass. With no checker, judgement is skipped. The mock checker remains for tests. A missing checker still cannot hide a must-pass safety failure. Running a real checker model on tysbox still waits for Ty.
 - **what real means:** When a real checker model is configured, Omega grades with that model. Judgement stays advisory and never must-pass. Mock checker remains for tests.
 - **acceptance tests needed:** Existing mock grading tests still pass. New tests for a real or fixture checker, and that a missing checker still cannot hide a must-pass safety failure.
 - **needs-Ty-approval:** yes to run a real checker model on tysbox
-- **status:** mock
+- **status:** real — a configured localhost fixture checker grades Omega judgement. Judgement stays advisory. The mock checker remains for tests. A real checker model on tysbox still waits for Ty.
 
 ### M-010 Safety must-pass checks with empty values always pass
 

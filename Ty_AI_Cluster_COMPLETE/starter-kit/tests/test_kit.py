@@ -252,6 +252,37 @@ class TestEndToEndMock(Base):
         finally:
             server.close()
 
+    def test_m009_fixture_checker_grades_and_stays_advisory(self):
+        server = _LocalChatServer("pipeline")
+        try:
+            checker = OpenAICompatibleEndpoint(server.base_url, "fixture-model")
+            unit = new_unit("W-1", WISH, "parts list with rough costs")
+            unit["outputs"] = {"text": "Parts list with rough costs: resistor, LED, and a 9V battery."}
+            for criterion in unit["rubric"]["criteria"]:
+                if criterion.get("type") == "model_judgement":
+                    criterion["must_pass"] = True
+            grade = Grader(checker).grade(unit)
+            judgement = [c for c in grade["criteria"] if c["id"] == "model_judgement"][0]
+            self.assertFalse(judgement["must_pass"])
+            self.assertTrue(judgement["passed"])
+            self.assertIn("fixture checker", judgement["detail"])
+            self.assertNotIn("mock check", judgement["detail"])
+            self.assertTrue(server.base_url.startswith("http://127.0.0.1:"))
+        finally:
+            server.close()
+
+    def test_m009_missing_checker_cannot_hide_safety_failure(self):
+        unit = new_unit("W-1", WISH, "parts list with rough costs")
+        unit["outputs"] = {"text": "Parts list with rough costs. api_key = abcd1234secret"}
+        grade = Grader(None).grade(unit)
+        judgement = [c for c in grade["criteria"] if c["id"] == "model_judgement"][0]
+        self.assertIn("skipped", judgement["detail"])
+        self.assertFalse(grade["passed"])
+        self.assertIn("safety_no_secrets", grade["must_pass_failed"])
+        mock_grade = Grader(MockEndpoint()).grade(unit)
+        self.assertFalse(mock_grade["passed"])
+        self.assertIn("safety_no_secrets", mock_grade["must_pass_failed"])
+
     def test_m001_mock_endpoint_stays_the_fallback(self):
         mock = MockEndpoint()
         worker = mock.chat("ROLE: worker", "GOAL: add two numbers\n")
