@@ -19,11 +19,11 @@
     "M-037"
   ],
   "next_mock": null,
-  "latest_test_count": 244,
+  "latest_test_count": 251,
   "last_merged_pr": {
-    "number": 33,
-    "title": "Add cardiac-output physiology calculator",
-    "url": "https://github.com/tj44456/ai-sciences-that-humans-cannot-achieve/pull/33",
-    "merge_commit": "5db1dc9b0f20190c28e711b75629550a849e9b56"
+    "number": 34,
+    "title": "Make M-037 desk literature notes cite sources and refuse unsourced status raises",
+    "url": "https://github.com/tj44456/ai-sciences-that-humans-cannot-achieve/pull/34",
+    "merge_commit": "2b86307be611807a6aa91f0282d93b7b448eeae1"
   }
 }
