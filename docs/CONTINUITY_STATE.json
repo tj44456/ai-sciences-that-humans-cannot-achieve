@@ -25,11 +25,11 @@
     "M-037"
   ],
   "next_mock": "M-023",
-  "latest_test_count": 387,
+  "latest_test_count": 390,
   "last_merged_pr": {
-    "number": 75,
-    "title": "Make M-023 F010 check local display and graphics settings",
-    "url": "https://github.com/tj44456/ai-sciences-that-humans-cannot-achieve/pull/75",
-    "merge_commit": "e0881c80eed53e1515a924261beb6658c0b3ad60"
+    "number": 76,
+    "title": "Make M-023 F011 run a local goal-achievement loop",
+    "url": "https://github.com/tj44456/ai-sciences-that-humans-cannot-achieve/pull/76",
+    "merge_commit": "338d2b9dec36d236ac6ff54d1937a736e5c4f248"
   }
 }
