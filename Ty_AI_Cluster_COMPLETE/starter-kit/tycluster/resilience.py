@@ -252,11 +252,11 @@ def _check_state_and_mocks(
                 f"({sha} != {main_sha})"
             )
     elif main_sha and head == main_sha:
-        parent = _git(repo, "rev-parse", f"{main_sha}^1")
-        if parent and sha != parent and sha != main_sha:
+        if sha != main_sha:
             problems.append(
                 "CONTINUITY_STATE.json last-merged PR does not match main "
-                f"(recorded {sha}, main first parent {parent})"
+                f"({sha} != {main_sha}); after a merge the recorded merge "
+                "commit must be main itself, not only its first parent"
             )
     else:
         ancestor = subprocess.run(

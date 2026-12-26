@@ -21,11 +21,11 @@
     "M-037"
   ],
   "next_mock": "M-002",
-  "latest_test_count": 315,
+  "latest_test_count": 316,
   "last_merged_pr": {
-    "number": 45,
-    "title": "Add left ventricular stroke work index calculator",
-    "url": "https://github.com/tj44456/ai-sciences-that-humans-cannot-achieve/pull/45",
-    "merge_commit": "faeba68c5a80a1e26dd5658d0c5dc79c70844892"
+    "number": 44,
+    "title": "Add resilience checks for continuity, file size, and secrets",
+    "url": "https://github.com/tj44456/ai-sciences-that-humans-cannot-achieve/pull/44",
+    "merge_commit": "efd5228cdc03183238da6fa8ad2bfee5e0379b4e"
   }
 }

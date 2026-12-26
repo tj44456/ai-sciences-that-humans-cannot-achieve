@@ -97,7 +97,7 @@ How a new AI, including Codex, Maren, and Grok Build, continues this loop:
 
 The suite runs `tycluster.resilience.check_resilience` on every test pass. That check verifies:
 
-- `CONTINUITY_STATE.json` last-merged PR and mock statuses match `main` and `MOCKS.md`
+- `CONTINUITY_STATE.json` last-merged PR and mock statuses match `main` and `MOCKS.md`. After a merge, the recorded merge commit must be `main` itself, not only its first parent
 - no oversized files were added, using the 5 MiB cap stated in the test
 - no paid-service or secret config was introduced
 
