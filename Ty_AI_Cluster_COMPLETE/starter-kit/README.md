@@ -212,3 +212,13 @@ Textbook check: Berg, *Random Walks in Biology*, Chapter 1. A small molecule in 
 ```
 python3 -c "from tycluster.diffusion import mean_squared_displacement, fick_flux; print(mean_squared_displacement(1e-5, 5e-4)); print(fick_flux(1e-10, 5, 50, 3e-9))"
 ```
+
+## Hill binding calculator
+
+`tycluster/hill.py` computes Hill fractional saturation `Y = [L]^n / ([L]^n + P50^n)` and the Hill-plot slope. Results are labelled `computed` and are at most `simulated` on the evidence ladder. This is classroom biochemistry arithmetic, not medical advice, and it does not design proteins, molecules, pathogens, or organisms.
+
+Textbook check: Berg, Tymoczko, Gatto, and Stryer, *Biochemistry*, Chapter 7. Hemoglobin in red blood cells has `P50 = 26 torr`, so `Y = 0.5` at `pO2 = 26 torr`. The Hill plot is approximately linear in the center with Hill coefficient `n = 2.8`. Myoglobin has `P50 = 2 torr` and Hill coefficient `n = 1`. The kit tests accept those half-saturation and slope values within `1e-12`.
+
+```
+python3 -c "from tycluster.hill import hill_saturation; print(hill_saturation(26, 26, 2.8))"
+```
