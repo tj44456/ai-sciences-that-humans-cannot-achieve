@@ -64,6 +64,28 @@ WISH_LOOP_DIRECTIVE = (
     "suite and the GitHub workflow pass."
 )
 
+# Standing loop instruction. Docs carry the same directive.
+CATALOG_WISHES_DIRECTIVE = (
+    "Work together with the other AIs, including as one of the AIs Maren "
+    "works with, to cause or help cause everything Ty wanted in the catalog "
+    "wishes, in complete accordance with them. Every wish, not only an "
+    "example. Continuous loop, scientifically, correctly and safely, and "
+    "literally in reality wherever that can be done. Abliterated models may "
+    "be used for calculation and compute, and may run webpages or devices "
+    "like other AIs, guided by non-abliterated AIs. Every abliterated output "
+    "is checked by a non-abliterated AI and by tests before anything is "
+    "acted on or merged. Abliterated models get no extra permissions. Their "
+    "webpage or device actions go through the same approval gates as "
+    "anything else. Untitled document.txt is not present in this repository, "
+    "so this note does not quote it. This change does not install or run an "
+    "abliterated model. Boundaries stay unchanged: category E and excluded "
+    "wishes stay out, no getting past other people's or services' security, "
+    "no adult-content generation work, nothing that costs money, no writes "
+    "to C: or Ty's PC, no weakening safety checks or deleting tests, one PR "
+    "at a time with full suite plus CI before merge. Held wishes F004, F023, "
+    "F151, F229, and F165 stay held. F004 stays unfinished."
+)
+
 # Keep-as-fallback test doubles stay mock on purpose.
 KEEP_FALLBACK_IDS = frozenset({"M-017", "M-018", "M-019"})
 
@@ -615,4 +637,5 @@ def registry_summary() -> dict:
         "resilience_check_each_cycle": True,
         "blocker_directive": BLOCKER_DIRECTIVE,
         "wish_loop_directive": WISH_LOOP_DIRECTIVE,
+        "catalog_wishes_directive": CATALOG_WISHES_DIRECTIVE,
     }
