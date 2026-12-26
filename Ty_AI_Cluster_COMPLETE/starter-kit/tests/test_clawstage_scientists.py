@@ -51,6 +51,7 @@ class TestClawStageRegistry(unittest.TestCase):
         self.assertGreaterEqual(summary["gpt4all"], 4)
         self.assertFalse(summary["proven"])
         self.assertTrue(summary["roles_may_expand_later"])
+        self.assertTrue(summary["resilience_check_each_cycle"])
 
     def test_each_extra_has_role_methods_and_owns(self):
         for extra in EXTRAS:
@@ -117,6 +118,7 @@ class TestClawStageLoop(unittest.TestCase):
             refuse_proven_claim("this result is proven")
         state = advance_loop({"claim": "open hypothesis"}, mocks_path=_fixture_mocks_with_pickable_mock())
         self.assertFalse(state["proven"])
+        self.assertNotEqual(state["step"], "fix_resilience_drift")
 
     def test_full_loop_keeps_mock_label_without_cited_pass(self):
         mocks_path = _fixture_mocks_with_pickable_mock()
@@ -130,6 +132,15 @@ class TestClawStageLoop(unittest.TestCase):
         self.assertEqual(state["mock"]["id"], mock_id)
         self.assertEqual(state["label"], "mock; real in potential")
         self.assertNotEqual(state["role"], state["cross_check_role"])
+
+    def test_each_cycle_runs_the_resilience_check(self):
+        mocks_path = _fixture_mocks_with_pickable_mock()
+        state = advance_loop(mocks_path=mocks_path)
+        self.assertNotEqual(state.get("step"), "fix_resilience_drift")
+        self.assertIn(state["step"], LOOP_STEPS + ("research_established_science",))
+        from tycluster.resilience import check_resilience
+        report = check_resilience()
+        self.assertTrue(report["ok"], report["problems"])
 
     def test_cited_pass_can_allow_real_label_after_tests(self):
         mocks_path = _fixture_mocks_with_pickable_mock()
@@ -197,6 +208,7 @@ class TestSchedulerHookIsAdditive(unittest.TestCase):
         after = [u["status"] for u in self.store.units(wish["id"])]
         self.assertEqual(before, after)
         self.assertFalse(step["proven"])
+        self.assertNotEqual(step.get("step"), "fix_resilience_drift")
         if pick_next_mock() is None:
             self.assertTrue(step["done"])
             self.assertIsNone(step["mock"])

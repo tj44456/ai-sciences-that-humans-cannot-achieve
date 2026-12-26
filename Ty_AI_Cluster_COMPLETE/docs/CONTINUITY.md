@@ -41,7 +41,7 @@ Codex and Maren can work from these continuity files through Ty's apps. Any step
 
 ## Life-science calculators
 
-These classroom calculators are already on `main`. Each result is labelled `computed` and is at most `simulated` on the evidence ladder. They do not design proteins, molecules, pathogens, or organisms. Membrane, heat, flow, enzyme, binding, neuron, lever, cardiac-output, mean-arterial-pressure, systemic-vascular-resistance, pulmonary-vascular-resistance, cardiac-index, and stroke-volume-index results are not medical advice. Biostatistics uses published plant measurements, not personal or biometric data. Cardiac output, mean arterial pressure, systemic vascular resistance, pulmonary vascular resistance, cardiac index, and stroke volume index use published textbook examples, not personal measurements.
+These classroom calculators are already on `main`. Each result is labelled `computed` and is at most `simulated` on the evidence ladder. They do not design proteins, molecules, pathogens, or organisms. Membrane, heat, flow, enzyme, binding, neuron, lever, cardiac-output, mean-arterial-pressure, systemic-vascular-resistance, pulmonary-vascular-resistance, cardiac-index, stroke-volume-index, systemic-vascular-resistance-index, pulmonary-vascular-resistance-index, and left-ventricular-stroke-work-index results are not medical advice. Biostatistics uses published plant measurements, not personal or biometric data. Cardiac output, mean arterial pressure, systemic vascular resistance, pulmonary vascular resistance, cardiac index, stroke volume index, systemic vascular resistance index, pulmonary vascular resistance index, and left ventricular stroke work index use published textbook examples, not personal measurements.
 
 Published reference sources below are the ones already cited in `Ty_AI_Cluster_COMPLETE/starter-kit/README.md` or the matching kit tests. Do not invent a source.
 
@@ -68,8 +68,11 @@ Published reference sources below are the ones already cited in `Ty_AI_Cluster_C
 | Pulmonary vascular resistance | `tycluster/pulmonary_vascular_resistance.py` | Beachey, *Respiratory Care Anatomy and Physiology*, Chapter 6. Des Jardins, *Cardiopulmonary Anatomy and Physiology*, Chapter 15. OpenStax, *Anatomy and Physiology 2e*, section 20.2. Klabunde, *CV Pharmacology*. Medscape, *Cardiac Formulas*. StatPearls, *Physiology, Pulmonary Vascular Resistance*. McGraw Hill, *Critical Care*, Chapter 114. |
 | Cardiac index | `tycluster/cardiac_index.py` | Lemone and Burke, *Medical-Surgical Nursing*, Chapter 29. Community College of Philadelphia hemodynamic notes, Section Four. UT Health San Antonio, *Left and Right Ventricular Systolic Function*. Guyton and Hall, *Textbook of Medical Physiology*, Chapter 20. OpenStax, *Clinical Nursing Skills*, section 18.2. OpenStax, *Fundamentals of Nursing*, section 19.2. Medscape, *Cardiac Formulas*. Klabunde, *CV Physiology*. |
 | Stroke volume index | `tycluster/stroke_volume_index.py` | Smith, *USCOM – What the numbers mean*. McGee, *Quick Guide to Cardiopulmonary Care*, 5th edition. BD, *Normal Hemodynamic Parameters and Laboratory Values*. Yale School of Medicine PICU hemodynamic table. Sramek, *Hemodynamic Management*. Am J Cardiovasc Dis, right heart catheterization review. Deranged Physiology, derived values from cardiac output measurement devices. UT Health San Antonio, *Left and Right Ventricular Systolic Function*. Classroom hemodynamic calculations published in respiratory-care course reviews. |
+| Systemic vascular resistance index | `tycluster/systemic_vascular_resistance_index.py` | NeoCardio Lab, *Physiology Definitions*. ICU Room / icupearls.org archive of 12 October 2007. CalcEngines, *Systemic Vascular Resistance calculator*. BD, *Normal Hemodynamic Parameters and Laboratory Values*. McGee, *Quick Guide to Cardiopulmonary Care*, 5th edition. LiDCO, *Normal Hemodynamic Parameters*. Deranged Physiology. Am J Cardiovasc Dis. Yale School of Medicine. |
+| Pulmonary vascular resistance index | `tycluster/pulmonary_vascular_resistance_index.py` | NeoCardio Lab, *Physiology Definitions*. Calculator Academy, *Pulmonary Vascular Resistance calculator*. CalcEngines, *Pulmonary Vascular Resistance calculator*. BD, *Normal Hemodynamic Parameters and Laboratory Values*. McGee, *Quick Guide to Cardiopulmonary Care*, 5th edition. LiDCO, *Normal Hemodynamic Parameters*. Deranged Physiology. Am J Cardiovasc Dis. Yale School of Medicine. Cardiovascular Diagnosis and Therapy. |
+| Left ventricular stroke work index | `tycluster/left_ventricular_stroke_work_index.py` | NMI Labs, *Left ventricular stroke work index*. Jentzer, Wiley, and Anavekar, *Echocardiographic left ventricular stroke work index*, PLOS ONE, educational sample. BD, *Normal Hemodynamic Parameters and Laboratory Values*. McGee, *Quick Guide to Cardiopulmonary Care*, 5th edition. LiDCO, *Normal Hemodynamic Parameters*. Deranged Physiology. Edwards HemoSphere calculated-parameter equations. Yale School of Medicine. Civetta, Taylor, and Kirby, *Critical Care*, 4th edition, Chapter 18. McGraw Hill, *Critical Care*, Chapter 114. |
 
-Next planned calculator: systemic vascular resistance index, one missing classroom physiology calculator. Confirm on `main` that it is still absent before implementing it. Tissue heat, cardiac output, mean arterial pressure, systemic vascular resistance, pulmonary vascular resistance, cardiac index, and stroke volume index are already on `main`. Systemic vascular resistance index uses published textbook mean-arterial-pressure, right-atrial-pressure, and cardiac-index examples, not personal measurements. Biometrics is not next: it would use only Ty's own consented local data, and no biometric extra exists in this repo yet.
+Left ventricular stroke work index is already on `main`. Confirm the next missing classroom physiology calculator on `main` before implementing it. Tissue heat, cardiac output, mean arterial pressure, systemic vascular resistance, pulmonary vascular resistance, cardiac index, stroke volume index, systemic vascular resistance index, pulmonary vascular resistance index, and left ventricular stroke work index are already on `main`. Left ventricular stroke work index uses published textbook stroke-volume-index, mean-arterial-pressure, and wedge-pressure examples, not personal measurements. Biometrics is not next: it would use only Ty's own consented local data, and no biometric extra exists in this repo yet.
 
 How a new AI, including Codex, Maren, and Grok Build, continues this loop:
 
@@ -83,6 +86,22 @@ How a new AI, including Codex, Maren, and Grok Build, continues this loop:
 8. Open one small software-only PR. Update onto latest `main`, keep both sides of conflicts, and rebuild zips from sources when the zip contents include the changed files.
 9. Update `docs/CONTINUITY_STATE.json` with the latest test count and the last merged PR, using the GitHub merge commit SHA. Keep `mocks_real` and `next_mock` unless `MOCKS.md` says otherwise.
 10. Merge only when every test passes, GitHub shows mergeable, and the diff is software-only. No Ty PC step, no category E work, and no real-world step.
+
+## Resilience and resources
+
+1. Durable state lives in git (`main`) plus `docs/CONTINUITY_STATE.json`. It never lives only in a VM or in memory.
+2. After an interruption, resume from the last merged PR and the state file, then redo unfinished work idempotently.
+3. Keep PRs small and the suite fast. Avoid large binaries and datasets. Prefer stdlib or tiny deps so the kit still runs on a slow, low-storage PC. The suite enforces a modest size cap of 5 MiB per tracked or newly added file.
+4. Bigger compute is optional design only, and it stays off by default. No paid services, no new accounts, and no spending. Any money idea goes to Ty for an explicit yes.
+5. Honesty: redundancy makes loss very unlikely, but it cannot guarantee zero loss.
+
+The suite runs `tycluster.resilience.check_resilience` on every test pass. That check verifies:
+
+- `CONTINUITY_STATE.json` last-merged PR and mock statuses match `main` and `MOCKS.md`
+- no oversized files were added, using the 5 MiB cap stated in the test
+- no paid-service or secret config was introduced
+
+The scientist loop runs the same check every cycle. If it finds drift, it stops mock work and asks for a small software-only PR that restores the recorded state. Same auto-merge rules. No Ty PC step.
 
 ## Firm lines
 
