@@ -163,6 +163,8 @@ M-023: F026 records a local Owl3D settings checklist and before/after fixture ch
 
 M-023: F029 builds a local reflection demo from a fixture 360-degree environment map. `tycluster.wish_reflect` cites the Netpbm PPM format, OpenStax on the law of reflection, the equirectangular projection, NIST JRES 122.025, and Greene 1986. A 30-degree incidence reflects at 30 degrees. Privacy skips alignment with the surroundings map. It does not capture real surroundings, does not change a display, and does not claim that a screen can show what is physically behind real objects. The report stays unfinished. Mock output does not mark the wish done. This kit change does not touch tysbox.
 
+M-023: F030 records a cited study of how an ordinary sink faucet works. `tycluster.wish_reverse` cites Chikofsky and Cross 1990, the New Mexico Office of the State Engineer faucet description, and the EPA WaterSense lavatory-faucet specification. Reverse engineering here means examining an ordinary object and naming its parts. It does not reverse engineer software, does not decompile, and does not bypass security. The report stays unfinished. Mock output does not mark the wish done. This kit change does not touch tysbox.
+
 ## Work-unit schema (short)
 
 Required fields: schema, schema_version, id, parent_wish {id, text}, goal, inputs, status, assigned_worker, checkpoints [{at, step, note}], outputs, verification, next_step, acceptance, rubric {pass_threshold, criteria [{id, type, weight, must_pass}]}.
