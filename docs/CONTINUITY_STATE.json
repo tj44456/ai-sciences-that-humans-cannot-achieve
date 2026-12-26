@@ -25,11 +25,11 @@
     "M-037"
   ],
   "next_mock": "M-023",
-  "latest_test_count": 384,
+  "latest_test_count": 387,
   "last_merged_pr": {
-    "number": 74,
-    "title": "Make M-023 F009 keep a local two-week YouTube reminder",
-    "url": "https://github.com/tj44456/ai-sciences-that-humans-cannot-achieve/pull/74",
-    "merge_commit": "2709312423e20d97a13716e259b2ae78381ee823"
+    "number": 75,
+    "title": "Make M-023 F010 check local display and graphics settings",
+    "url": "https://github.com/tj44456/ai-sciences-that-humans-cannot-achieve/pull/75",
+    "merge_commit": "e0881c80eed53e1515a924261beb6658c0b3ad60"
   }
 }

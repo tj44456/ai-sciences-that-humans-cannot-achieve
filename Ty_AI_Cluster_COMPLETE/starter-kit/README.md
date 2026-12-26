@@ -141,6 +141,8 @@ M-023: F009 keeps a local two-week reminder for three YouTube pages. `tycluster.
 
 M-023: F010 checks local display and graphics settings against a fixture. `tycluster.wish_display` compares HDR mode, DirectX version, and texture filtering. It cites ITU-R BT.2100-3 and the Direct3D 12 programming guide. It does not change a display and does not claim that HDR looks like real light. The report stays unfinished. Mock output does not mark the wish done. This kit change does not touch tysbox.
 
+M-023: F011 runs a local learn-plan-test-correct-act goal loop. `tycluster.wish_goal` reads a local knowledge file, saves a checkpoint, and can resume. Real-world action waits for Ty. 'Forever' is a resumable checkpoint, not endless running. The report stays unfinished. Mock output does not mark the wish done. This kit change does not touch tysbox.
+
 ## Work-unit schema (short)
 
 Required fields: schema, schema_version, id, parent_wish {id, text}, goal, inputs, status, assigned_worker, checkpoints [{at, step, note}], outputs, verification, next_step, acceptance, rubric {pass_threshold, criteria [{id, type, weight, must_pass}]}.
