@@ -276,6 +276,16 @@ Textbook check: Hendrix, *Applied Bioinformatics*, Chapter 1. The sequence `ATGG
 python3 -c "from tycluster.sequence_stats import gc_fraction, reverse_complement; print(gc_fraction('ATGGCGGGAAAATGA')); print(reverse_complement('ACGTACGTACGT'))"
 ```
 
+## Biostatistics mean and sample-variance calculator
+
+`tycluster/biostatistics.py` computes the sample mean `(sum of observations) / n` and the unbiased sample variance `sum((x_i - mean)^2) / (n - 1)` with `fractions.Fraction`. Results are labelled `computed` and are at most `simulated` on the evidence ladder. This is classroom biostatistics arithmetic on published plant measurements, not personal or biometric data, not medical advice, and it does not design proteins, molecules, pathogens, or organisms.
+
+Textbook check: OpenStax, *Introductory Statistics 2e*, section 13.3, Example 13.4, Tables 13.9 and 13.10. Bean-plant heights in inches: Tommy `24, 21, 23, 30, 23` has published sample mean `24.2` and sample variance `11.7`; Tara `25, 31, 23, 20, 28` has published sample mean `25.4` and sample variance `18.3`; Nick `23, 27, 22, 30, 20` has published sample mean `24.4` and sample variance `16.3`. Those published one-decimal values match the exact fractions. The kit tests check the exact fractions and accept the published decimals within `1e-12`.
+
+```
+python3 -c "from tycluster.biostatistics import summarize; print(summarize([24, 21, 23, 30, 23]))"
+```
+
 ## Local wish planner
 
 `tycluster/planner.py` turns a wish into 1-6 small goals with acceptance criteria and keeps the wish text exactly. If no model is available, it falls back to the rule-based splitter in `scheduler.py`. Using a model on tysbox still waits for Ty.
