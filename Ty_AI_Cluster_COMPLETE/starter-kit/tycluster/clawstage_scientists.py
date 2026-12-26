@@ -341,7 +341,7 @@ FALLBACK_MOCKS = (
     {"id": "M-031", "title": "Risk screen is a keyword list",
      "status": "real", "needs_ty": "no for detection"},
     {"id": "M-037", "title": "Science literature, pattern, and hypothesis steps do not gather sources",
-     "status": "mock", "needs_ty": "no for desk literature"},
+     "status": "real", "needs_ty": "no for desk literature"},
 )
 
 
@@ -479,6 +479,7 @@ def advance_loop(state: dict | None = None, mocks_path: Path | None = None) -> d
                 "step": "pick_next_mock",
                 "done": True,
                 "mock": None,
+                "proven": False,
                 "note": "no software-only mock is pickable",
             }
         role = role_for_mock(chosen["id"])

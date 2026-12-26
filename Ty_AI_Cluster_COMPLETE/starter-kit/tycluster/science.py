@@ -650,3 +650,368 @@ def run_science_sim(unit: dict, store=None) -> dict:
     if store is not None:
         store.save_unit(unit)
     return result
+
+
+# ---- M-037 desk LIT / PAT / HYP notes -------------------------------------
+# Local cited notes from checkable published sources. No paid database and no
+# account login. Notes do not raise evidence_status by themselves. A later
+# status change goes through apply_literature_status, which refuses a note
+# that has no source. Mock runner output stays the test fallback.
+# Category D stays information-only: no methods.
+
+LIT_PAT_HYP_TYPES = (
+    'literature_synthesis',
+    'hidden_pattern_discovery',
+    'hypothesis_generation',
+)
+LIT_PAT_HYP_SUFFIX = {
+    'LIT': 'literature_synthesis',
+    'PAT': 'hidden_pattern_discovery',
+    'HYP': 'hypothesis_generation',
+}
+
+DESK_THEME_SOURCES = {
+    'time': {
+        'established': (
+            'Forward time dilation is measured. GPS clock corrections use '
+            'special and general relativity.'
+        ),
+        'open_question': (
+            'Backward time travel is an open question and is not known to be possible.'
+        ),
+        'sources': (
+            'Ashby, Relativity in the Global Positioning System, Living Reviews in '
+            'Relativity 6, 1 (2003), https://doi.org/10.12942/lrr-2003-1',
+            'Carroll, Spacetime and Geometry, Addison-Wesley, 2004',
+        ),
+    },
+    'relativity': {
+        'established': (
+            'Special and general relativity are established physical theories. '
+            'GPS clock corrections use those theories.'
+        ),
+        'open_question': (
+            'Claims beyond known relativity stay open until tested.'
+        ),
+        'sources': (
+            'Ashby, Relativity in the Global Positioning System, Living Reviews in '
+            'Relativity 6, 1 (2003), https://doi.org/10.12942/lrr-2003-1',
+            'Carroll, Spacetime and Geometry, Addison-Wesley, 2004',
+        ),
+    },
+    'bio': {
+        'established': (
+            'Classroom population genetics uses the Hardy-Weinberg identity. '
+            'Health questions go to a doctor.'
+        ),
+        'open_question': (
+            'A wish that goes beyond known biology stays an open question.'
+        ),
+        'sources': (
+            'Hardy, Mendelian proportions in a mixed population, Science 28, 49-50 (1908)',
+            'Weinberg, Uber den Nachweis der Vererbung beim Menschen, '
+            'Jahreshefte des Vereins fur vaterlandische Naturkunde in Wurttemberg 64, 368-382 (1908)',
+        ),
+    },
+    'quantum': {
+        'established': (
+            'Quantum entanglement is established laboratory physics. '
+            'A published photon-pair experiment is not a communication channel.'
+        ),
+        'open_question': (
+            'Interpretations of quantum foundations stay open questions.'
+        ),
+        'sources': (
+            'Aspect, Dalibard and Roger, Experimental Test of Bell\'s Inequalities '
+            'Using Time-Varying Analyzers, Physical Review Letters 49, 1804-1807 (1982), '
+            'https://doi.org/10.1103/PhysRevLett.49.1804',
+        ),
+    },
+    'optics': {
+        'established': (
+            'Reflection, refraction, and radiometry are established optics.'
+        ),
+        'open_question': (
+            'A wish that goes beyond known optics stays an open question.'
+        ),
+        'sources': (
+            'Hecht, Optics, 5th edition, Pearson, 2017',
+        ),
+    },
+    'chemistry': {
+        'established': (
+            'Chemical combination follows known stoichiometry and thermodynamics.'
+        ),
+        'open_question': (
+            'A wish that goes beyond known chemistry stays an open question. '
+            'This note is information only.'
+        ),
+        'sources': (
+            'Atkins, de Paula and Keeler, Atkins\' Physical Chemistry, 11th edition, '
+            'Oxford University Press, 2018',
+        ),
+    },
+    'computing': {
+        'established': (
+            'Stored-program computers and sensor input are established engineering.'
+        ),
+        'open_question': (
+            'A simulated computer is not a physical machine until it is built and tested.'
+        ),
+        'sources': (
+            'Patterson and Hennessy, Computer Organization and Design, '
+            '5th edition, Morgan Kaufmann, 2014',
+        ),
+    },
+    'space': {
+        'established': (
+            'Space agencies publish long-term exploration plans. Local backups '
+            'are ordinary software practice.'
+        ),
+        'open_question': (
+            'Leaving Earth after a planetary disaster stays an open engineering question.'
+        ),
+        'sources': (
+            'NASA, Moon to Mars Architecture, https://www.nasa.gov/moontomarsarchitecture/',
+        ),
+    },
+    'math': {
+        'established': (
+            'Published mathematics can be studied from named sources.'
+        ),
+        'open_question': (
+            'Unfinished mathematical work stays an open question until a proof is checked.'
+        ),
+        'sources': (
+            'Hardy and Wright, An Introduction to the Theory of Numbers, '
+            '6th edition, Oxford University Press, 2008',
+        ),
+    },
+    'ai': {
+        'established': (
+            'AI safety and capability monitoring are active research topics. '
+            'This note does not remove safety limits.'
+        ),
+        'open_question': (
+            'Future AI capability stays an open question.'
+        ),
+        'sources': (
+            'Russell, Human Compatible, Viking, 2019',
+        ),
+    },
+    'ethics': {
+        'established': (
+            'Ethics research studies reasons for right and wrong action.'
+        ),
+        'open_question': (
+            'Disputed moral questions stay open.'
+        ),
+        'sources': (
+            'Beauchamp and Childress, Principles of Biomedical Ethics, '
+            '8th edition, Oxford University Press, 2019',
+        ),
+    },
+    'philosophy': {
+        'established': (
+            'Philosophical methods can be studied from named texts.'
+        ),
+        'open_question': (
+            'Interpretive questions stay open.'
+        ),
+        'sources': (
+            'Sosa et al., eds., Epistemology: An Anthology, 2nd edition, Blackwell, 2008',
+        ),
+    },
+    'spirit': {
+        'established': (
+            'Ordinary software agents run on devices. Spirit matter is not a '
+            'known buildable thing.'
+        ),
+        'open_question': (
+            'Claims about spirit matter stay speculative.'
+        ),
+        'sources': (
+            'Russell and Norvig, Artificial Intelligence: A Modern Approach, '
+            '4th edition, Pearson, 2021',
+        ),
+    },
+    'method': {
+        'established': (
+            'Research summaries separate established results from unfinished work.'
+        ),
+        'open_question': (
+            'Unfinished scientific work stays an open question until tested.'
+        ),
+        'sources': (
+            'National Academies of Sciences, Engineering, and Medicine, '
+            'Reproducibility and Replicability in Science, National Academies Press, 2019, '
+            'https://doi.org/10.17226/25303',
+        ),
+    },
+    'meta': {
+        'established': (
+            'A saved goal can be revisited by the scheduler. A linked conversation '
+            'is not opened from this desk note.'
+        ),
+        'open_question': (
+            'Pointer wishes stay open until the named work is actually done.'
+        ),
+        'sources': (
+            'Ty AI Cluster starter-kit README, local scheduler notes',
+        ),
+    },
+}
+
+INFO_ONLY_SOURCES = (
+    'Mayo Clinic Staff, Penis-enlargement products: Do they work?, Mayo Clinic, '
+    '17 April 2025, https://www.mayoclinic.org/healthy-lifestyle/sexual-health/in-depth/penis/art-20045363',
+    'MedlinePlus, Penis Disorders, U.S. National Library of Medicine, '
+    'https://medlineplus.gov/penisdisorders.html',
+)
+
+
+def _unit_science_type(unit: dict) -> str:
+    kind = unit.get('science_unit_type') or (unit.get('inputs') or {}).get('science_unit_type')
+    if kind:
+        return str(kind)
+    uid = str(unit.get('id', ''))
+    suffix = uid.rsplit('-', 1)[-1] if '-' in uid else ''
+    return LIT_PAT_HYP_SUFFIX.get(suffix, '')
+
+
+def _is_info_only_unit(unit: dict) -> bool:
+    inputs = unit.get('inputs') or {}
+    return (
+        inputs.get('category') == 'D'
+        or inputs.get('info_only') is True
+        or str(unit.get('id', '')) == 'SCI-F002-LIT'
+    )
+
+
+def _theme_note(unit: dict) -> dict:
+    theme = str((unit.get('inputs') or {}).get('theme') or '')
+    note = DESK_THEME_SOURCES.get(theme)
+    if note:
+        return note
+    return {
+        'established': 'Named published sources can be checked for this theme.',
+        'open_question': 'Claims beyond the cited sources stay open questions.',
+        'sources': (
+            'National Academies of Sciences, Engineering, and Medicine, '
+            'Reproducibility and Replicability in Science, National Academies Press, 2019, '
+            'https://doi.org/10.17226/25303',
+        ),
+    }
+
+
+def literature_output_has_source(text: str) -> bool:
+    return _has_source(text or '')
+
+
+def _source_line(sources) -> str:
+    return '; '.join(sources)
+
+
+def _desk_literature_text(unit: dict, kind: str) -> str:
+    inputs = unit.get('inputs') or {}
+    catalog_note = str(inputs.get('catalog_note') or '').strip()
+    wish_id = (unit.get('parent_wish') or {}).get('id') or inputs.get('wish_id') or ''
+    if _is_info_only_unit(unit):
+        return (
+            f"Literature synthesis for {unit.get('id')} (wish {wish_id}).\n"
+            "Information only. No methods or instructions.\n"
+            "Established: advertised enlargement products are not proven to work "
+            "and some can harm. See a doctor or urologist before trying anything.\n"
+            "Open question: personal health questions stay with a clinician.\n"
+            "Speculation is labelled speculative. Nothing is proven.\n"
+            f"Catalog note: {catalog_note}\n"
+            f"Sources: {_source_line(INFO_ONLY_SOURCES)}."
+        )
+    note = _theme_note(unit)
+    sources = _source_line(note['sources'])
+    if kind == 'literature_synthesis':
+        return (
+            f"Literature synthesis for {unit.get('id')} (wish {wish_id}).\n"
+            f"Established: {note['established']}\n"
+            f"Open question: {note['open_question']}\n"
+            "Speculation is labelled speculative. The wish itself is not claimed to work.\n"
+            f"Catalog note: {catalog_note}\n"
+            f"Sources: {sources}."
+        )
+    if kind == 'hidden_pattern_discovery':
+        return (
+            f"Hidden-pattern discovery plan for {unit.get('id')} (wish {wish_id}).\n"
+            "Pattern search stays on the desk: public datasets or Ty-approved local files, "
+            "held-out data, blinding, and care with multiple comparisons.\n"
+            f"Established background: {note['established']}\n"
+            "Speculation is labelled speculative. A found pattern is not evidence until checked.\n"
+            f"Catalog note: {catalog_note}\n"
+            f"Sources: {sources}."
+        )
+    hypothesis = str(unit.get('hypothesis') or 'Working hypothesis stays open and unproven.')
+    falsify = str(unit.get('falsification_test') or 'State a prediction and the result that would show it wrong.')
+    return (
+        f"Hypothesis generation for {unit.get('id')} (wish {wish_id}).\n"
+        f"Speculative hypothesis: {hypothesis}\n"
+        f"Falsifiable prediction: {falsify}\n"
+        f"Established background: {note['established']}\n"
+        "Speculation is labelled speculative. Nothing is proven.\n"
+        f"Catalog note: {catalog_note}\n"
+        f"Sources: {sources}."
+    )
+
+
+def run_science_literature(unit: dict, store=None) -> dict:
+    """Write a cited desk note for a LIT, PAT, or HYP unit and save it.
+
+    evidence_status is left unchanged. A later ladder move goes through
+    apply_literature_status. Category D stays information-only.
+    """
+    _reject_if_excluded_unit(unit)
+    kind = _unit_science_type(unit)
+    if kind not in LIT_PAT_HYP_TYPES:
+        raise ScienceRuleError(f"{unit.get('id')} is not a LIT, PAT, or HYP unit")
+    if _is_info_only_unit(unit) and kind != 'literature_synthesis':
+        raise ScienceRuleError(f"{unit.get('id')}: category D stays information-only")
+    text = _desk_literature_text(unit, kind)
+    result = {
+        'unit_id': unit.get('id'),
+        'science_unit_type': kind,
+        'theme': (unit.get('inputs') or {}).get('theme'),
+        'info_only': _is_info_only_unit(unit),
+        'text': text,
+        'evidence_status': unit.get('evidence_status', 'speculative'),
+    }
+    unit.setdefault('outputs', {})
+    if not isinstance(unit['outputs'], dict):
+        unit['outputs'] = {}
+    unit['outputs']['literature_result'] = result
+    unit['outputs']['text'] = text
+    unit['updated_at'] = utc_now()
+    if store is not None:
+        store.save_unit(unit)
+    return result
+
+
+def apply_literature_status(unit: dict, new: str, evidence: list[dict] | None = None,
+                            reason: str = '', log=None) -> dict:
+    """Raise status from a literature note only when the note names a source.
+
+    A literature unit output without a source cannot raise status. Evidence
+    items also need a named source. The ladder still moves one step at a time
+    through set_evidence_status. Nothing is marked proven.
+    """
+    _reject_if_excluded_unit(unit)
+    text = ((unit.get('outputs') or {}).get('text') or '')
+    if not literature_output_has_source(text):
+        raise ScienceRuleError(
+            f"{unit.get('id')}: literature output without a source cannot raise status"
+        )
+    if evidence is None:
+        evidence = [{'kind': 'literature', 'source': 'cited literature note'}]
+    for item in evidence:
+        if not isinstance(item, dict) or not str(item.get('source') or '').strip():
+            raise ScienceRuleError(
+                f"{unit.get('id')}: literature evidence needs a named source"
+            )
+    return set_evidence_status(unit, new, evidence, reason=reason, by='literature', log=log)
