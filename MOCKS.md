@@ -88,12 +88,12 @@ This GitHub working copy still contains older snapshot files for some of those a
 
 ### M-007 Rule-based wish splitter stands in for a planner
 
-- **file/location:** `tycluster/scheduler.py` (`split_wish`)
-- **what it does now:** Splits on bullets, `;`, sentences, or comma/`and` lists. README says a model-based planner can replace this later.
+- **file/location:** `tycluster/planner.py` (`plan_wish`); `tycluster/scheduler.py` (`split_wish` fallback, `submit_wish`)
+- **what it does now:** `plan_wish` emits 1-6 small goals with acceptance criteria and keeps the wish text exactly. A model endpoint may propose goals. If no model is available, or the reply is unusable, the planner falls back to the rule-based splitter. `split_wish` stays as that fallback.
 - **what real means:** A planner (still allowed to fall back to the rule-based splitter) emits 1-6 small goals with acceptance criteria, and keeps the wish text exactly.
 - **acceptance tests needed:** Existing split tests still pass. New tests for planner output shape, schema compatibility, and fallback when no model is available.
 - **needs-Ty-approval:** no for local planner code; yes if it needs a model on tysbox
-- **status:** mock
+- **status:** real
 
 ### M-008 addresses_goal is keyword overlap
 
