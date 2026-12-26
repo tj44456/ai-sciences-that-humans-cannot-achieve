@@ -306,6 +306,16 @@ Textbook check: Lu, *Numerical ReciPy*, section 2A.1. Production `g = 50 nM/min`
 python3 -c "from tycluster.constitutive_expression import steady_state, euler_step; print(steady_state(50, '1/10')); print(euler_step(0, 4, '1/2', '1/10'))"
 ```
 
+## Biomechanics lever calculator
+
+`tycluster/lever.py` computes lever torque `torque = lever_arm * force * sin(theta)`, mechanical advantage `effort_arm / load_arm`, the effort that balances one load, the effort that balances two loads about one pivot, and the OpenStax elbow joint force `F_E = F_B - total_weight`. Values use `fractions.Fraction`. Results are labelled `computed` and are at most `simulated` on the evidence ladder. This is classroom biomechanics arithmetic for a simplified lever, not a lab measurement, not medical advice, not personal or biometric data, and it does not design proteins, molecules, pathogens, or organisms.
+
+Textbook check: OpenStax, *College Physics 2e*, section 9.6, Example 9.4. Biceps attachment `0.0400 m`, forearm centre of gravity `0.160 m`, load `0.380 m`, forearm `2.50 kg`, load `4.00 kg`, `g = 9.80 m/s^2`. The published biceps force is `470 N`. Combined weight is `63.7 N` and the published ratio is `7.38`. The published elbow joint force is `407 N`. Exact arithmetic gives `470.4 N` and `406.7 N`. The kit tests accept the published forces within `0.5 N` and the published ratio within `0.005`. A second check uses Body Physics 2.0, Body Levers: effort arm `1.5 in`, load arm `13.0 in`, load `50 lb`. The published biceps tension is `433 lb`. The kit test accepts that reference within `0.5 lb`.
+
+```
+python3 -c "from tycluster.lever import two_load_effort, weight_from_mass; wa = weight_from_mass('5/2')['weight']; wb = weight_from_mass(4)['weight']; print(two_load_effort('1/25', '4/25', wa, '19/50', wb))"
+```
+
 ## Local wish planner
 
 `tycluster/planner.py` turns a wish into 1-6 small goals with acceptance criteria and keeps the wish text exactly. If no model is available, it falls back to the rule-based splitter in `scheduler.py`. Using a model on tysbox still waits for Ty.
