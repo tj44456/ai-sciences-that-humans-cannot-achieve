@@ -18,11 +18,11 @@
     "M-033"
   ],
   "next_mock": "M-037",
-  "latest_test_count": 225,
+  "latest_test_count": 231,
   "last_merged_pr": {
-    "number": 30,
-    "title": "Add continuity handoff files and MOCKS.md agreement test",
-    "url": "https://github.com/tj44456/ai-sciences-that-humans-cannot-achieve/pull/30",
-    "merge_commit": "153a958db26b85de7606c037f332035affbd9649"
+    "number": 29,
+    "title": "Add biomechanics lever calculator",
+    "url": "https://github.com/tj44456/ai-sciences-that-humans-cannot-achieve/pull/29",
+    "merge_commit": "6dc212f5f9a282b836997833d6262358d5fb93f9"
   }
 }
