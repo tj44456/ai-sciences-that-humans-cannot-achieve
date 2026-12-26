@@ -13,15 +13,16 @@
     "M-026",
     "M-027",
     "M-030",
+    "M-031",
     "M-032",
     "M-033"
   ],
-  "next_mock": "M-031",
-  "latest_test_count": 226,
+  "next_mock": "M-037",
+  "latest_test_count": 231,
   "last_merged_pr": {
     "number": 29,
     "title": "Add biomechanics lever calculator",
     "url": "https://github.com/tj44456/ai-sciences-that-humans-cannot-achieve/pull/29",
-    "merge_commit": "12d09e0dc061102f328e6c4ce812d012f1109ab9"
+    "merge_commit": "6dc212f5f9a282b836997833d6262358d5fb93f9"
   }
 }

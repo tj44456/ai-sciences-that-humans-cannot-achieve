@@ -305,11 +305,11 @@ This GitHub working copy still contains older snapshot files for some of those a
 ### M-031 Risk screen is a keyword list
 
 - **file/location:** `tycluster/approval.py` (`RISK_PATTERNS`, `detect_risk`)
-- **what it does now:** Flags send/buy/delete/install/account/device wording. README: cautious but not complete; Ty stays the final gate. The kit never carries out the action.
+- **what it does now:** `detect_risk` uses a broader keyword screen. The original `RISK_PATTERNS` list stays as `detect_risk_mock`. README: cautious but not complete; Ty stays the final gate. The kit never carries out the action.
 - **what real means:** Broader detection is fine. The kit still never executes the action. Do not shrink the pattern list to make tests pass.
 - **acceptance tests needed:** Existing risk tests stay. New tests for missed phrasings if the list grows.
 - **needs-Ty-approval:** no for detection; yes before any real action
-- **status:** mock
+- **status:** real — broader detection flags missed send/spend/delete/settings/account/device phrasings. Original keyword list stays as fallback. The kit still never executes the action.
 
 ### M-032 CLI run-all only sees wish ids W-*
 

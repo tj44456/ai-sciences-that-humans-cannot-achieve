@@ -19,7 +19,7 @@ The earlier conversation already installed the cluster kit on tysbox at `F:\TyAI
    - still failing (default max 4 attempts) -> escalate to Ty ("held")
 6. **Merging rule.** The assemble unit runs only after every part passed (or Ty approved/rejected a risky part). If a part was escalated, the assembly is held and the report says "Not merged".
 7. **Scoreboard.** scoreboard.json keeps grades and pass rate per worker. Weak workers (below 50% after 3+ grades) are skipped for normal units while a stronger worker exists, so they get fewer or easier units.
-8. **Approval gate.** Units whose goal looks risky (send/post, buy/pay, delete, install/settings, passwords/accounts, devices) stop at "awaiting_approval" and write a request in approvals/. Ty approves or rejects. The kit never carries out the action.
+8. **Approval gate.** Units whose goal looks risky (send/post/text, buy/pay/wire, delete/trash, install/settings/reboot, passwords/accounts, devices/webcam) stop at "awaiting_approval" and write a request in approvals/. Ty approves or rejects. The kit never carries out the action.
 9. **Append-only log.** logs/events.jsonl records every assignment, claim, result, grade, retry, escalation and approval.
 10. **Crash-safe resume.** Unit files are written atomically. If a worker dies, its lock is left behind; the next run sees the process is gone, moves the stale lock to locks/stale/ (nothing is deleted) and puts the unit back to "ready" with its checkpoints kept.
 11. **Making the grade.** See section 4-7 above: rubric, threshold, must-pass safety checks, failure ladder, merge rule, scoreboard.
@@ -117,7 +117,7 @@ See examples/example_unit.json for a filled-in unit.
 - The planner emits 1-6 goals with acceptance criteria. If no model is available, it falls back to the rule-based splitter.
 - Mock mode returns placeholder text; it proves the pipeline, not answer quality.
 - Each worker uses the endpoint recorded for that worker. A recorded `mock` endpoint uses the run fallback (still mock unless a local server is passed). Mixed mock and localhost endpoints are allowed. Mock stays the test fallback.
-- The keyword risk screen is cautious but not complete; Ty's judgement stays the final gate.
+- The risk screen is broader than the original keyword list and still not complete; Ty's judgement stays the final gate. The original keyword list stays as the test fallback. The kit never carries out the action.
 - Cross-check agreement keeps the word-overlap measure and also requires matching numbers and labelled claims.
 
 
