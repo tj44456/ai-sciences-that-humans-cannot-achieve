@@ -133,12 +133,12 @@ This GitHub working copy still contains older snapshot files for some of those a
 
 ### M-012 Science units are graded on the string MOCK OUTPUT
 
-- **file/location:** all 1,233 files in `wishes/science/SCI-*.json`
-- **what it does now:** Same mock contract as M-011. Science units can "verify" in mock mode without literature, simulation, or evidence-ladder work.
+- **file/location:** `tycluster/grader.py`; `tycluster/science.py` (`science_content_check`); `wishes/science/SCI-*.json`
+- **what it does now:** Mock outputs still use the `MOCK OUTPUT` contract, so mock science runs stay green. Real outputs are graded on the science acceptance lines: a named source, an evidence-ladder label or `speculative`, and a step-specific note (simulation, prediction, and so on). Mock text is never treated as evidence. Prepared unit files still list the mock contract for the test fallback.
 - **what real means:** Science units expect real step outputs (sources, labelled speculation, simulation notes) and still never treat mock text as evidence.
 - **acceptance tests needed:** Existing science validity and mock-run tests still pass. New tests that a mock run cannot raise `evidence_status`, and that real-mode rubrics check science acceptance lines.
 - **needs-Ty-approval:** no
-- **status:** mock
+- **status:** real
 
 ### M-013 Parked re-check unit expects MOCK OUTPUT
 
