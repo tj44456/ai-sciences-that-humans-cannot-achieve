@@ -36,9 +36,18 @@ KEEP_FALLBACK_IDS = frozenset({"M-017", "M-018", "M-019"})
 
 # Software change itself waits for Ty, a Windows run, or a blocked path.
 NEEDS_TY_OR_BLOCKED_IDS = frozenset({
-    "M-001", "M-002", "M-003", "M-004", "M-009", "M-015",
-    "M-020", "M-021", "M-022", "M-023", "M-025", "M-028",
-    "M-029", "M-033", "M-034", "M-035", "M-036", "M-038", "M-039",
+    "M-015", "M-020", "M-022", "M-028", "M-029", "M-033",
+    "M-034", "M-038", "M-039",
+})
+
+# Parked or keep-as-mock items stay out of the software-only pick.
+STAY_MOCK_IDS = frozenset({"M-013", "M-015"})
+
+# needs-Ty here is about tysbox, a live model, or a later approval.
+# The GitHub software change and fixture tests can still proceed.
+SOFTWARE_OK_DESPITE_TY_IDS = frozenset({
+    "M-002", "M-003", "M-004", "M-009", "M-021",
+    "M-023", "M-025", "M-035", "M-036",
 })
 
 EXTRAS = (
@@ -332,6 +341,8 @@ def extras_for_mock(mock_id: str) -> list[dict]:
 FALLBACK_MOCKS = (
     {"id": "M-001", "title": "Mock model endpoint",
      "status": "real", "needs_ty": "yes, before any new real model run on tysbox"},
+    {"id": "M-004", "title": "add-worker defaults to mock",
+     "status": "real", "needs_ty": "yes for cloud workers; local add on tysbox also waits for Ty"},
     {"id": "M-007", "title": "Rule-based wish splitter stands in for a planner",
      "status": "real", "needs_ty": "no for local planner code"},
     {"id": "M-012", "title": "Science units are graded on the string MOCK OUTPUT",
@@ -416,12 +427,12 @@ def mock_label(entry: dict) -> str:
 
 def is_software_pickable(entry: dict) -> bool:
     mock_id = entry["id"]
-    if mock_id in KEEP_FALLBACK_IDS or mock_id in NEEDS_TY_OR_BLOCKED_IDS:
+    if mock_id in KEEP_FALLBACK_IDS or mock_id in NEEDS_TY_OR_BLOCKED_IDS or mock_id in STAY_MOCK_IDS:
         return False
     if _status_kind(entry.get("status", "")) != "mock":
         return False
     needs = (entry.get("needs_ty") or "").lower()
-    if needs.startswith("yes"):
+    if needs.startswith("yes") and mock_id not in SOFTWARE_OK_DESPITE_TY_IDS:
         return False
     return True
 

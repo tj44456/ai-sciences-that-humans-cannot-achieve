@@ -1,6 +1,7 @@
 {
   "mocks_real": [
     "M-001",
+    "M-004",
     "M-005",
     "M-006",
     "M-007",
@@ -19,12 +20,12 @@
     "M-033",
     "M-037"
   ],
-  "next_mock": null,
-  "latest_test_count": 283,
+  "next_mock": "M-002",
+  "latest_test_count": 287,
   "last_merged_pr": {
-    "number": 39,
-    "title": "Add cardiac index calculator",
-    "url": "https://github.com/tj44456/ai-sciences-that-humans-cannot-achieve/pull/39",
-    "merge_commit": "826a5867cc89c65bbadeacba9fe18dca60ca3d35"
+    "number": 40,
+    "title": "Make M-004 real with a localhost openai_compatible worker fixture",
+    "url": "https://github.com/tj44456/ai-sciences-that-humans-cannot-achieve/pull/40",
+    "merge_commit": "44f6f287f39ff53e5b96af3ca5b1547e6004d81a"
   }
 }

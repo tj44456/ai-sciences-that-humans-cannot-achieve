@@ -124,16 +124,39 @@ class Standards:
         return raised
 
 
-def add_worker(home, name: str, endpoint: str = "mock", location: str = "local", log=None) -> dict:
+def add_worker(home, name: str, endpoint: str = "mock", location: str = "local", log=None,
+               base_url: str | None = None, model: str | None = None,
+               api_key_env: str | None = None) -> dict:
     """Scale out: register another worker/model endpoint without redesign.
 
-    Cloud workers are recorded as needing Ty's approval before they are used.
+    The default endpoint stays mock. A local openai_compatible worker can record
+    its own localhost base_url and model. Cloud workers are recorded as needing
+    Ty's approval before they are used. This function writes only the given home
+    folder; it does not change workers on tysbox.
     """
     path = home / "workers.json"
     data = read_json(path)
     if any(w["name"] == name for w in data["workers"]):
         return {"added": False, "reason": "already registered"}
-    entry = {"name": name, "role": "worker", "endpoint": endpoint, "location": location,
+    recorded = endpoint
+    if endpoint == "openai_compatible" and (base_url or model):
+        if not base_url or not model:
+            return {"added": False, "reason": "openai_compatible needs base_url and model"}
+        from .endpoints import EndpointError, OpenAICompatibleEndpoint
+        try:
+            OpenAICompatibleEndpoint(base_url, model, api_key_env=api_key_env)
+        except EndpointError as exc:
+            return {"added": False, "reason": str(exc)}
+        recorded = {
+            "kind": "openai_compatible",
+            "base_url": base_url,
+            "model": model,
+        }
+        if api_key_env:
+            recorded["api_key_env"] = api_key_env
+    elif endpoint not in ("mock", "openai_compatible"):
+        return {"added": False, "reason": f"unknown endpoint kind: {endpoint}"}
+    entry = {"name": name, "role": "worker", "endpoint": recorded, "location": location,
              "requires_approval": location != "local", "enabled": location == "local"}
     data["workers"].append(entry)
     atomic_write_json(path, data)

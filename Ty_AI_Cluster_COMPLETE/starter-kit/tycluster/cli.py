@@ -107,7 +107,9 @@ def main(argv: list[str] | None = None) -> int:
         if not a.name:
             print("--name is required", file=sys.stderr)
             return 2
-        print(json.dumps(add_worker(store.home, a.name, a.endpoint, a.location, log), indent=2))
+        print(json.dumps(add_worker(store.home, a.name, a.endpoint, a.location, log,
+                                    base_url=a.base_url, model=a.model,
+                                    api_key_env=a.api_key_env), indent=2))
         return 0
 
     if a.command == "self-review":
