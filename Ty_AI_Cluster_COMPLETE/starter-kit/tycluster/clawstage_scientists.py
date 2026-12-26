@@ -341,6 +341,8 @@ def extras_for_mock(mock_id: str) -> list[dict]:
 FALLBACK_MOCKS = (
     {"id": "M-001", "title": "Mock model endpoint",
      "status": "real", "needs_ty": "yes, before any new real model run on tysbox"},
+    {"id": "M-002", "title": "CLI defaults to the mock endpoint",
+     "status": "real", "needs_ty": "yes, to point the default at a model on tysbox"},
     {"id": "M-004", "title": "add-worker defaults to mock",
      "status": "real", "needs_ty": "yes for cloud workers; local add on tysbox also waits for Ty"},
     {"id": "M-007", "title": "Rule-based wish splitter stands in for a planner",

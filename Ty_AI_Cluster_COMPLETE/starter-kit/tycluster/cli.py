@@ -4,6 +4,8 @@ Examples (run from the starter-kit folder):
   python -m tycluster init    --home ./cluster_home
   python -m tycluster submit  --home ./cluster_home --wish "Plan a garden with a layout, a plant list and a watering schedule"
   python -m tycluster run     --home ./cluster_home --wish-id W-xxxx --endpoint mock --parallel 1
+  # If cluster_home/local_endpoint.json is present, omit --endpoint to use that localhost config.
+  # --endpoint mock still selects mock. With no config file, the default stays mock.
   python -m tycluster status  --home ./cluster_home
   python -m tycluster approvals --home ./cluster_home
   python -m tycluster approve --home ./cluster_home --approval-id A-xxxx
@@ -20,7 +22,7 @@ import json
 import sys
 
 from .approval import ApprovalGate
-from .endpoints import make_endpoint
+from .endpoints import EndpointError, make_endpoint, resolve_cli_run_endpoint
 from .eventlog import EventLog
 from .runner import Runner
 from .store import Store
@@ -35,7 +37,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--wish-id", help="wish id (run/status)")
     p.add_argument("--parallel", default="auto",
                    help="'auto' (default: resource plan, 1-2 on tysbox today), or a whole number; 1 = Slow mode")
-    p.add_argument("--endpoint", default="mock", choices=["mock", "openai_compatible"])
+    p.add_argument("--endpoint", default=None, choices=["mock", "openai_compatible"],
+                   help="mock, or openai_compatible. Omitted: use local_endpoint.json when present, else mock")
     p.add_argument("--base-url", help="e.g. http://127.0.0.1:1235/v1")
     p.add_argument("--model", help="model name as the local server lists it")
     p.add_argument("--api-key-env", help="NAME of an environment variable holding a local key (never the key itself)")
@@ -65,7 +68,13 @@ def main(argv: list[str] | None = None) -> int:
 
     if a.command == "run":
         wishes = [a.wish_id] if a.wish_id else [w["id"] for w in store.wishes()]
-        endpoint = make_endpoint(a.endpoint, a.base_url, a.model, a.api_key_env)
+        try:
+            endpoint = resolve_cli_run_endpoint(
+                a.endpoint, a.base_url, a.model, a.api_key_env, home=store.home
+            )
+        except EndpointError as exc:
+            print(str(exc), file=sys.stderr)
+            return 2
         if a.parallel == "auto":
             parallel = None
         else:
@@ -107,7 +116,7 @@ def main(argv: list[str] | None = None) -> int:
         if not a.name:
             print("--name is required", file=sys.stderr)
             return 2
-        print(json.dumps(add_worker(store.home, a.name, a.endpoint, a.location, log,
+        print(json.dumps(add_worker(store.home, a.name, a.endpoint or "mock", a.location, log,
                                     base_url=a.base_url, model=a.model,
                                     api_key_env=a.api_key_env), indent=2))
         return 0

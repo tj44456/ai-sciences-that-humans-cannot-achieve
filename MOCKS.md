@@ -44,11 +44,11 @@ This GitHub working copy still contains older snapshot files for some of those a
 ### M-002 CLI defaults to the mock endpoint
 
 - **file/location:** `tycluster/cli.py` (`--endpoint` default `"mock"`)
-- **what it does now:** `python -m tycluster run` uses mock unless the caller passes `--endpoint openai_compatible` plus `--base-url` and `--model`.
+- **what it does now:** `python -m tycluster run` still uses mock when no local endpoint is configured. If `local_endpoint.json` is present in the home folder, an omitted `--endpoint` selects that configured localhost endpoint. `--endpoint mock` still selects mock. Tests cover that path with a recorded localhost fixture. Pointing the default at a model on tysbox still waits for Ty.
 - **what real means:** After a local model is configured, a documented real default can be used. Mock remains a explicit choice for tests.
 - **acceptance tests needed:** CLI mock roundtrip still passes. New test that a configured local endpoint is selected when present, and that mock is still selectable.
 - **needs-Ty-approval:** yes, to point the default at a model on tysbox
-- **status:** mock
+- **status:** real — a configured localhost endpoint can be selected when present. Mock stays selectable and stays the default when nothing is configured. Pointing the tysbox default at a live model still waits for Ty.
 
 ### M-003 Default workers are mock workers
 

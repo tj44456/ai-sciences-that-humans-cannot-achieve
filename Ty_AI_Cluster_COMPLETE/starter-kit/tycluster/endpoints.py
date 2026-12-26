@@ -17,6 +17,7 @@ from __future__ import annotations
 import json
 import os
 import urllib.request
+from pathlib import Path
 from urllib.parse import urlparse
 
 
@@ -103,6 +104,60 @@ def make_endpoint(kind: str, base_url: str | None = None, model: str | None = No
             raise EndpointError("openai_compatible needs --base-url and --model")
         return OpenAICompatibleEndpoint(base_url, model, api_key_env=api_key_env)
     raise EndpointError(f"unknown endpoint kind: {kind}")
+
+
+CONFIGURED_ENDPOINT_FILE = "local_endpoint.json"
+
+
+def load_configured_endpoint(home):
+    """Return the home-folder local endpoint, or None when none is configured.
+
+    The file is optional. Mock stays the default when the file is absent.
+    This reads only the given home folder. It does not change tysbox.
+    """
+    path = Path(home) / CONFIGURED_ENDPOINT_FILE
+    if not path.is_file():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise EndpointError(f"could not read {CONFIGURED_ENDPOINT_FILE}: {exc}") from exc
+    if not isinstance(data, dict):
+        raise EndpointError(f"{CONFIGURED_ENDPOINT_FILE} must be a JSON object")
+    kind = str(data.get("kind") or data.get("endpoint") or "mock")
+    if kind == "mock":
+        return MockEndpoint()
+    if kind == "openai_compatible":
+        base_url = data.get("base_url")
+        model = data.get("model")
+        if not base_url or not model:
+            raise EndpointError(
+                f"{CONFIGURED_ENDPOINT_FILE} needs base_url and model for openai_compatible"
+            )
+        return OpenAICompatibleEndpoint(base_url, model, api_key_env=data.get("api_key_env"))
+    raise EndpointError(f"unknown configured endpoint kind: {kind}")
+
+
+def resolve_cli_run_endpoint(kind: str | None, base_url: str | None = None,
+                             model: str | None = None, api_key_env: str | None = None,
+                             home=None):
+    """Pick the CLI run endpoint.
+
+    `--endpoint mock` always selects mock. An omitted `--endpoint` uses a
+    configured local endpoint when `local_endpoint.json` is present, otherwise
+    mock. Pointing the tysbox default at a live model still waits for Ty.
+    """
+    if kind == "mock":
+        return MockEndpoint()
+    if kind == "openai_compatible":
+        return make_endpoint(kind, base_url, model, api_key_env)
+    if kind not in (None, ""):
+        raise EndpointError(f"unknown endpoint kind: {kind}")
+    if home is not None:
+        configured = load_configured_endpoint(home)
+        if configured is not None:
+            return configured
+    return MockEndpoint()
 
 
 def _record_kind(record: dict | None) -> str:
