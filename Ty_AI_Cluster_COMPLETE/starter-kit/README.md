@@ -117,6 +117,8 @@ M-023: F185 splits one calculation into many small pieces. `tycluster.wish_split
 
 M-023: F162 checks a proposed solution. `tycluster.wish_solution.check_proposed_solution` requires conditions, implementation steps, verification criteria, failure detection, and feedback. The report stays unfinished. Mock output does not mark the wish done. This kit change does not touch tysbox.
 
+M-023: F230 keeps a watched file in its place. `tycluster.wish_presence` records a SHA-256 checksum, keeps a backup copy, and checks presence. Tests use a small fixture. Restore waits for Ty's approval. The report stays unfinished. Mock output does not mark the wish done. This kit change does not read or write the MultiPortForwarder ISO on tysbox.
+
 ## Work-unit schema (short)
 
 Required fields: schema, schema_version, id, parent_wish {id, text}, goal, inputs, status, assigned_worker, checkpoints [{at, step, note}], outputs, verification, next_step, acceptance, rubric {pass_threshold, criteria [{id, type, weight, must_pass}]}.
