@@ -28,3 +28,5 @@ The earlier conversation already installed the cluster kit on tysbox at `F:\TyAI
 ## For AI agents
 
 Read [AGENTS.md](AGENTS.md) and [MOCKS.md](MOCKS.md) before changing this project.
+
+The software-only scientist-role map and mock-to-real loop are in [docs/CLAWSTAGE_AUTOMATED_SCIENTISTS.md](docs/CLAWSTAGE_AUTOMATED_SCIENTISTS.md).
