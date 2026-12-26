@@ -18,11 +18,11 @@
     "M-033"
   ],
   "next_mock": "M-037",
-  "latest_test_count": 231,
+  "latest_test_count": 238,
   "last_merged_pr": {
-    "number": 29,
-    "title": "Add biomechanics lever calculator",
-    "url": "https://github.com/tj44456/ai-sciences-that-humans-cannot-achieve/pull/29",
-    "merge_commit": "31f02033c421e70c41e060f41c75c148e983e5a2"
+    "number": 32,
+    "title": "Add life-science continuity section",
+    "url": "https://github.com/tj44456/ai-sciences-that-humans-cannot-achieve/pull/32",
+    "merge_commit": "1ac7d941f138da7e351c6f8beb922562c0fd400f"
   }
 }
