@@ -25,11 +25,11 @@
     "M-037"
   ],
   "next_mock": "M-023",
-  "latest_test_count": 375,
+  "latest_test_count": 378,
   "last_merged_pr": {
-    "number": 71,
-    "title": "Make M-023 F006 review claims against stated catalog wishes",
-    "url": "https://github.com/tj44456/ai-sciences-that-humans-cannot-achieve/pull/71",
-    "merge_commit": "84c271632a76b2234cd7e8809022de134b1fb919"
+    "number": 72,
+    "title": "Make M-023 F007 record a cited brain-inspired AI research summary",
+    "url": "https://github.com/tj44456/ai-sciences-that-humans-cannot-achieve/pull/72",
+    "merge_commit": "d691c4546592c653fd8f81facddb11d5f5cdd370"
   }
 }
