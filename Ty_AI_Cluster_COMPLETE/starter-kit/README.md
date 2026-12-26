@@ -202,3 +202,13 @@ Textbook check: Kandel, Schwartz, and Jessell, *Principles of Neural Science*, C
 ```
 python3 -c "from tycluster.goldman import goldman_potential; print(goldman_potential(20, 400, 440, 50, 560, 52, p_k=1.0, p_na=0.04, p_cl=0.45))"
 ```
+
+## Fick diffusion and mean-squared-displacement calculator
+
+`tycluster/diffusion.py` computes Fick's first-law flux `J = -D * (C_right - C_left) / dx` and mean squared displacement `<r^2> = 2 n D t` for `n = 1, 2, or 3` dimensions. Results are labelled `computed` and are at most `simulated` on the evidence ladder. This is classroom biophysics arithmetic, not medical advice, and it does not design proteins, molecules, pathogens, or organisms.
+
+Textbook check: Berg, *Random Walks in Biology*, Chapter 1. A small molecule in water at room temperature has `D ≈ 10^-5 cm^2/s` and diffuses `10^-4 cm` (bacterium width) in about half a millisecond. The kit test uses `t = x^2 / 2D = 5 × 10^-4 s`. A second check uses Goldenberg, *Physical Principles in Biology* notes, section 4.1: a 3 nm membrane with 50 mM and 5 mM and `D = 10^-10 m^2/s` gives flux `J = -1.5 mol/(m^2 s)`. The kit test uses `C_left = 5 mol/m^3` and `C_right = 50 mol/m^3` so the signed flux matches that published value.
+
+```
+python3 -c "from tycluster.diffusion import mean_squared_displacement, fick_flux; print(mean_squared_displacement(1e-5, 5e-4)); print(fick_flux(1e-10, 5, 50, 3e-9))"
+```
