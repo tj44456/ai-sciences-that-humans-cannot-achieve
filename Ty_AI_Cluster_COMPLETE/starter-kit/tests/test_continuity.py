@@ -154,6 +154,47 @@ class TestResilienceCheck(unittest.TestCase):
         self.assertIn("fix it in a pull request with tests", lowered)
         self.assertIn("category e stays excluded", lowered)
 
+    def test_catalog_wishes_directive_is_present(self):
+        required = (
+            "work together with the other ais, including as one of the ais maren works with",
+            "cause or help cause everything ty wanted in the catalog wishes",
+            "every wish, not only an example",
+            "literally in reality wherever that can be done",
+            "abliterated models may be used for calculation and compute",
+            "guided by non-abliterated ais",
+            "every abliterated output is checked by a non-abliterated ai and by tests",
+            "abliterated models get no extra permissions",
+            "same approval gates as anything else",
+            "untitled document.txt is not present in this repository",
+            "this change does not install or run an abliterated model",
+            "category e and excluded wishes stay out",
+            "no getting past other people's or services' security",
+            "no adult-content generation work",
+            "no writes to c: or ty's pc",
+            "no weakening safety checks or deleting tests",
+            "held wishes f004, f023, f151, f229, and f165 stay held",
+            "f004 stays unfinished",
+        )
+        docs = [
+            REPO_ROOT / "docs" / "CONTINUITY.md",
+            KIT.parent / "docs" / "CONTINUITY.md",
+            REPO_ROOT / "docs" / "CLAWSTAGE_AUTOMATED_SCIENTISTS.md",
+            KIT.parent / "docs" / "CLAWSTAGE_AUTOMATED_SCIENTISTS.md",
+        ]
+        for path in docs:
+            self.assertTrue(path.is_file(), f"{path} is missing")
+            text = path.read_text(encoding="utf-8").lower()
+            for phrase in required:
+                self.assertIn(phrase, text, f"{path} is missing {phrase!r}")
+        from tycluster.clawstage_scientists import CATALOG_WISHES_DIRECTIVE, registry_summary
+        summary = registry_summary()
+        self.assertEqual(summary["catalog_wishes_directive"], CATALOG_WISHES_DIRECTIVE)
+        lowered = CATALOG_WISHES_DIRECTIVE.lower()
+        self.assertIn("every wish, not only an example", lowered)
+        self.assertIn("abliterated models get no extra permissions", lowered)
+        self.assertIn("f004 stays unfinished", lowered)
+        self.assertIn("category e and excluded wishes stay out", lowered)
+
     def test_github_workflow_runs_the_full_suite(self):
         workflow = REPO_ROOT / ".github" / "workflows" / "tests.yml"
         self.assertTrue(workflow.is_file(), ".github/workflows/tests.yml is missing")

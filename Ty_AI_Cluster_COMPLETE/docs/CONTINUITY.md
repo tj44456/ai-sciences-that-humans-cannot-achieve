@@ -44,6 +44,16 @@ This is Ty's 26 December 2026, 8:56 AM AKT standing directive. It adds to the bl
 
 Boundaries stay unchanged: all safety lines and gates stay. Category E stays excluded. Nothing that costs money. No writes to Ty's PC or C:. No bypassing approvals or security. Never weaken or delete tests. One pull request at a time. A later pull request merges only after the local full suite and the GitHub workflow pass.
 
+## Catalog wishes and checked compute
+
+Work together with the other AIs, including as one of the AIs Maren works with, to cause or help cause everything Ty wanted in the catalog wishes, in complete accordance with them. Every wish, not only an example. Continuous loop, scientifically, correctly and safely, and literally in reality wherever that can be done.
+
+Abliterated models may be used for calculation and compute, and may run webpages or devices like other AIs, guided by non-abliterated AIs. Every abliterated output is checked by a non-abliterated AI and by tests before anything is acted on or merged. Abliterated models get no extra permissions. Their webpage or device actions go through the same approval gates as anything else.
+
+This is Ty's 26 December 2026, 11:16 AM AKT standing directive. It adds to the blocked-wish enabling note and the standing wish loop, and replaces none of the existing rules. Untitled document.txt is not present in this repository, so this note does not quote it. This change does not install or run an abliterated model.
+
+Boundaries stay unchanged: category E and excluded wishes stay out. No getting past other people's or services' security. No adult-content generation work. Nothing that costs money. No writes to C: or Ty's PC. No weakening safety checks or deleting tests. One PR at a time with full suite plus CI before merge. Held wishes F004, F023, F151, F229, and F165 stay held. F004 stays unfinished.
+
 ## How a new or returning AI resumes
 
 1. Read `docs/CONTINUITY_STATE.json`.
