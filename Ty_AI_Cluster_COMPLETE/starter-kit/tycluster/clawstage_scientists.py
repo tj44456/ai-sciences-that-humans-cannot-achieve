@@ -113,6 +113,20 @@ EXTRAS = (
         "blocked": False,
     },
     {
+        "id": "hill",
+        "kind": "science-specialty",
+        "represents": "tycluster/hill.py",
+        "role": "binding-biochemist",
+        "methods": (
+            "Hill fractional saturation and Hill-plot slope",
+            "Stryer hemoglobin P50 = 26 torr and n = 2.8",
+        ),
+        "owns": ("M-024", "BIO-HILL"),
+        "cross_check_role": "independent-reviewer",
+        "needs_ty": False,
+        "blocked": False,
+    },
+    {
         "id": "sci-lit",
         "kind": "science-specialty",
         "represents": "SCI-*-LIT role researcher",
@@ -317,7 +331,7 @@ def extras_for_mock(mock_id: str) -> list[dict]:
 # Used only when MOCKS.md is not beside an unpacked starter-kit.zip.
 FALLBACK_MOCKS = (
     {"id": "M-007", "title": "Rule-based wish splitter stands in for a planner",
-     "status": "mock", "needs_ty": "no for local planner code"},
+     "status": "real", "needs_ty": "no for local planner code"},
     {"id": "M-012", "title": "Science units are graded on the string MOCK OUTPUT",
      "status": "mock", "needs_ty": "no"},
     {"id": "M-014", "title": "Science re-check unit expects MOCK OUTPUT",

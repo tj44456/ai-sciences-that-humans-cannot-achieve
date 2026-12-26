@@ -38,6 +38,7 @@ class TestClawStageRegistry(unittest.TestCase):
             "nernst",
             "goldman",
             "diffusion",
+            "hill",
             "sci-lit",
             "sci-sim",
             "gpt4all-folder",
@@ -181,4 +182,4 @@ class TestSchedulerHookIsAdditive(unittest.TestCase):
 class TestOwnsLinks(unittest.TestCase):
     def test_m024_is_owned_by_specialty_calculators(self):
         owners = {extra["id"] for extra in extras_for_mock("M-024")}
-        self.assertTrue({"hardy_weinberg", "nernst", "goldman", "diffusion", "sci-sim"} <= owners)
+        self.assertTrue({"hardy_weinberg", "nernst", "goldman", "diffusion", "hill", "sci-sim"} <= owners)

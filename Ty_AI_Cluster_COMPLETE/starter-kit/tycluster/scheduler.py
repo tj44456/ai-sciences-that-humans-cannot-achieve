@@ -62,11 +62,13 @@ class Scheduler:
     def submit_wish(self, text: str) -> dict:
         wish = {"id": new_id("W"), "text": text, "created_at": utc_now(), "status": "planned"}
         self.store.save_wish(wish)
-        goals = split_wish(text)
+        from .planner import plan_wish
+        plan = plan_wish(text)
         task_ids = []
-        for g in goals:
+        for item in plan["units"]:
+            g = item["goal"]
             unit = new_unit(wish["id"], text, goal=g, role="worker", kind="task",
-                            acceptance=["output is not empty", "output addresses the goal"],
+                            acceptance=item["acceptance"],
                             risk=detect_risk(g),
                             difficulty="easy" if len(g) < 60 else "normal")
             self.store.save_unit(unit)
