@@ -682,6 +682,69 @@ class TestContinuousImprovement(Base):
         self.assertTrue(r["worker"]["requires_approval"])
         self.assertNotIn("cloud-1", [w["name"] for w in self.store.workers()])  # disabled until Ty approves
 
+    def test_m004_add_worker_defaults_to_mock(self):
+        from tycluster.improvement import add_worker
+        result = add_worker(self.home, "alpha-3")
+        self.assertTrue(result["added"])
+        self.assertEqual(result["worker"]["endpoint"], "mock")
+        self.assertEqual(result["worker"]["location"], "local")
+        self.assertFalse(result["worker"]["requires_approval"])
+        recorded = [w for w in self.store.workers() if w["name"] == "alpha-3"][0]
+        self.assertEqual(recorded["endpoint"], "mock")
+
+    def test_m004_registers_local_openai_compatible_worker(self):
+        from tycluster.endpoints import resolve_worker_endpoint
+        from tycluster.improvement import add_worker
+        server = _LocalChatServer("ok")
+        try:
+            result = add_worker(
+                self.home, "alpha-local", "openai_compatible", "local",
+                base_url=server.base_url, model="fixture-model",
+            )
+            self.assertTrue(result["added"], result)
+            recorded = [w for w in self.store.workers() if w["name"] == "alpha-local"][0]
+            self.assertEqual(recorded["endpoint"]["kind"], "openai_compatible")
+            self.assertEqual(recorded["endpoint"]["base_url"], server.base_url)
+            self.assertEqual(recorded["endpoint"]["model"], "fixture-model")
+            self.assertTrue(server.base_url.startswith("http://127.0.0.1:"))
+            endpoint = resolve_worker_endpoint(self.store, "alpha-local", MockEndpoint())
+            self.assertIn("openai_compatible", endpoint.name)
+            reply = endpoint.chat("ROLE: worker", "GOAL: add two numbers")
+            self.assertEqual(reply, "FIXTURE REPLY for: GOAL: add two numbers")
+            mock_worker = [w for w in self.store.workers() if w["name"] == "alpha-1"][0]
+            self.assertEqual(mock_worker["endpoint"], "mock")
+        finally:
+            server.close()
+
+    def test_m004_refuses_remote_openai_compatible_worker(self):
+        from tycluster.improvement import add_worker
+        result = add_worker(
+            self.home, "alpha-remote", "openai_compatible", "local",
+            base_url="https://example.com/v1", model="fixture-model",
+        )
+        self.assertFalse(result["added"])
+        self.assertIn("non-local", result["reason"])
+        self.assertNotIn("alpha-remote", [w["name"] for w in self.store.workers()])
+
+    def test_m004_cli_registers_local_openai_compatible_worker(self):
+        server = _LocalChatServer("ok")
+        try:
+            env = dict(os.environ)
+            run = subprocess.run(
+                [sys.executable, "-m", "tycluster", "add-worker", "--home", str(self.home),
+                 "--name", "alpha-cli", "--endpoint", "openai_compatible",
+                 "--base-url", server.base_url, "--model", "fixture-model"],
+                cwd=KIT, capture_output=True, text=True, env=env, timeout=30,
+            )
+            self.assertEqual(run.returncode, 0, run.stderr)
+            payload = json.loads(run.stdout)
+            self.assertTrue(payload["added"])
+            recorded = [w for w in self.store.workers() if w["name"] == "alpha-cli"][0]
+            self.assertEqual(recorded["endpoint"]["kind"], "openai_compatible")
+            self.assertEqual(recorded["endpoint"]["model"], "fixture-model")
+        finally:
+            server.close()
+
     def test_self_review_is_graded_and_waits_for_ty(self):
         from tycluster.improvement import create_self_review, finish_self_review
         unit = create_self_review(self.store, self.log)
