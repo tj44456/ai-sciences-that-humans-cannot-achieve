@@ -195,6 +195,31 @@ class TestResilienceCheck(unittest.TestCase):
         self.assertIn("f004 stays unfinished", lowered)
         self.assertIn("category e and excluded wishes stay out", lowered)
 
+    def test_wishes_document_source_link_and_checksum_are_present(self):
+        required = (
+            "https://drive.google.com/file/d/1fxs4wg6fykqialhzx4ujfntwt6ov6qe6/view",
+            "https://drive.google.com/uc?export=download&id=1fxs4wg6fykqialhzx4ujfntwt6ov6qe6",
+            "84ed8160861dd2aac1e287be33e645f5081087c640ae4100b4689ffd31811dcb",
+            "1,721,354 bytes",
+            "1,381 lines",
+            "read it from there as the source of the wishes",
+            "reference it by link and checksum only",
+            "tj44456/ai-continuity-offsite",
+            "category e exclusions still apply",
+            "11:20 am akt clarification applies to every directive",
+        )
+        docs = [
+            REPO_ROOT / "docs" / "CONTINUITY.md",
+            KIT.parent / "docs" / "CONTINUITY.md",
+        ]
+        for path in docs:
+            self.assertTrue(path.is_file(), f"{path} is missing")
+            text = path.read_text(encoding="utf-8").lower()
+            for phrase in required:
+                self.assertIn(phrase, text, f"{path} is missing {phrase!r}")
+        self.assertFalse((REPO_ROOT / "Untitled document.txt").is_file())
+        self.assertFalse((KIT.parent / "Untitled document.txt").is_file())
+
     def test_github_workflow_runs_the_full_suite(self):
         workflow = REPO_ROOT / ".github" / "workflows" / "tests.yml"
         self.assertTrue(workflow.is_file(), ".github/workflows/tests.yml is missing")

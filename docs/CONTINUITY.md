@@ -54,6 +54,24 @@ This is Ty's 26 December 2026, 11:16 AM AKT standing directive. It adds to the b
 
 Boundaries stay unchanged: category E and excluded wishes stay out. No getting past other people's or services' security. No adult-content generation work. Nothing that costs money. No writes to C: or Ty's PC. No weakening safety checks or deleting tests. One PR at a time with full suite plus CI before merge. Held wishes F004, F023, F151, F229, and F165 stay held. F004 stays unfinished.
 
+## Wishes document source
+
+Ty's 26 December 2026, 11:20 AM AKT clarification applies to every directive.
+
+Untitled document.txt is the Google Drive file https://drive.google.com/file/d/1fXS4WG6FYKqiaLhzx4ujFNtWT6oV6qE6/view
+
+Public download: https://drive.google.com/uc?export=download&id=1fXS4WG6FYKqiaLhzx4ujFNtWT6oV6qE6
+
+As of 26 December 2026: 1,721,354 bytes, 1,381 lines, SHA-256 84ed8160861dd2aac1e287be33e645f5081087c640ae4100b4689ffd31811dcb
+
+Read it from there as the source of the wishes.
+
+Do not commit the document, and do not commit excerpts of its excluded, category-E, or personal content, into this public repo. Reference it by link and checksum only.
+
+A private copy is kept in tj44456/ai-continuity-offsite.
+
+Category E exclusions still apply even though the document contains those wishes.
+
 ## How a new or returning AI resumes
 
 1. Read `docs/CONTINUITY_STATE.json`.
