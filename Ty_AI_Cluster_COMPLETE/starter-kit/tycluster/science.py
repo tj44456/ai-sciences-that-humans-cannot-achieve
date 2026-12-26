@@ -15,6 +15,7 @@ Rules enforced here:
 from __future__ import annotations
 
 import json
+import math
 import re
 from pathlib import Path
 
@@ -557,3 +558,95 @@ def science_content_check(unit: dict, text: str, mock_values: list) -> tuple[boo
         missing = [v for v in values if v.lower() not in text.lower()]
         return (not missing, 'mock contract present' if not missing else f'missing: {missing}')
     return real_science_rubric_check(unit, text)
+
+
+# ---- M-024 desk SIM calculations ------------------------------------------
+# Tiny stdlib calculations. Results are labelled simulated. They do not make a
+# physical wish true, and they do not raise evidence_status by themselves.
+# Mock runner output stays the test fallback.
+
+C_M_S = 299792458  # SI exact speed of light
+
+
+def time_dilation_factor(beta: float) -> float:
+    """Special-relativistic gamma = 1 / sqrt(1 - beta^2). Forward dilation only."""
+    if not isinstance(beta, (int, float)) or isinstance(beta, bool):
+        raise ScienceRuleError('beta must be a number')
+    if beta < 0 or beta >= 1:
+        raise ScienceRuleError('beta must be in [0, 1)')
+    return 1.0 / math.sqrt(1.0 - float(beta) * float(beta))
+
+
+def _sim_theme(unit: dict) -> str:
+    return str((unit.get('inputs') or {}).get('theme') or '')
+
+
+def run_science_sim(unit: dict, store=None) -> dict:
+    """Run a tiny deterministic desk calculation for a SIM unit and save it.
+
+    evidence_status is left unchanged. A later move to simulated still goes
+    through set_evidence_status with simulation evidence.
+    """
+    _reject_if_excluded_unit(unit)
+    kind = unit.get('science_unit_type') or (unit.get('inputs') or {}).get('science_unit_type')
+    if kind != 'simulation_modeling' and not str(unit.get('id', '')).endswith('-SIM'):
+        raise ScienceRuleError(f"{unit.get('id')} is not a SIM unit")
+    theme = _sim_theme(unit)
+    if theme in ('time', 'relativity'):
+        beta = 0.6
+        gamma = time_dilation_factor(beta)
+        calculation = {
+            'kind': 'special_relativity_time_dilation',
+            'beta': beta,
+            'gamma': gamma,
+            'c_m_s': C_M_S,
+            'note': 'Forward time dilation only. Backward time travel stays speculative.',
+        }
+        source = 'Einstein special relativity; SI exact c = 299792458 m/s; textbook identity gamma(0.6) = 1.25'
+    elif theme == 'bio':
+        from fractions import Fraction
+        from .hardy_weinberg import from_q
+        hw = from_q(Fraction(1, 5))
+        calculation = {
+            'kind': 'hardy_weinberg_classroom',
+            'q': '1/5',
+            'result': {k: str(v) for k, v in hw.items()} if isinstance(hw, dict) else str(hw),
+            'note': 'Classroom allele arithmetic, not a lab result.',
+        }
+        source = 'Hardy-Weinberg classroom identity; starter-kit hardy_weinberg.py'
+    else:
+        # Deterministic one-step numerical check used for non-physics themes.
+        x0, dt, rate = 1.0, 0.1, -0.5
+        x1 = x0 + dt * rate * x0
+        calculation = {
+            'kind': 'explicit_euler_decay',
+            'x0': x0,
+            'dt': dt,
+            'rate': rate,
+            'x1': x1,
+            'note': 'Desk numerical step. Not a physical experiment.',
+        }
+        source = 'Explicit Euler method classroom step; starter-kit desk calculation'
+    text = (
+        f"Simulation and modeling desk calculation for {unit.get('id')}.\n"
+        f"Sources: {source}.\n"
+        f"Result labelled simulated: {json.dumps(calculation, sort_keys=True)}.\n"
+        "Speculation stays labelled speculative. Nothing is proven. "
+        "This calculation does not make a physical wish true."
+    )
+    result = {
+        'unit_id': unit.get('id'),
+        'theme': theme,
+        'calculation': calculation,
+        'text': text,
+        'evidence_status': unit.get('evidence_status', 'speculative'),
+    }
+    unit.setdefault('outputs', {})
+    if not isinstance(unit['outputs'], dict):
+        unit['outputs'] = {}
+    unit['outputs']['sim_result'] = result
+    unit['outputs']['text'] = text
+    unit['updated_at'] = utc_now()
+    if store is not None:
+        store.save_unit(unit)
+    return result

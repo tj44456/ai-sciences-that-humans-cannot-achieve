@@ -479,6 +479,32 @@ class TestScienceRealRubrics(ScienceBase):
         sim_grade = Grader().grade(sim, sim_text)
         self.assertTrue(sim_grade['passed'], sim_grade)
 
+    def test_sim_unit_runs_tiny_calculation_and_saves_result(self):
+        unit = copy.deepcopy(self.unit('SCI-F018-SIM'))
+        self.store.save_unit(unit)
+        result = S.run_science_sim(unit, store=self.store)
+        saved = self.store.load_unit('SCI-F018-SIM')
+        self.assertEqual(saved['outputs']['sim_result']['calculation']['kind'], 'special_relativity_time_dilation')
+        self.assertAlmostEqual(result['calculation']['gamma'], 1.25, places=12)
+        self.assertAlmostEqual(S.time_dilation_factor(0.6), 1.25, places=12)
+        self.assertEqual(saved['evidence_status'], 'speculative')
+        self.assertEqual(saved.get('evidence_history') or [], [])
+        self.assertIn('simulated', saved['outputs']['text'])
+        self.assertIn('speculative', saved['outputs']['text'])
+        self.assertIn('Sources:', saved['outputs']['text'])
+        grade = Grader().grade(saved, saved['outputs']['text'])
+        self.assertTrue(grade['passed'], grade)
+
+    def test_sim_result_cannot_skip_to_established(self):
+        unit = copy.deepcopy(self.unit('SCI-F018-SIM'))
+        S.run_science_sim(unit)
+        with self.assertRaises(S.ScienceRuleError):
+            S.set_evidence_status(
+                unit, 'established',
+                [{'kind': 'simulation', 'source': 'desk SIM calculation'}],
+            )
+        self.assertEqual(unit['evidence_status'], 'speculative')
+
     def test_mock_run_still_cannot_raise_evidence_status(self):
         S.load_science_units_into_queue(self.store, self.log)
         Runner(self.store, self.log, make_endpoint('mock'), max_parallel=1).run('SCIENCE-F018')
