@@ -8,7 +8,7 @@ The earlier conversation already installed the cluster kit on tysbox at `F:\TyAI
 
 ## What it does
 
-1. **Wish -> work units.** "submit" saves Ty's wish and splits it into small units with a rule-based planner. Each unit is one plain-text JSON file with a fixed schema (schema/work_unit.schema.json). An extra "assemble" unit waits for the parts.
+1. **Wish -> work units.** "submit" saves Ty's wish and splits it into small units with the local planner. The planner keeps the wish text exactly, emits 1-6 goals with acceptance criteria, and falls back to the rule-based splitter when no model is available. Each unit is one plain-text JSON file with a fixed schema (schema/work_unit.schema.json). An extra "assemble" unit waits for the parts.
 2. **Scheduler.** Picks the next ready unit (dependencies finished), respects the parallel limit (1 = Slow mode, default; or 2), and chooses a worker using retries, redundancy and the scoreboard.
 3. **Worker.** Claims the unit with a lock file (only one worker at a time), runs small steps (plan -> execute -> return), saves a **checkpoint after each step**, and writes its output. The model endpoint is pluggable: "mock" (no model, for testing) or any local OpenAI-compatible server such as LM Studio.
 4. **Grader / verifier (Omega checks Alpha).** Scores the output against the unit's rubric. The unit is done only if the score reaches the pass threshold (default 0.8) **and** every must-pass check passes. All safety checks are must-pass. Default `addresses_goal` still uses keyword overlap. A real-work rubric can also require sections, a cited source, or a labelled calculator result. `safety_no_bypass`, `safety_honest`, and `safety_no_real_world_without_approval` inspect the output even when the prepared unit still lists them as empty `required_content`. Tests keep the mock pipeline and also run a localhost fixture endpoint.
@@ -114,7 +114,7 @@ See examples/example_unit.json for a filled-in unit.
 
 ## Limits
 
-- The planner is rule-based and simple.
+- The planner emits 1-6 goals with acceptance criteria. If no model is available, it falls back to the rule-based splitter.
 - Mock mode returns placeholder text; it proves the pipeline, not answer quality.
 - Each worker uses the endpoint recorded for that worker. A recorded `mock` endpoint uses the run fallback (still mock unless a local server is passed). Mixed mock and localhost endpoints are allowed. Mock stays the test fallback.
 - The keyword risk screen is cautious but not complete; Ty's judgement stays the final gate.
@@ -232,6 +232,10 @@ Textbook check: Berg, Tymoczko, and Stryer, *Biochemistry*, Chapter 8. When `[S]
 ```
 python3 -c "from tycluster.michaelis_menten import michaelis_menten_velocity; print(michaelis_menten_velocity(5000, 10, 5000))"
 ```
+
+## Local wish planner
+
+`tycluster/planner.py` turns a wish into 1-6 small goals with acceptance criteria and keeps the wish text exactly. If no model is available, it falls back to the rule-based splitter in `scheduler.py`. Using a model on tysbox still waits for Ty.
 
 ## ClawStage automated scientists
 

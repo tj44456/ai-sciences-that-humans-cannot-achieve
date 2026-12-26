@@ -37,6 +37,7 @@ A mock is not relabelled `real` because a PR was opened. It stays `mock` and rea
 | `tycluster/nernst.py` | membrane-biophysicist | Nernst equation with stated CODATA `R` and `F`; Kandel squid-axon `E_K = -75 mV` within 1.0 mV | Biophysics calculator checks; supports M-024 |
 | `tycluster/goldman.py` | membrane-biophysicist | Goldman-Hodgkin-Katz equation; Kandel resting balance usually `-60 mV` within 1.0 mV | Biophysics calculator checks; supports M-024 |
 | `tycluster/diffusion.py` | diffusion-biophysicist | Fick flux and mean squared displacement; Berg random-walk time and Goldenberg membrane-flux references | Biophysics calculator checks; supports M-024 |
+| `tycluster/hill.py` | binding-biochemist | Hill fractional saturation and Hill-plot slope; Stryer hemoglobin `P50 = 26 torr`, `n = 2.8` | Biochemistry calculator checks; supports M-024 |
 | Science units `SCI-*-LIT` (`role`: researcher) | literature-researcher | Cited literature synthesis; established vs open vs speculative | M-037, M-012, M-014 |
 | Science units `SCI-*-PAT` (`role`: analyst) | pattern-analyst | Hidden-pattern plans with held-out data, blinding, and multiple-comparison care | M-037 |
 | Science units `SCI-*-HYP` (`role`: scientist) | hypothesis-scientist | Speculative hypotheses with falsifiable predictions | M-037, open science claims |
@@ -70,6 +71,7 @@ The implementer role and the cross-check role must differ.
 - population-geneticist ↔ independent-reviewer
 - membrane-biophysicist ↔ independent-reviewer
 - diffusion-biophysicist ↔ independent-reviewer
+- binding-biochemist ↔ independent-reviewer
 - domain-simulator ↔ independent-reviewer
 - literature-researcher ↔ evidence-grader
 - implementation-scientist ↔ cluster-operator
