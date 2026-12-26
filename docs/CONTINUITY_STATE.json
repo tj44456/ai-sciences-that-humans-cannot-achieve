@@ -25,11 +25,11 @@
     "M-037"
   ],
   "next_mock": "M-023",
-  "latest_test_count": 342,
+  "latest_test_count": 345,
   "last_merged_pr": {
-    "number": 59,
-    "title": "Make M-023 F185 split a calculation into small pieces",
-    "url": "https://github.com/tj44456/ai-sciences-that-humans-cannot-achieve/pull/59",
-    "merge_commit": "44682a1e1fe935391cca4d8fc9b6bb0acfbea04c"
+    "number": 60,
+    "title": "Add the blocked-wish enabling directive to the scientist loop",
+    "url": "https://github.com/tj44456/ai-sciences-that-humans-cannot-achieve/pull/60",
+    "merge_commit": "2f862d9672c6cba7736ea91b02d71bc92e4b3273"
   }
 }

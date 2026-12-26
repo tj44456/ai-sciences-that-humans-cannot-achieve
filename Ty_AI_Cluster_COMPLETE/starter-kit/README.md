@@ -115,6 +115,8 @@ M-023: F272 keeps working copies of wish files. `tycluster.wish_backup` copies f
 
 M-023: F185 splits one calculation into many small pieces. `tycluster.wish_split_calc.split_calculation` divides an integer range into contiguous pieces that cover the whole range. The result stays planned. Mock output does not mark the wish done. This kit change does not touch tysbox.
 
+M-023: F162 checks a proposed solution. `tycluster.wish_solution.check_proposed_solution` requires conditions, implementation steps, verification criteria, failure detection, and feedback. The report stays unfinished. Mock output does not mark the wish done. This kit change does not touch tysbox.
+
 ## Work-unit schema (short)
 
 Required fields: schema, schema_version, id, parent_wish {id, text}, goal, inputs, status, assigned_worker, checkpoints [{at, step, note}], outputs, verification, next_step, acceptance, rubric {pass_threshold, criteria [{id, type, weight, must_pass}]}.
