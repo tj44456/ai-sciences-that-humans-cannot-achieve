@@ -327,6 +327,16 @@ Textbook check: OpenStax, *Anatomy and Physiology 2e*, section 19.4. Resting hea
 python3 -c "from tycluster.cardiac_output import cardiac_output; print(cardiac_output(75, 70))"
 ```
 
+## Mean arterial pressure calculator
+
+`tycluster/mean_arterial_pressure.py` computes pulse pressure `systolic BP - diastolic BP` and mean arterial pressure `MAP = diastolic BP + (systolic BP - diastolic BP) / 3`. The equivalent weighted form `MAP = (2/3) * diastolic BP + (1/3) * systolic BP` is also returned. Values use `fractions.Fraction`. Results are labelled `computed` and are at most `simulated` on the evidence ladder. This is classroom physiology arithmetic for published textbook examples, not a lab measurement, not medical advice, not personal or biometric data, and it does not design proteins, molecules, pathogens, or organisms.
+
+Textbook check: OpenStax, *Anatomy and Physiology 2e*, section 20.2. A typical reading `120/80 mm Hg` has published pulse pressure `40 mm Hg` and published MAP approximately `80 + (120 - 80) / 3`, or `93.33`. Exact arithmetic gives `280/3`. The kit tests accept the published pulse pressure exactly and the published `93.33` within `0.005 mm Hg`. A second check uses the Oregon State University OpenStax *Anatomy and Physiology 2e* copy of the same section: blood pressure `130/85` has published pulse pressure `45 mm Hg` and published MAP `85 + 1/3 (45) = 100`. The kit tests accept both published values exactly. A third check uses UC Berkeley *Introduction to Bioengineering*, chapter 2: pulse pressure `120 - 80 = 40 mmHg`. A fourth check uses OpenStax *Pharmacology for Nurses*, section 16.1: `MAP = (2/3) * diastolic + (1/3) * systolic`. For `120/80` that weighted form equals the same exact `280/3`.
+
+```
+python3 -c "from tycluster.mean_arterial_pressure import mean_arterial_pressure; print(mean_arterial_pressure(120, 80))"
+```
+
 ## Local wish planner
 
 `tycluster/planner.py` turns a wish into 1-6 small goals with acceptance criteria and keeps the wish text exactly. If no model is available, it falls back to the rule-based splitter in `scheduler.py`. Using a model on tysbox still waits for Ty.

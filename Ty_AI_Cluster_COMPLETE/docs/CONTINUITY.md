@@ -41,7 +41,7 @@ Codex and Maren can work from these continuity files through Ty's apps. Any step
 
 ## Life-science calculators
 
-These classroom calculators are already on `main`. Each result is labelled `computed` and is at most `simulated` on the evidence ladder. They do not design proteins, molecules, pathogens, or organisms. Membrane, heat, flow, enzyme, binding, neuron, lever, and cardiac-output results are not medical advice. Biostatistics uses published plant measurements, not personal or biometric data. Cardiac output uses published textbook examples, not personal measurements.
+These classroom calculators are already on `main`. Each result is labelled `computed` and is at most `simulated` on the evidence ladder. They do not design proteins, molecules, pathogens, or organisms. Membrane, heat, flow, enzyme, binding, neuron, lever, cardiac-output, and mean-arterial-pressure results are not medical advice. Biostatistics uses published plant measurements, not personal or biometric data. Cardiac output and mean arterial pressure use published textbook examples, not personal measurements.
 
 Published reference sources below are the ones already cited in `Ty_AI_Cluster_COMPLETE/starter-kit/README.md` or the matching kit tests. Do not invent a source.
 
@@ -63,8 +63,9 @@ Published reference sources below are the ones already cited in `Ty_AI_Cluster_C
 | Constitutive gene-expression ODE | `tycluster/constitutive_expression.py` | Lu, *Numerical ReciPy*, section 2A.1. *Python for Synthetic Biology*, chapter 10. Alon, *An Introduction to Systems Biology*, section 1.4. |
 | Biomechanics lever | `tycluster/lever.py` | OpenStax, *College Physics 2e*, section 9.6, Example 9.4. Body Physics 2.0, Body Levers. |
 | Cardiac output | `tycluster/cardiac_output.py` | OpenStax, *Anatomy and Physiology 2e*, section 19.4. Oregon State University OpenStax *Anatomy and Physiology 2e*, section 19.4. UC Berkeley, *Introduction to Bioengineering*, chapter 2. |
+| Mean arterial pressure | `tycluster/mean_arterial_pressure.py` | OpenStax, *Anatomy and Physiology 2e*, section 20.2. Oregon State University OpenStax *Anatomy and Physiology 2e*, section 20.2. UC Berkeley, *Introduction to Bioengineering*, chapter 2. OpenStax, *Pharmacology for Nurses*, section 16.1. |
 
-Next planned calculator: mean arterial pressure, one missing classroom physiology calculator. Confirm on `main` that it is still absent before implementing it. Tissue heat and cardiac output are already on `main`. Biometrics is not next: it would use only Ty's own consented local data, and no biometric extra exists in this repo yet.
+Next planned calculator: systemic vascular resistance, one missing classroom physiology calculator. Confirm on `main` that it is still absent before implementing it. Tissue heat, cardiac output, and mean arterial pressure are already on `main`. Biometrics is not next: it would use only Ty's own consented local data, and no biometric extra exists in this repo yet.
 
 How a new AI, including Codex, Maren, and Grok Build, continues this loop:
 
