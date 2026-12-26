@@ -117,6 +117,43 @@ class TestResilienceCheck(unittest.TestCase):
         self.assertIn("never acts on his pc directly", lowered)
         self.assertIn("category e stays excluded", lowered)
 
+    def test_standing_wish_loop_directive_is_present(self):
+        required = (
+            "keep causing ty's wishes from the catalog in a standing loop",
+            "building on things already made by earlier wishes wherever possible",
+            "check and re-check that each wish is implemented the way ty meant it",
+            "treat differently worded entries that describe the same wish",
+            "ways around blocked things and the blocker-clearing directive",
+            "as one wish",
+            "differences in wording must never cause conflicts or duplicates",
+            "when a check finds something that is not as it should be",
+            "fix it in a pull request with tests",
+            "confirm it now runs correctly",
+            "untitled document.txt is not present in this repository",
+            "category e stays excluded",
+            "no writes to ty's pc or c:",
+            "never weaken or delete tests",
+        )
+        docs = [
+            REPO_ROOT / "docs" / "CONTINUITY.md",
+            KIT.parent / "docs" / "CONTINUITY.md",
+            REPO_ROOT / "docs" / "CLAWSTAGE_AUTOMATED_SCIENTISTS.md",
+            KIT.parent / "docs" / "CLAWSTAGE_AUTOMATED_SCIENTISTS.md",
+        ]
+        for path in docs:
+            self.assertTrue(path.is_file(), f"{path} is missing")
+            text = path.read_text(encoding="utf-8").lower()
+            for phrase in required:
+                self.assertIn(phrase, text, f"{path} is missing {phrase!r}")
+        from tycluster.clawstage_scientists import WISH_LOOP_DIRECTIVE, registry_summary
+        summary = registry_summary()
+        self.assertEqual(summary["wish_loop_directive"], WISH_LOOP_DIRECTIVE)
+        lowered = WISH_LOOP_DIRECTIVE.lower()
+        self.assertIn("keep causing ty's wishes from the catalog in a standing loop", lowered)
+        self.assertIn("differences in wording must never cause conflicts or duplicates", lowered)
+        self.assertIn("fix it in a pull request with tests", lowered)
+        self.assertIn("category e stays excluded", lowered)
+
     def test_github_workflow_runs_the_full_suite(self):
         workflow = REPO_ROOT / ".github" / "workflows" / "tests.yml"
         self.assertTrue(workflow.is_file(), ".github/workflows/tests.yml is missing")

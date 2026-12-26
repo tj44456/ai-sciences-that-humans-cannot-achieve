@@ -32,6 +32,18 @@ This follows Ty's eyes/ears/hands directive and the wishes in Untitled document.
 
 Boundaries stay unchanged: all safety lines and gates stay. Category E stays excluded. Nothing that costs money. No writes to Ty's PC or C:. No bypassing approvals or security. Never weaken or delete tests.
 
+## Standing wish loop
+
+Keep causing Ty's wishes from the catalog in a standing loop, scientifically, building on things already made by earlier wishes wherever possible.
+
+Check and re-check that each wish is implemented the way Ty meant it. Treat differently worded entries that describe the same wish, for example ways around blocked things and the blocker-clearing directive, as one wish. Differences in wording must never cause conflicts or duplicates.
+
+When a check finds something that is not as it should be, fix it in a pull request with tests, and confirm it now runs correctly.
+
+This is Ty's 26 December 2026, 8:56 AM AKT standing directive. It adds to the blocked-wish enabling note and replaces none of the existing rules. Untitled document.txt is not present in this repository, so this note does not quote it.
+
+Boundaries stay unchanged: all safety lines and gates stay. Category E stays excluded. Nothing that costs money. No writes to Ty's PC or C:. No bypassing approvals or security. Never weaken or delete tests. One pull request at a time. A later pull request merges only after the local full suite and the GitHub workflow pass.
+
 ## How a new or returning AI resumes
 
 1. Read `docs/CONTINUITY_STATE.json`.
