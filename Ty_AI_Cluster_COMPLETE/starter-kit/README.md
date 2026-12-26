@@ -161,6 +161,8 @@ M-023: F025 measures sizes on fixture images and video frames. `tycluster.wish_s
 
 M-023: F026 records a local Owl3D settings checklist and before/after fixture check. `tycluster.wish_owl3d` cites the Owl3D converter tutorial, the Owl3D Cloud specs page, and Meta Quest 3S display specs. Full SBS doubles frame width, as in the published 1920 x 1080 to 3840 x 1080 example. It does not start Owl3D, does not change Owl3D, and does not apply anything on the PC, Shadow PC, or Meta Quest 3S. The report stays unfinished. Mock output does not mark the wish done. This kit change does not touch tysbox.
 
+M-023: F029 builds a local reflection demo from a fixture 360-degree environment map. `tycluster.wish_reflect` cites the Netpbm PPM format, OpenStax on the law of reflection, the equirectangular projection, NIST JRES 122.025, and Greene 1986. A 30-degree incidence reflects at 30 degrees. Privacy skips alignment with the surroundings map. It does not capture real surroundings, does not change a display, and does not claim that a screen can show what is physically behind real objects. The report stays unfinished. Mock output does not mark the wish done. This kit change does not touch tysbox.
+
 ## Work-unit schema (short)
 
 Required fields: schema, schema_version, id, parent_wish {id, text}, goal, inputs, status, assigned_worker, checkpoints [{at, step, note}], outputs, verification, next_step, acceptance, rubric {pass_threshold, criteria [{id, type, weight, must_pass}]}.
