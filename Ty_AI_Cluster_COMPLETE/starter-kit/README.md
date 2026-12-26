@@ -145,6 +145,8 @@ M-023: F011 runs a local learn-plan-test-correct-act goal loop. `tycluster.wish_
 
 M-023: F012 runs wish jobs as a small fully digital software system. `tycluster.wish_digital` queues jobs and assigns them to named CPU-like and GPU-like software workers. Core, GPU, and OS are analogies. It does not build a computer from scratch. The report stays unfinished. Mock output does not mark the wish done. This kit change does not touch tysbox.
 
+M-023: F016 records a cited study summary of the Urantia Book as a text. `tycluster.wish_urantia` cites the Urantia Foundation Standard Reference Text, the Stanford Encyclopedia of Philosophy entry on free will, and Libet et al. 1983. Belief claims stay labeled as belief. Free will stays an open question. The report stays unfinished. Mock output does not mark the wish done. This kit change does not touch tysbox.
+
 ## Work-unit schema (short)
 
 Required fields: schema, schema_version, id, parent_wish {id, text}, goal, inputs, status, assigned_worker, checkpoints [{at, step, note}], outputs, verification, next_step, acceptance, rubric {pass_threshold, criteria [{id, type, weight, must_pass}]}.
