@@ -204,3 +204,8 @@ class Scheduler:
         self.store.save_unit(unit)
         self.log.write("unit_assigned", unit_id=unit["id"], worker=worker)
         return unit, worker
+
+    def next_scientist_step(self, state: dict | None = None) -> dict:
+        """Optional software-only scientist loop. Default assign_next is unchanged."""
+        from .clawstage_scientists import advance_loop
+        return advance_loop(state)

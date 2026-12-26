@@ -6,6 +6,8 @@ Working copy: `Ty_AI_Cluster_COMPLETE/starter-kit/`.
 
 Status values: `mock` / `in progress` / `real` / `blocked` plus a reason.
 
+A mock stays labeled `mock` and **real in potential** until tests against cited published data pass. Opening a PR does not relabel it. Science claims are never marked proven. The software-only scientist loop is mapped in `docs/CLAWSTAGE_AUTOMATED_SCIENTISTS.md`. Roles may expand later as AI and science advance; that note does not claim capabilities that do not exist yet.
+
 Inventory built by reading the starter kit on 24 December 2026: Python sources, tests, `wishes_e2e.py`, `wishes/e2e_report.txt`, and the prepared unit files. Grep terms included mock, stub, simulated, fake, placeholder, TODO, NotImplemented, dry-run, mock workers, simulated model calls, `GlobalMemoryStatusEx`, and `nvidia-smi`. No `TODO`, `FIXME`, `NotImplemented`, or dry-run flags were found in the kit Python.
 
 ## Already made real in the earlier conversation

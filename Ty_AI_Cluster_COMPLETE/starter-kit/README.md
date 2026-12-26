@@ -212,3 +212,7 @@ Textbook check: Berg, *Random Walks in Biology*, Chapter 1. A small molecule in 
 ```
 python3 -c "from tycluster.diffusion import mean_squared_displacement, fick_flux; print(mean_squared_displacement(1e-5, 5e-4)); print(fick_flux(1e-10, 5, 50, 3e-9))"
 ```
+
+## ClawStage automated scientists
+
+`tycluster/clawstage_scientists.py` maps the science-specialty extras and GPT4All extras, as this repo represents them, onto scientist roles. `Scheduler.next_scientist_step()` walks the software-only loop: pick the next mock, research established science, implement, test against published reference values, independent cross-check, then open a PR. Default `run` / `assign_next` behavior is unchanged. A mock stays labeled mock and real in potential until cited tests pass. Nothing is marked proven. See `docs/CLAWSTAGE_AUTOMATED_SCIENTISTS.md`.
