@@ -25,9 +25,9 @@
   "next_mock": "M-009",
   "latest_test_count": 321,
   "last_merged_pr": {
-    "number": 49,
-    "title": "Record PR 48 as the last merged commit",
-    "url": "https://github.com/tj44456/ai-sciences-that-humans-cannot-achieve/pull/49",
-    "merge_commit": "7352a899058f78c6d4b140daaf63c3812bf4618f"
+    "number": 50,
+    "title": "Make M-003 record a configured endpoint on default workers",
+    "url": "https://github.com/tj44456/ai-sciences-that-humans-cannot-achieve/pull/50",
+    "merge_commit": "456eb40e5b8779420dad022d2c17a08f6adf989f"
   }
 }

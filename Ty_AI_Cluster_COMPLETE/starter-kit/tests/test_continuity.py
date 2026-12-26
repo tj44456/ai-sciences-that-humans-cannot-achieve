@@ -116,7 +116,7 @@ class TestResilienceCheck(unittest.TestCase):
             report["problems"],
         )
 
-    def test_on_main_first_parent_is_not_enough(self):
+    def test_on_main_accepts_matching_first_parent_merge(self):
         state_path = _first_file(STATE_CANDIDATES)
         mocks_path = REPO_ROOT / "MOCKS.md"
         self.assertIsNotNone(state_path)
@@ -132,6 +132,15 @@ class TestResilienceCheck(unittest.TestCase):
                 text=True,
             )
 
+        def report_for(root, record):
+            path = root / "state.json"
+            path.write_text(json.dumps(record), encoding="utf-8")
+            return check_resilience(
+                repo_root=root,
+                state_path=path,
+                mocks_path=mocks_path,
+            )
+
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             git(root, "init", "-b", "main")
@@ -140,49 +149,65 @@ class TestResilienceCheck(unittest.TestCase):
             (root / "note.txt").write_text("first\n", encoding="utf-8")
             git(root, "add", "note.txt")
             git(root, "commit", "-m", "first")
-            git(root, "checkout", "-b", "side")
-            (root / "side.txt").write_text("side\n", encoding="utf-8")
-            git(root, "add", "side.txt")
-            git(root, "commit", "-m", "side")
+            older = subprocess.check_output(
+                ["git", "rev-parse", "HEAD"], cwd=root, text=True
+            ).strip()
+
+            git(root, "checkout", "-b", "side-49")
+            (root / "side49.txt").write_text("side 49\n", encoding="utf-8")
+            git(root, "add", "side49.txt")
+            git(root, "commit", "-m", "side 49")
             git(root, "checkout", "main")
-            git(root, "merge", "--no-ff", "side", "-m", "merge")
+            git(root, "merge", "--no-ff", "side-49", "-m", "Merge pull request #49 from test/side-49")
+            parent = subprocess.check_output(
+                ["git", "rev-parse", "HEAD"], cwd=root, text=True
+            ).strip()
+
+            git(root, "checkout", "-b", "side-50")
+            (root / "side50.txt").write_text("side 50\n", encoding="utf-8")
+            git(root, "add", "side50.txt")
+            git(root, "commit", "-m", "side 50")
+            git(root, "checkout", "main")
+            git(root, "merge", "--no-ff", "side-50", "-m", "Merge pull request #50 from test/side-50")
             main_sha = subprocess.check_output(
                 ["git", "rev-parse", "HEAD"], cwd=root, text=True
             ).strip()
-            parent = subprocess.check_output(
-                ["git", "rev-parse", "HEAD^1"], cwd=root, text=True
-            ).strip()
             self.assertNotEqual(main_sha, parent)
 
-            lagged = dict(state)
-            lagged["last_merged_pr"] = dict(state["last_merged_pr"])
-            lagged["last_merged_pr"]["merge_commit"] = parent
-            lagged_path = root / "lagged-state.json"
-            lagged_path.write_text(json.dumps(lagged), encoding="utf-8")
-            lagged_report = check_resilience(
-                repo_root=root,
-                state_path=lagged_path,
-                mocks_path=mocks_path,
-            )
-            self.assertFalse(lagged_report["ok"])
+            matching = dict(state)
+            matching["last_merged_pr"] = dict(state["last_merged_pr"])
+            matching["last_merged_pr"]["number"] = 49
+            matching["last_merged_pr"]["merge_commit"] = parent
+            matching_report = report_for(root, matching)
+            self.assertTrue(matching_report["ok"], matching_report["problems"])
+
+            wrong_number = dict(state)
+            wrong_number["last_merged_pr"] = dict(state["last_merged_pr"])
+            wrong_number["last_merged_pr"]["number"] = 48
+            wrong_number["last_merged_pr"]["merge_commit"] = parent
+            wrong_report = report_for(root, wrong_number)
+            self.assertFalse(wrong_report["ok"])
             self.assertTrue(
-                any(
-                    "main itself" in problem or "last-merged" in problem
-                    for problem in lagged_report["problems"]
-                ),
-                lagged_report["problems"],
+                any("last-merged" in problem for problem in wrong_report["problems"]),
+                wrong_report["problems"],
+            )
+
+            older_record = dict(state)
+            older_record["last_merged_pr"] = dict(state["last_merged_pr"])
+            older_record["last_merged_pr"]["number"] = 49
+            older_record["last_merged_pr"]["merge_commit"] = older
+            older_report = report_for(root, older_record)
+            self.assertFalse(older_report["ok"])
+            self.assertTrue(
+                any("last-merged" in problem for problem in older_report["problems"]),
+                older_report["problems"],
             )
 
             current = dict(state)
             current["last_merged_pr"] = dict(state["last_merged_pr"])
+            current["last_merged_pr"]["number"] = 50
             current["last_merged_pr"]["merge_commit"] = main_sha
-            current_path = root / "current-state.json"
-            current_path.write_text(json.dumps(current), encoding="utf-8")
-            current_report = check_resilience(
-                repo_root=root,
-                state_path=current_path,
-                mocks_path=mocks_path,
-            )
+            current_report = report_for(root, current)
             self.assertTrue(current_report["ok"], current_report["problems"])
 
     def test_oversized_file_fails_the_stated_cap(self):
