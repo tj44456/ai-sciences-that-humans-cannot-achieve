@@ -107,6 +107,8 @@ M-021: a fixture test feeds fake `nvidia-smi` stdout and checks that VRAM totals
 
 M-023: F135 is the first catalog wish with working software. `tycluster.wish_workload.divide_wish_workload` splits one wish into units and assigns them among named components. The result stays planned. Mock output does not mark the wish done. F238/F225 and F272 are still later. This kit change does not touch tysbox.
 
+M-023: F238 resumes interrupted wish work. `tycluster.wish_resume.resume_wish_work` recovers in-progress units and keeps their saved checkpoints. The report stays unfinished. Mock output does not mark the wish done. F225 and F272 are still later. This kit change does not touch tysbox.
+
 ## Work-unit schema (short)
 
 Required fields: schema, schema_version, id, parent_wish {id, text}, goal, inputs, status, assigned_worker, checkpoints [{at, step, note}], outputs, verification, next_step, acceptance, rubric {pass_threshold, criteria [{id, type, weight, must_pass}]}.
