@@ -119,6 +119,12 @@ M-023: F162 checks a proposed solution. `tycluster.wish_solution.check_proposed_
 
 M-023: F230 keeps a watched file in its place. `tycluster.wish_presence` records a SHA-256 checksum, keeps a backup copy, and checks presence. Tests use a small fixture. Restore waits for Ty's approval. The report stays unfinished. Mock output does not mark the wish done. This kit change does not read or write the MultiPortForwarder ISO on tysbox.
 
+M-023: F083 keeps kit files from changing unexpectedly. `tycluster.wish_immutable` records SHA-256 checksums, keeps read-only copies, and detects changed, added, or missing files. The report stays unfinished. Mock output does not mark the wish done. This kit change does not touch tysbox.
+
+M-023: F178 does exact calculations. `tycluster.wish_exact` adds and multiplies integers, rationals, and intervals with `fractions` and `decimal`. Binary floating point is refused. The report stays unfinished. Mock output does not mark the wish done. This kit change does not touch tysbox.
+
+M-023: F055 protects wish work with read-only checks. `tycluster.wish_protect` records a checksum inventory and reports missing, changed, added, or world-writable files. It changes no work files. Repair waits for Ty. The report stays unfinished. Mock output does not mark the wish done. This kit change does not scan or change tysbox.
+
 ## Work-unit schema (short)
 
 Required fields: schema, schema_version, id, parent_wish {id, text}, goal, inputs, status, assigned_worker, checkpoints [{at, step, note}], outputs, verification, next_step, acceptance, rubric {pass_threshold, criteria [{id, type, weight, must_pass}]}.
