@@ -177,6 +177,39 @@ class TestEndToEndMock(Base):
         finally:
             server.close()
 
+    def test_m003_init_writes_valid_mock_workers_without_config(self):
+        workers_path = self.home / "workers.json"
+        self.assertTrue(workers_path.is_file())
+        data = json.loads(workers_path.read_text(encoding="utf-8"))
+        workers = data["workers"]
+        self.assertEqual([w["name"] for w in workers], ["alpha-1", "alpha-2", "omega-checker"])
+        self.assertEqual([w["endpoint"] for w in workers], ["mock", "mock", "mock"])
+        self.assertFalse((self.home / "local_endpoint.json").exists())
+
+    def test_m003_init_stores_configured_real_endpoint(self):
+        home = Path(self.tmp.name) / "configured-home"
+        home.mkdir()
+        (home / "local_endpoint.json").write_text(json.dumps({
+            "kind": "openai_compatible",
+            "base_url": "http://127.0.0.1:9/v1",
+            "model": "fixture-model",
+        }), encoding="utf-8")
+        store = Store(home)
+        store.init()
+        data = json.loads((home / "workers.json").read_text(encoding="utf-8"))
+        workers = data["workers"]
+        self.assertEqual([w["name"] for w in workers], ["alpha-1", "alpha-2", "omega-checker"])
+        for worker in workers:
+            endpoint = worker["endpoint"]
+            self.assertIsInstance(endpoint, dict)
+            self.assertEqual(endpoint.get("kind"), "openai_compatible")
+            self.assertEqual(endpoint.get("model"), "fixture-model")
+            self.assertEqual(endpoint.get("base_url"), "http://127.0.0.1:9/v1")
+        mock_home = Path(self.tmp.name) / "mock-home"
+        Store(mock_home).init()
+        mock_workers = json.loads((mock_home / "workers.json").read_text(encoding="utf-8"))["workers"]
+        self.assertEqual([w["endpoint"] for w in mock_workers], ["mock", "mock", "mock"])
+
     def test_m002_cli_mock_stays_selectable_when_configured(self):
         env = dict(os.environ)
         def cli(*args):

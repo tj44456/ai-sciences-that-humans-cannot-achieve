@@ -36,6 +36,37 @@ DEFAULT_WORKERS = [
 ]
 
 
+def configured_default_workers(home) -> list[dict]:
+    """Return the default workers for a new home folder.
+
+    With no local_endpoint.json, the three default workers stay mock.
+    When that file names a localhost openai_compatible endpoint, those
+    workers record that real endpoint, including its model name. Mock
+    workers remain the default when nothing is configured. This reads
+    only the given home folder. It does not change workers on tysbox.
+    """
+    workers = [dict(worker) for worker in DEFAULT_WORKERS]
+    path = Path(home) / "local_endpoint.json"
+    if not path.is_file():
+        return workers
+    from .endpoints import load_configured_endpoint
+
+    endpoint = load_configured_endpoint(home)
+    if endpoint is None or getattr(endpoint, "name", "mock") == "mock":
+        return workers
+    data = json.loads(path.read_text(encoding="utf-8"))
+    recorded = {
+        "kind": "openai_compatible",
+        "base_url": data.get("base_url"),
+        "model": data.get("model"),
+    }
+    if data.get("api_key_env"):
+        recorded["api_key_env"] = data["api_key_env"]
+    for worker in workers:
+        worker["endpoint"] = dict(recorded)
+    return workers
+
+
 class Store:
     def __init__(self, home: str | Path):
         self.home = Path(home)
@@ -48,7 +79,7 @@ class Store:
         load_policy(self.home)  # creates resource_policy.json with defaults if missing
         workers = self.home / "workers.json"
         if not workers.exists():
-            atomic_write_json(workers, {"workers": DEFAULT_WORKERS})
+            atomic_write_json(workers, {"workers": configured_default_workers(self.home)})
 
     def workers(self) -> list[dict]:
         return [w for w in read_json(self.home / "workers.json")["workers"] if w.get("enabled", True)]
