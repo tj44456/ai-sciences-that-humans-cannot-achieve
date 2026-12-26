@@ -1,0 +1,27 @@
+{
+  "mocks_real": [
+    "M-005",
+    "M-006",
+    "M-007",
+    "M-008",
+    "M-010",
+    "M-011",
+    "M-012",
+    "M-014",
+    "M-016",
+    "M-024",
+    "M-026",
+    "M-027",
+    "M-030",
+    "M-032",
+    "M-033"
+  ],
+  "next_mock": "M-031",
+  "latest_test_count": 220,
+  "last_merged_pr": {
+    "number": 28,
+    "title": "Add constitutive gene-expression ODE calculator",
+    "url": "https://github.com/tj44456/ai-sciences-that-humans-cannot-achieve/pull/28",
+    "merge_commit": "be11d442607ba978bc529f2e1150733640243152"
+  }
+}
