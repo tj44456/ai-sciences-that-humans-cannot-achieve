@@ -25,11 +25,11 @@
     "M-037"
   ],
   "next_mock": "M-023",
-  "latest_test_count": 402,
+  "latest_test_count": 405,
   "last_merged_pr": {
-    "number": 80,
-    "title": "Make M-023 F018 record a cited spacetime research note and small simulation",
-    "url": "https://github.com/tj44456/ai-sciences-that-humans-cannot-achieve/pull/80",
-    "merge_commit": "16c1a7ab2fac66039064ab743cdfda7a04026cec"
+    "number": 81,
+    "title": "Make M-023 F019 build a local stereoscopic side-by-side preview",
+    "url": "https://github.com/tj44456/ai-sciences-that-humans-cannot-achieve/pull/81",
+    "merge_commit": "c8874e765f4a93a5a5d27c4461d086791815f921"
   }
 }
