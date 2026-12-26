@@ -93,6 +93,8 @@ Only localhost URLs are accepted, unless remote use is enabled on purpose in cod
 
 Tests cover `OpenAICompatibleEndpoint.chat()` with a stdlib localhost fixture. That fixture is not Ty's LM Studio. Calling a real model on tysbox still waits for Ty.
 
+M-001: the same localhost fixture now covers worker, assembler, and checker text through the wish pipeline. `MockEndpoint` stays the test fallback. The fixture is not a live model run.
+
 ## Work-unit schema (short)
 
 Required fields: schema, schema_version, id, parent_wish {id, text}, goal, inputs, status, assigned_worker, checkpoints [{at, step, note}], outputs, verification, next_step, acceptance, rubric {pass_threshold, criteria [{id, type, weight, must_pass}]}.
