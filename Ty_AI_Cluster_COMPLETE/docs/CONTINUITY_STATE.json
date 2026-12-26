@@ -24,9 +24,9 @@
   "next_mock": "M-003",
   "latest_test_count": 319,
   "last_merged_pr": {
-    "number": 47,
-    "title": "Record PR 44 and require the last-merged commit to be main",
-    "url": "https://github.com/tj44456/ai-sciences-that-humans-cannot-achieve/pull/47",
-    "merge_commit": "c881e53d496ced0240f924632e2e54e35f5147ac"
+    "number": 48,
+    "title": "Make M-002 select a configured local endpoint",
+    "url": "https://github.com/tj44456/ai-sciences-that-humans-cannot-achieve/pull/48",
+    "merge_commit": "5580f6a88bc64c98d84682f23e50e49a7ac02607"
   }
 }
