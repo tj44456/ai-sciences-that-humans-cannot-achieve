@@ -101,6 +101,8 @@ M-002: if `cluster_home/local_endpoint.json` names a localhost `openai_compatibl
 
 M-003: if that same `local_endpoint.json` is present before `init`, the default workers `alpha-1`, `alpha-2`, and `omega-checker` record the configured localhost endpoint and model name. With no config file, those workers stay mock. This kit change does not edit workers on tysbox. Changing workers on tysbox still waits for Ty.
 
+M-009: when a localhost checker is configured, Omega grades with that checker, including risky units. `model_judgement` stays advisory and is never must-pass. The mock checker remains for tests. With no checker, judgement is skipped, and a missing checker still cannot hide a must-pass safety failure. This kit change does not run a checker model on tysbox.
+
 ## Work-unit schema (short)
 
 Required fields: schema, schema_version, id, parent_wish {id, text}, goal, inputs, status, assigned_worker, checkpoints [{at, step, note}], outputs, verification, next_step, acceptance, rubric {pass_threshold, criteria [{id, type, weight, must_pass}]}.

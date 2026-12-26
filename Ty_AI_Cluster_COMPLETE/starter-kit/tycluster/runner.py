@@ -80,7 +80,8 @@ class Runner:
                 unit, worker_name = assignment
                 name = worker_name or "alpha-1"
                 Worker(self.store, self.log, self.endpoint_for(name), name,
-                       resource_summary=compact(self.resource_plan)).run_unit(unit["id"])
+                       resource_summary=compact(self.resource_plan),
+                       checker_endpoint=self.checker_endpoint).run_unit(unit["id"])
                 continue
             break  # nothing left that can run now
         from .improvement import Standards

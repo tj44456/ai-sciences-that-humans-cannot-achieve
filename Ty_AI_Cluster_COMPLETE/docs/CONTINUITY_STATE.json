@@ -8,6 +8,7 @@
     "M-006",
     "M-007",
     "M-008",
+    "M-009",
     "M-010",
     "M-011",
     "M-012",
@@ -22,12 +23,12 @@
     "M-033",
     "M-037"
   ],
-  "next_mock": "M-009",
-  "latest_test_count": 321,
+  "next_mock": "M-021",
+  "latest_test_count": 323,
   "last_merged_pr": {
-    "number": 50,
-    "title": "Make M-003 record a configured endpoint on default workers",
-    "url": "https://github.com/tj44456/ai-sciences-that-humans-cannot-achieve/pull/50",
-    "merge_commit": "456eb40e5b8779420dad022d2c17a08f6adf989f"
+    "number": 51,
+    "title": "Accept the previous merge on main when the PR number matches",
+    "url": "https://github.com/tj44456/ai-sciences-that-humans-cannot-achieve/pull/51",
+    "merge_commit": "610b664354c41602e8fa826deb2f674363f1acb4"
   }
 }
